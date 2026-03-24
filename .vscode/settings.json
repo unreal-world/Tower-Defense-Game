@@ -56,5 +56,5 @@
         "temp/": true,
         "Temp/": true
     },
-    "dotnet.defaultSolution": "Turn-Based-Game.sln"
+    "dotnet.defaultSolution": "Tower-Defense-Game.sln"
 }
