@@ -2143,7 +2143,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _rb: {fileID: 1276707958}
-  _moveSpeed: 2
+  _moveSpeed: 5
 --- !u!50 &1276707958
 Rigidbody2D:
   serializedVersion: 4
