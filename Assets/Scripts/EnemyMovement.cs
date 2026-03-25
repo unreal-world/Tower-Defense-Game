@@ -26,6 +26,7 @@ public class EnemyMovement : MonoBehaviour
 
             if (_pathIndex >= LevelManager.Instance.path.Length)
             {
+                EnemySpawner.onEnemyDestroy.Invoke();
                 Destroy(gameObject);
                 return; 
             }
