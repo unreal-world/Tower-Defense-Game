@@ -218,4 +218,7 @@ MonoBehaviour:
   _enemyMask:
     serializedVersion: 2
     m_Bits: 64
+  _bulltetPrefab: {fileID: 6391462522386653761, guid: 1c1649bee46b72b478bc4e5e0057658a, type: 3}
+  _firePoint: {fileID: 6200262892898264641}
   _targetRange: 3
+  _bulletPerSecond: 1

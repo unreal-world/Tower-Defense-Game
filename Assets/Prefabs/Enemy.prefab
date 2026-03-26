@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7597056915019697516}
   - component: {fileID: 7108866664317789934}
   - component: {fileID: 173705889250576986}
+  - component: {fileID: 2127181511864750912}
   - component: {fileID: 6661744702739478708}
   - component: {fileID: 3748853437481920726}
   m_Layer: 6
@@ -100,7 +101,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _rb: {fileID: 3748853437481920726}
-  _moveSpeed: 5
+  _moveSpeed: 3
+--- !u!114 &2127181511864750912
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7123808896110464717}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c254eb47808366244b74591218f444a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _hitPoints: 2
 --- !u!58 &6661744702739478708
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -146,7 +160,7 @@ Rigidbody2D:
   m_GameObject: {fileID: 7123808896110464717}
   m_BodyType: 1
   m_Simulated: 1
-  m_UseFullKinematicContacts: 0
+  m_UseFullKinematicContacts: 1
   m_UseAutoMass: 0
   m_Mass: 1
   m_LinearDrag: 0
@@ -161,5 +175,5 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 0

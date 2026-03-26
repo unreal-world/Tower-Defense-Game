@@ -8,11 +8,15 @@ public class RangerTower : MonoBehaviour
     [Header("References")]
     [SerializeField] private GameObject _flipPoint;
     [SerializeField] private LayerMask _enemyMask;
+    [SerializeField] private GameObject _bulltetPrefab;
+    [SerializeField] private Transform _firePoint;
 
     [Header("Attributes")]
     [SerializeField] private float _targetRange = 3f;
+    [SerializeField] private float _bulletPerSecond = 1f;
 
     private Transform _target;
+    private float _fireCooldown;
 
     private void Update()
     {
@@ -28,6 +32,15 @@ public class RangerTower : MonoBehaviour
         {
             _target = null;
         }
+        else
+        {
+            _fireCooldown += Time.deltaTime;
+            if(_fireCooldown >= 1f / _bulletPerSecond)
+            {
+                Shoot();
+                _fireCooldown = 0f;
+            }
+        }
     }
 
     private void FindTarget()
@@ -38,6 +51,13 @@ public class RangerTower : MonoBehaviour
         {
             _target = hits[0].transform;
         }
+    }
+
+    private void Shoot()
+    {
+        GameObject bulletObject = Instantiate(_bulltetPrefab, _firePoint.position, Quaternion.identity);
+        Bullet bullet = bulletObject.GetComponent<Bullet>();
+        bullet.SetTarget(_target);
     }
 
     private bool CheckTargetIsInRange()
