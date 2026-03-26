@@ -31,7 +31,16 @@ public class PlaceForTower : MonoBehaviour
         if (_tower != null)
             return;
 
-        GameObject towerToBuild = BuildManager.Instance.GetSelectedTower();
-        _tower = Instantiate(towerToBuild, transform.position, Quaternion.identity);
+        Tower towerToBuild = BuildManager.Instance.GetSelectedTower();
+
+        if (towerToBuild.cost > LevelManager.Instance.currency)
+        {
+            Debug.Log("Not enough currency to build this tower!");
+            return;
+        }
+
+        LevelManager.Instance.SpendCurrency(towerToBuild.cost);
+        
+        _tower = Instantiate(towerToBuild.prefab, transform.position, Quaternion.identity);
     }
 }
