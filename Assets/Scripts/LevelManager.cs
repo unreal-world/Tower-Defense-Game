@@ -9,7 +9,8 @@ public class LevelManager : MonoBehaviour
     public Transform startPoint;
     public Transform[] path;
 
-    public int currency;
+    [SerializeField] private int _initialCurrency = 1000;
+    public int currency { get; private set; }
 
     private void Awake()
     {
@@ -24,7 +25,7 @@ public class LevelManager : MonoBehaviour
 
     private void Start()
     {
-        currency = 100;
+        currency = _initialCurrency;
     }
 
     public void IncreaseCurrency(int amount)

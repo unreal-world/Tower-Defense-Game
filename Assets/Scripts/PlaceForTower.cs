@@ -8,7 +8,8 @@ public class PlaceForTower : MonoBehaviour
     [SerializeField] private SpriteRenderer _spriteRenderer;
     [SerializeField] private Color _hoverColor;
 
-    private GameObject _tower;
+    public GameObject _towerObj;
+    private RangerTower _rangerTower;
     private Color _startColor;
 
     private void Start()
@@ -28,8 +29,14 @@ public class PlaceForTower : MonoBehaviour
 
     private void OnMouseDown()
     {
-        if (_tower != null)
+        if (UIManager.Instance.IsHoveringUI())
             return;
+        
+        if (_towerObj != null)
+        {
+            _rangerTower.OpenUpgradeUI();
+            return;
+        }
 
         Tower towerToBuild = BuildManager.Instance.GetSelectedTower();
 
@@ -41,6 +48,7 @@ public class PlaceForTower : MonoBehaviour
 
         LevelManager.Instance.SpendCurrency(towerToBuild.cost);
         
-        _tower = Instantiate(towerToBuild.prefab, transform.position, Quaternion.identity);
+        _towerObj = Instantiate(towerToBuild.prefab, transform.position, Quaternion.identity);
+        _rangerTower = _towerObj.GetComponent<RangerTower>();
     }
 }

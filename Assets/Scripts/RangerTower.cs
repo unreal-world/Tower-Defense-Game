@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class RangerTower : MonoBehaviour
 {
@@ -10,13 +11,28 @@ public class RangerTower : MonoBehaviour
     [SerializeField] private LayerMask _enemyMask;
     [SerializeField] private GameObject _bulltetPrefab;
     [SerializeField] private Transform _firePoint;
+    [SerializeField] private GameObject _upgradeUI;
+    [SerializeField] private Button _upgradeBtn;
 
     [Header("Attributes")]
     [SerializeField] private float _targetRange = 3f;
     [SerializeField] private float _bulletPerSecond = 1f;
+    [SerializeField] private int _baseUpgradeCost = 100;
+
+    private float _bulltetPerSecondBase;
+    private float _targetRangeBase;
 
     private Transform _target;
     private float _fireCooldown;
+    private int _level = 1;
+
+    private void Start()
+    {
+        _bulltetPerSecondBase = _bulletPerSecond;
+        _targetRangeBase = _targetRange;
+
+        _upgradeBtn.onClick.AddListener(UpgradeTower);
+    }
 
     private void Update()
     {
@@ -78,6 +94,49 @@ public class RangerTower : MonoBehaviour
         {
             _flipPoint.GetComponent<SpriteRenderer>().flipX = true;
         }
+    }
+
+    public void OpenUpgradeUI()
+    {
+        _upgradeUI.SetActive(true);
+    }
+
+    public void CloseUpgradeUI()
+    {
+        _upgradeUI.SetActive(false);
+        UIManager.Instance.SetHoveringState(false);
+    }
+
+    public void UpgradeTower()
+    {
+        if (LevelManager.Instance.currency < CalculateUpgradeCost())
+            return;
+
+        LevelManager.Instance.SpendCurrency(CalculateUpgradeCost());
+        _level++;
+
+        _bulletPerSecond = CalculateBulletPerSecond();
+        _targetRange = CalculateTargetRange();
+
+        CloseUpgradeUI();
+        Debug.Log("New Bullet Per Second: " + _bulletPerSecond);
+        Debug.Log("New Target Range: " + _targetRange);
+        Debug.Log("New Cost: " + CalculateUpgradeCost());
+    }
+
+    private int CalculateUpgradeCost()
+    {
+        return Mathf.RoundToInt(_baseUpgradeCost * Mathf.Pow(_level, 0.8f));
+    }
+
+    private float CalculateBulletPerSecond()
+    {
+        return _bulltetPerSecondBase * Mathf.Pow(_level, 0.5f);
+    }
+
+    private float CalculateTargetRange()
+    {
+        return _targetRangeBase * Mathf.Pow(_level, 0.3f);
     }
 
     private void OnDrawGizmosSelected()
