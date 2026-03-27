@@ -12,9 +12,11 @@ public class EnemyMovement : MonoBehaviour
 
     private Transform _target;
     private int _pathIndex = 0;
+    private float _baseSpeed;
 
     private void Start()
     {
+        _baseSpeed = _moveSpeed;
         _target = LevelManager.Instance.path[_pathIndex];
     }
 
@@ -42,6 +44,16 @@ public class EnemyMovement : MonoBehaviour
         Vector2 direction = (_target.position - transform.position).normalized;
 
         _rb.velocity = direction * _moveSpeed;
+    }
+
+    public void UpdateSpeed(float newSpeed)
+    {
+        _moveSpeed = newSpeed;
+    }
+
+    public void ResetSpeed()
+    {
+        _moveSpeed = _baseSpeed;
     }
 
 }
