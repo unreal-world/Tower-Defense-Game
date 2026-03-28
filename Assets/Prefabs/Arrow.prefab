@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7742562565632912558}
   - component: {fileID: 7487994233721778092}
   - component: {fileID: 7959357780219788487}
+  - component: {fileID: 4418887094997263509}
   m_Layer: 7
   m_Name: Arrow
   m_TagString: Untagged
@@ -166,10 +167,27 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6391462522386653761}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6af826ed52741a242ac782bd5d83698e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _rb: {fileID: 7487994233721778092}
   _bulletSpeed: 10
+  _bulletDamage: 1
+--- !u!114 &4418887094997263509
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6391462522386653761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8877ec2e0855cb4685a88fa9ecd85a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  speed: 4
+  maxHeight: 3
+  damage: 1
+  target: {fileID: 0}
