@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 3714377355409877968}
   - component: {fileID: 3477268998026174774}
   - component: {fileID: 6614939359087311443}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: HorseEnemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}

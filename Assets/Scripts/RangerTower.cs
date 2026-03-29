@@ -72,10 +72,8 @@ public class RangerTower : MonoBehaviour
     private void Shoot()
     {
         GameObject bulletObject = Instantiate(_bulltetPrefab, _firePoint.position, Quaternion.identity);
-        //Bullet bullet = bulletObject.GetComponent<Bullet>();
-        //bullet.SetTarget(_target);
-        ParabolArrow parabolArrow = bulletObject.GetComponent<ParabolArrow>();
-        parabolArrow.target = _target;
+        Bullet bullet = bulletObject.GetComponent<Bullet>();
+        bullet.SetTarget(_target);
     }
 
     private bool CheckTargetIsInRange()

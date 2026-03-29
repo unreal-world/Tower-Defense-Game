@@ -114,7 +114,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c254eb47808366244b74591218f444a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _hitPoints: 2
+  _hitPoints: 1
+  _currencyReward: 50
 --- !u!58 &6661744702739478708
 CircleCollider2D:
   m_ObjectHideFlags: 0
