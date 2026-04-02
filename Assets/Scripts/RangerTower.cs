@@ -13,6 +13,7 @@ public class RangerTower : MonoBehaviour
     [SerializeField] private Transform _firePoint;
     [SerializeField] private GameObject _upgradeUI;
     [SerializeField] private Button _upgradeBtn;
+    [SerializeField] private RangerTowerAnim _rangerTowerAnim;
 
     [Header("Attributes")]
     [SerializeField] private float _targetRange = 3f;
@@ -42,7 +43,7 @@ public class RangerTower : MonoBehaviour
             return;
         }
 
-        FlipTowardsTarget();
+        _rangerTowerAnim.FlipTowardsTarget(_target);
 
         if (!CheckTargetIsInRange())
         {
@@ -51,7 +52,7 @@ public class RangerTower : MonoBehaviour
         else
         {
             _fireCooldown += Time.deltaTime;
-            if(_fireCooldown >= 1f / _bulletPerSecond)
+            if (_fireCooldown >= 1f / _bulletPerSecond)
             {
                 Shoot();
                 _fireCooldown = 0f;
@@ -61,7 +62,7 @@ public class RangerTower : MonoBehaviour
 
     private void FindTarget()
     {
-        RaycastHit2D[] hits = Physics2D.CircleCastAll(transform.position, _targetRange, (Vector2) transform.position, 0f, _enemyMask);
+        RaycastHit2D[] hits = Physics2D.CircleCastAll(transform.position, _targetRange, (Vector2)transform.position, 0f, _enemyMask);
 
         if (hits.Length > 0)
         {
@@ -69,31 +70,27 @@ public class RangerTower : MonoBehaviour
         }
     }
 
-    private void Shoot()
+    public void Shoot()
     {
+        _rangerTowerAnim.PlayShootAnimation();
+    }
+
+    public void SpawnBullet()
+    {
+        if (_target == null) return;
+
         GameObject bulletObject = Instantiate(_bulltetPrefab, _firePoint.position, Quaternion.identity);
+
         Bullet bullet = bulletObject.GetComponent<Bullet>();
-        bullet.SetTarget(_target);
+        if (bullet != null)
+        {
+            bullet.SetTarget(_target);
+        }
     }
 
     private bool CheckTargetIsInRange()
     {
         return Vector2.Distance(transform.position, _target.position) <= _targetRange;
-    }
-
-    private void FlipTowardsTarget()
-    {
-        if (_target == null)
-            return;
-
-        if (_target.position.x < _flipPoint.transform.position.x)
-        {
-            _flipPoint.GetComponent<SpriteRenderer>().flipX = false;
-        }
-        else
-        {
-            _flipPoint.GetComponent<SpriteRenderer>().flipX = true;
-        }
     }
 
     public void OpenUpgradeUI()
@@ -141,7 +138,7 @@ public class RangerTower : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
-        Handles.color = Color.red; 
+        Handles.color = Color.red;
         Handles.DrawWireDisc(transform.position, transform.forward, _targetRange);
     }
 }

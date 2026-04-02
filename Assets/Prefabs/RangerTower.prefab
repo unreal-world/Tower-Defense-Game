@@ -84,6 +84,37 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &1258769922496605674
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4537251472180772888}
+  m_Layer: 0
+  m_Name: FirePoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4537251472180772888
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1258769922496605674}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.276, y: 1.013, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7230895721006106522}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2263699235802252684
 GameObject:
   m_ObjectHideFlags: 0
@@ -527,6 +558,8 @@ GameObject:
   m_Component:
   - component: {fileID: 6200262892898264641}
   - component: {fileID: 2474961418100939547}
+  - component: {fileID: 3001716400615791408}
+  - component: {fileID: 6322154399223898440}
   m_Layer: 0
   m_Name: Ranger
   m_TagString: Untagged
@@ -590,7 +623,7 @@ SpriteRenderer:
   m_SortingLayerID: 744305873
   m_SortingLayer: 3
   m_SortingOrder: 5
-  m_Sprite: {fileID: 21300000, guid: 70642c918825fff45a1cbad1cf128dab, type: 3}
+  m_Sprite: {fileID: -1260033307, guid: c88bb7aaa93eb8548814056a56f4b217, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -601,6 +634,39 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!95 &3001716400615791408
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6866322782631488368}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 3de794a4b1dbe7e4a864b81ab38608d1, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &6322154399223898440
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6866322782631488368}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 861685214b5fdc148831a49d3a41c9cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &7658481744020454166
 GameObject:
   m_ObjectHideFlags: 0
@@ -612,6 +678,7 @@ GameObject:
   - component: {fileID: 7230895721006106522}
   - component: {fileID: 4878412874791970370}
   - component: {fileID: 6259596092442703723}
+  - component: {fileID: 6048151792109015015}
   m_Layer: 0
   m_Name: RangerTower
   m_TagString: Untagged
@@ -634,6 +701,7 @@ Transform:
   m_Children:
   - {fileID: 1053400680593887537}
   - {fileID: 6200262892898264641}
+  - {fileID: 4537251472180772888}
   - {fileID: 7639107803184356292}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -654,11 +722,13 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   _bulltetPrefab: {fileID: 6391462522386653761, guid: 1c1649bee46b72b478bc4e5e0057658a, type: 3}
-  _firePoint: {fileID: 6200262892898264641}
+  _firePoint: {fileID: 4537251472180772888}
   _upgradeUI: {fileID: 6515570178025859387}
   _upgradeBtn: {fileID: 1713928356127121106}
+  _rangerTowerAnim: {fileID: 6048151792109015015}
   _targetRange: 3
   _bulletPerSecond: 1
+  _baseUpgradeCost: 100
 --- !u!114 &6259596092442703723
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -672,3 +742,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   mouseOver: 0
+--- !u!114 &6048151792109015015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7658481744020454166}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 671b21dbab14cea478ffc678a8a21042, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _flipPoint: {fileID: 6866322782631488368}
+  _firePoint: {fileID: 4537251472180772888}
+  _shootAnimationDuration: 0.2

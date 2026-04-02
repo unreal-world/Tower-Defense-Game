@@ -3874,7 +3874,7 @@ MonoBehaviour:
   - {fileID: 7123808896110464717, guid: 4f546f78a9b829a4f8c6b1498b660aa2, type: 3}
   _baseEnemiesToSpawn: 8
   _enemiesPerSecond: 0.5
-  _timeBetweenWaves: 3
+  _timeBetweenWaves: 1
   _difficultScalingFactor: 0.75
 --- !u!114 &1395714770
 MonoBehaviour:
