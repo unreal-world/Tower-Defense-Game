@@ -10,7 +10,7 @@ public class Bullet : MonoBehaviour
 
     [Header("Attributes")]
     [SerializeField] private float _bulletSpeed = 10f;
-    [SerializeField] private int _bulletDamage = 1;
+    [SerializeField] private float _bulletDamage = 1f;
 
     Transform _target;
     private Vector3 _lastPosition;
