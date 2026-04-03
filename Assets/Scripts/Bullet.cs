@@ -77,7 +77,7 @@ public class Bullet : MonoBehaviour
     {
         if (collision.gameObject.layer == LayerMask.NameToLayer("Enemy"))
         {
-            collision.gameObject.GetComponent<Health>().TakeDamage(_bulletDamage);
+            collision.gameObject.GetComponent<EnemyManager>().TakeDamage(_bulletDamage);
             Destroy(gameObject);
         }
     }

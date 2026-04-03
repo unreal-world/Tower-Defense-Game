@@ -84,7 +84,7 @@ public class ParabolArrow : MonoBehaviour
     private void HitTarget()
     {
         // Kiểm tra component Health trên kẻ địch
-        Health enemyHealth = target.GetComponent<Health>();
+        EnemyManager enemyHealth = target.GetComponent<EnemyManager>();
         if (enemyHealth != null)
         {
             enemyHealth.TakeDamage(damage);

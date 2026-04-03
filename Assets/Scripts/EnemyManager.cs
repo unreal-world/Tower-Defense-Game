@@ -3,15 +3,18 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class Health : MonoBehaviour
+public class EnemyManager : MonoBehaviour
 {
     [Header("Attributes")]
     [SerializeField] private float _maxHealth = 2f;
     [SerializeField] private int _currencyReward = 50;
     [SerializeField] private Slider _slider;
+    [SerializeField] private EnemyAnim _enemyAnim;
+    [SerializeField] private EnemyMovement _enemyMovement;
 
     private float _currentHealth;
     private bool _isDestroyed = false;
+
 
     private void Start()
     {
@@ -24,14 +27,22 @@ public class Health : MonoBehaviour
     public void TakeDamage(float damage)
     {
         _slider.gameObject.SetActive(true);
+
         _currentHealth -= damage;
         _slider.value = _currentHealth / _maxHealth;
         if (_currentHealth <= 0 && !_isDestroyed)
         {
+            _enemyMovement.UpdateSpeed(0f);
             EnemySpawner.onEnemyDestroy.Invoke();   
             LevelManager.Instance.IncreaseCurrency(_currencyReward);
             _isDestroyed = true;
-            Destroy(gameObject);
+            _slider.gameObject.SetActive(false);
+            _enemyAnim.PlayDeathAnimation();
         }
+    }
+
+    public void DestroyGameObject()
+    {
+        Destroy(gameObject);
     }
 }
