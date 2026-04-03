@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5024458957176490249}
   - component: {fileID: 6307545021766814746}
   - component: {fileID: 2498504028780032936}
+  - component: {fileID: 1712720263078991750}
   - component: {fileID: 3714377355409877968}
   - component: {fileID: 3477268998026174774}
   - component: {fileID: 6614939359087311443}
@@ -117,6 +118,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _rb: {fileID: 3714377355409877968}
   _moveSpeed: 2
+--- !u!114 &1712720263078991750
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4982745036914121164}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 227b6360a518d9740bc4836d8f85ac7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _animator: {fileID: 6614939359087311443}
+  _enemyMovement: {fileID: 2498504028780032936}
 --- !u!50 &3714377355409877968
 Rigidbody2D:
   serializedVersion: 4
@@ -187,7 +202,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 1.3721528, y: 1.2551904}
+  m_Size: {x: 0.4571144, y: 0.43990442}
   m_EdgeRadius: 0
 --- !u!95 &6614939359087311443
 Animator:

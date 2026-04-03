@@ -726,7 +726,7 @@ MonoBehaviour:
   _upgradeUI: {fileID: 6515570178025859387}
   _upgradeBtn: {fileID: 1713928356127121106}
   _rangerTowerAnim: {fileID: 6048151792109015015}
-  _targetRange: 3
+  _targetRange: 4
   _bulletPerSecond: 1
   _baseUpgradeCost: 100
 --- !u!114 &6259596092442703723

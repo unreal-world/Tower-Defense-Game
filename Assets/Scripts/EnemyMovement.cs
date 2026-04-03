@@ -56,4 +56,12 @@ public class EnemyMovement : MonoBehaviour
         _moveSpeed = _baseSpeed;
     }
 
+    public Vector2 GetDirection()
+    {
+        if (_target == null)
+            return Vector2.zero;
+
+        return (_target.position - transform.position).normalized;
+    }
+
 }
