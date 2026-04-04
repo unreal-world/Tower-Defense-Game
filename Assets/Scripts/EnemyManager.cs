@@ -13,7 +13,7 @@ public class EnemyManager : MonoBehaviour
     [SerializeField] private EnemyMovement _enemyMovement;
 
     private float _currentHealth;
-    private bool _isDestroyed = false;
+    public bool isEnemyDead {get; private set;} = false;
 
 
     private void Start()
@@ -26,16 +26,19 @@ public class EnemyManager : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
+        if (isEnemyDead)
+            return;
+
         _slider.gameObject.SetActive(true);
 
         _currentHealth -= damage;
         _slider.value = _currentHealth / _maxHealth;
-        if (_currentHealth <= 0 && !_isDestroyed)
+        if (_currentHealth <= 0 && !isEnemyDead)
         {
             _enemyMovement.UpdateSpeed(0f);
             EnemySpawner.onEnemyDestroy.Invoke();   
             LevelManager.Instance.IncreaseCurrency(_currencyReward);
-            _isDestroyed = true;
+            isEnemyDead = true;
             _slider.gameObject.SetActive(false);
             _enemyAnim.PlayDeathAnimation();
         }

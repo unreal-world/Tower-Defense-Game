@@ -24,7 +24,7 @@ public class RangerTower : MonoBehaviour
     private float _targetRangeBase;
 
     private Transform _target;
-    private float _fireCooldown;
+    private float _fireCooldown = 10f; // Start ready to fire
     private int _level = 1;
 
     private void Start()
