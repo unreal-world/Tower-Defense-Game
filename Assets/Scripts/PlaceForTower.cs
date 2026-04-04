@@ -50,5 +50,7 @@ public class PlaceForTower : MonoBehaviour
         
         _towerObj = Instantiate(towerToBuild.prefab, transform.position, Quaternion.identity);
         _rangerTower = _towerObj.GetComponent<RangerTower>();
+
+        _spriteRenderer.enabled = false; // Hide the placeholder sprite after building the tower
     }
 }
