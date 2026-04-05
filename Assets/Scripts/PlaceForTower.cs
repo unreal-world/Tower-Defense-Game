@@ -50,7 +50,27 @@ public class PlaceForTower : MonoBehaviour
         
         _towerObj = Instantiate(towerToBuild.prefab, transform.position, Quaternion.identity);
         _rangerTower = _towerObj.GetComponent<RangerTower>();
+        
+        // Set reference cho UpgradeTowerManager
+        UpgradeTowerManager upgradeManager = _towerObj.GetComponent<UpgradeTowerManager>();
+        if (upgradeManager != null)
+        {
+            upgradeManager.SetPlaceForTower(this);
+        }
 
         _spriteRenderer.enabled = false; // Hide the placeholder sprite after building the tower
+    }
+
+    public void SetTowerObject(GameObject towerObject)
+    {
+        _towerObj = towerObject;
+        _rangerTower = _towerObj.GetComponent<RangerTower>();
+        
+        // Set reference cho UpgradeTowerManager
+        UpgradeTowerManager upgradeManager = _towerObj.GetComponent<UpgradeTowerManager>();
+        if (upgradeManager != null)
+        {
+            upgradeManager.SetPlaceForTower(this);
+        }
     }
 }

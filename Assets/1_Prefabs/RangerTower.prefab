@@ -679,6 +679,7 @@ GameObject:
   - component: {fileID: 4878412874791970370}
   - component: {fileID: 6259596092442703723}
   - component: {fileID: 6048151792109015015}
+  - component: {fileID: 4969278788563965676}
   m_Layer: 0
   m_Name: RangerTower
   m_TagString: Untagged
@@ -728,7 +729,7 @@ MonoBehaviour:
   _rangerTowerAnim: {fileID: 6048151792109015015}
   _targetRange: 4
   _bulletPerSecond: 1
-  _baseUpgradeCost: 100
+  _baseUpgradeCost: 150
 --- !u!114 &6259596092442703723
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -757,3 +758,16 @@ MonoBehaviour:
   _flipPoint: {fileID: 6866322782631488368}
   _firePoint: {fileID: 4537251472180772888}
   _shootAnimationDuration: 0.2
+--- !u!114 &4969278788563965676
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7658481744020454166}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb40d36ef21e2624a91155ea1ae68d6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _nextLevelPrefab: {fileID: 7658481744020454166, guid: 7f48266c1ae521f43aadd983ffe402e2, type: 3}

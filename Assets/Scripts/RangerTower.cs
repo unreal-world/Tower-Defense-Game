@@ -22,15 +22,17 @@ public class RangerTower : MonoBehaviour
 
     private float _bulltetPerSecondBase;
     private float _targetRangeBase;
+    private UpgradeTowerManager _upgradeTowerManager;
 
     private Transform _target;
     private float _fireCooldown = 10f; // Start ready to fire
-    private int _level = 1;
 
     private void Start()
     {
         _bulltetPerSecondBase = _bulletPerSecond;
         _targetRangeBase = _targetRange;
+
+        _upgradeTowerManager = GetComponent<UpgradeTowerManager>();
 
         _upgradeBtn.onClick.AddListener(UpgradeTower);
     }
@@ -106,34 +108,27 @@ public class RangerTower : MonoBehaviour
 
     public void UpgradeTower()
     {
-        if (LevelManager.Instance.currency < CalculateUpgradeCost())
+        if (_upgradeTowerManager == null)
+        {
+            Debug.LogError("UpgradeTowerManager không tìm thấy!");
+            return;
+        }
+
+        if (LevelManager.Instance.currency < _baseUpgradeCost)
             return;
 
-        LevelManager.Instance.SpendCurrency(CalculateUpgradeCost());
-        _level++;
-
-        _bulletPerSecond = CalculateBulletPerSecond();
-        _targetRange = CalculateTargetRange();
-
+        LevelManager.Instance.SpendCurrency(_baseUpgradeCost);
         CloseUpgradeUI();
-        Debug.Log("New Bullet Per Second: " + _bulletPerSecond);
-        Debug.Log("New Target Range: " + _targetRange);
-        Debug.Log("New Cost: " + CalculateUpgradeCost());
+        _upgradeTowerManager.UpgradeTower();
     }
 
-    private int CalculateUpgradeCost()
+    public Transform GetTarget()
     {
-        return Mathf.RoundToInt(_baseUpgradeCost * Mathf.Pow(_level, 0.8f));
+        return _target;
     }
-
-    private float CalculateBulletPerSecond()
+    public void SetTarget(Transform target)
     {
-        return _bulltetPerSecondBase * Mathf.Pow(_level, 0.5f);
-    }
-
-    private float CalculateTargetRange()
-    {
-        return _targetRangeBase * Mathf.Pow(_level, 0.3f);
+        _target = target;
     }
 
     private void OnDrawGizmosSelected()
