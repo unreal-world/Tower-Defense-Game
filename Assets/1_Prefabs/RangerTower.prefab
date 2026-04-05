@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1053400680593887537}
   - component: {fileID: 5553805656090948322}
+  - component: {fileID: 1921313900614625611}
   m_Layer: 0
   m_Name: TowerBase
   m_TagString: Untagged
@@ -84,6 +85,27 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!95 &1921313900614625611
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 808198368410456073}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: b5e3c0f52bf2e3e46a1f2cdb08ec849a, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1258769922496605674
 GameObject:
   m_ObjectHideFlags: 0
@@ -758,6 +780,7 @@ MonoBehaviour:
   _flipPoint: {fileID: 6866322782631488368}
   _firePoint: {fileID: 4537251472180772888}
   _shootAnimationDuration: 0.2
+  _rangerTowerAnimator: {fileID: 3001716400615791408}
 --- !u!114 &4969278788563965676
 MonoBehaviour:
   m_ObjectHideFlags: 0

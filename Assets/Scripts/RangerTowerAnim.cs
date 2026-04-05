@@ -6,21 +6,16 @@ public class RangerTowerAnim : MonoBehaviour
     [Header("Animation Settings")]
     [SerializeField] private GameObject _flipPoint;
     [SerializeField] private Transform _firePoint;
-    [SerializeField] private float _shootAnimationDuration = 0.2f;
+    [SerializeField] private Animator _rangerTowerAnimator;
 
-    private Animator _animator;
     private bool _isAnimating = false;
-
-    private void Start()
-    {
-        _animator = GetComponentInChildren<Animator>();
-    }
+    private float _shootAnimationDuration = 0.2f;
 
     public void PlayShootAnimation()
     {
         if (_isAnimating == false)
         {
-            _animator.SetTrigger("Shoot");
+            _rangerTowerAnimator.SetTrigger("Shoot");
             StartCoroutine(AnimationCooldown());
         }
     }
@@ -32,12 +27,12 @@ public class RangerTowerAnim : MonoBehaviour
 
         if (target.position.x < _flipPoint.transform.position.x)
         {
-            _animator.SetBool("IsLeftSide", true); //left is default, so no need to flip
+            _rangerTowerAnimator.SetBool("IsLeftSide", true); //left is default, so no need to flip
             _firePoint.localPosition = new Vector3(-Mathf.Abs(_firePoint.localPosition.x), _firePoint.localPosition.y, _firePoint.localPosition.z);
         }
         else
         {
-            _animator.SetBool("IsLeftSide", false);
+            _rangerTowerAnimator.SetBool("IsLeftSide", false);
             _firePoint.localPosition = new Vector3(Mathf.Abs(_firePoint.localPosition.x), _firePoint.localPosition.y, _firePoint.localPosition.z);
         }
     }
