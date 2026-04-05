@@ -744,7 +744,7 @@ MonoBehaviour:
   _enemyMask:
     serializedVersion: 2
     m_Bits: 64
-  _bulltetPrefab: {fileID: 6391462522386653761, guid: 1c1649bee46b72b478bc4e5e0057658a, type: 3}
+  _bulltetPrefab: {fileID: 6391462522386653761, guid: aecd011d1ef90844d82f39d856b96d5a, type: 3}
   _firePoint: {fileID: 4537251472180772888}
   _upgradeUI: {fileID: 6515570178025859387}
   _upgradeBtn: {fileID: 1713928356127121106}
@@ -779,7 +779,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _flipPoint: {fileID: 6866322782631488368}
   _firePoint: {fileID: 4537251472180772888}
-  _shootAnimationDuration: 0.2
   _rangerTowerAnimator: {fileID: 3001716400615791408}
 --- !u!114 &603634887876220209
 MonoBehaviour:

@@ -12,10 +12,9 @@ GameObject:
   - component: {fileID: 7900644031845734460}
   - component: {fileID: 7742562565632912558}
   - component: {fileID: 7487994233721778092}
-  - component: {fileID: 4418887094997263509}
   - component: {fileID: 1653012432950586054}
   m_Layer: 7
-  m_Name: Arrow
+  m_Name: ArrowLv2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -160,22 +159,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 0
---- !u!114 &4418887094997263509
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6391462522386653761}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e8877ec2e0855cb4685a88fa9ecd85a4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  speed: 4
-  maxHeight: 3
-  damage: 1
-  target: {fileID: 0}
 --- !u!114 &1653012432950586054
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -190,4 +173,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _rb: {fileID: 7487994233721778092}
   _bulletSpeed: 10
-  _bulletDamage: 1
+  _bulletDamage: 1.5
