@@ -31,6 +31,7 @@ public class Bullet : MonoBehaviour
         if (_hasReachedTarget)
         {
             _rb.velocity = Vector2.zero;
+            this.gameObject.GetComponent<Collider2D>().enabled = false;  // Vô hiệu hóa collider để tránh va chạm thêm
             _destroyTimer += Time.fixedDeltaTime;
             if (_destroyTimer >= 1f)
             {

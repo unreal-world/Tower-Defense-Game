@@ -8,7 +8,7 @@ public class EnemyManager : MonoBehaviour
     [Header("Attributes")]
     [SerializeField] private float _maxHealth = 2f;
     [SerializeField] private int _currencyReward = 50;
-    [SerializeField] private Slider _slider;
+    [SerializeField] private Slider _healthBarSlider;
     [SerializeField] private EnemyAnim _enemyAnim;
     [SerializeField] private EnemyMovement _enemyMovement;
 
@@ -19,9 +19,9 @@ public class EnemyManager : MonoBehaviour
     private void Start()
     {
         _currentHealth = _maxHealth;
-        _slider.value = 1f;
+        _healthBarSlider.value = 1f;
 
-        _slider.gameObject.SetActive(false);
+        _healthBarSlider.gameObject.SetActive(false);
     }
 
     public void TakeDamage(float damage)
@@ -29,17 +29,18 @@ public class EnemyManager : MonoBehaviour
         if (isEnemyDead)
             return;
 
-        _slider.gameObject.SetActive(true);
+        _healthBarSlider.gameObject.SetActive(true);
 
         _currentHealth -= damage;
-        _slider.value = _currentHealth / _maxHealth;
-        if (_currentHealth <= 0 && !isEnemyDead)
+        _healthBarSlider.value = _currentHealth / _maxHealth;
+        if (_currentHealth <= 0f && !isEnemyDead)
         {
             _enemyMovement.UpdateSpeed(0f);
+            this.gameObject.GetComponent<Collider2D>().enabled = false;  // Vô hiệu hóa collider để tránh va chạm thêm
             EnemySpawner.onEnemyDestroy.Invoke();   
             LevelManager.Instance.IncreaseCurrency(_currencyReward);
             isEnemyDead = true;
-            _slider.gameObject.SetActive(false);
+            _healthBarSlider.gameObject.SetActive(false);
             _enemyAnim.PlayDeathAnimation();
         }
     }

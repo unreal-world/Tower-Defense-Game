@@ -269,7 +269,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _maxHealth: 3
   _currencyReward: 50
-  _slider: {fileID: 1987296782878204544}
+  _healthBarSlider: {fileID: 1987296782878204544}
   _enemyAnim: {fileID: 1712720263078991750}
   _enemyMovement: {fileID: 2498504028780032936}
 --- !u!114 &2498504028780032936

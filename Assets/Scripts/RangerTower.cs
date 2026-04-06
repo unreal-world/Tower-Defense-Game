@@ -47,7 +47,7 @@ public class RangerTower : MonoBehaviour
 
         _rangerTowerAnim.FlipTowardsTarget(_target);
 
-        if (!CheckTargetIsInRange())
+        if (!CheckTargetIsInRange() || !CheckTargetIsAlive())
         {
             _target = null;
         }
@@ -93,6 +93,18 @@ public class RangerTower : MonoBehaviour
     private bool CheckTargetIsInRange()
     {
         return Vector2.Distance(transform.position, _target.position) <= _targetRange;
+    }
+
+    private bool CheckTargetIsAlive()
+    {
+        if (_target == null)
+            return false;
+
+        EnemyManager enemyManager = _target.GetComponent<EnemyManager>();
+        if (enemyManager != null && enemyManager.isEnemyDead)
+            return false;
+
+        return true;
     }
 
     public void OpenUpgradeUI()
