@@ -25,6 +25,11 @@ public class EnemyAnim : MonoBehaviour
         _animator.SetFloat("YRun", direction.y);
     }
 
+    public void ResetRunAnimation()
+    {
+        _animator.SetTrigger("Run");
+    }
+
     public void PlayDeathAnimation()
     {
         _currentDirection = GetComponent<EnemyMovement>().GetDirection().normalized;
@@ -44,6 +49,50 @@ public class EnemyAnim : MonoBehaviour
         else                                // Down 
         {
             _animator.SetTrigger("DownDeath");
+        }   
+    }
+
+    public void PlayAttackAnimation()
+    {
+        _currentDirection = GetComponent<EnemyMovement>().GetDirection().normalized;
+        
+        if (_currentDirection.x > 0.1f) // Right
+        {
+            _animator.SetTrigger("RightAttack");
+        }
+        else if (_currentDirection.x < -0.1f) // Left
+        {
+            _animator.SetTrigger("LeftAttack");
+        }
+        else if (_currentDirection.y > 0.1f) // Up
+        {
+            _animator.SetTrigger("UpAttack");
+        }
+        else                                // Down 
+        {
+            _animator.SetTrigger("DownAttack");
+        }   
+    }
+
+    public void PlayIdleAnimation()
+    {
+        _currentDirection = GetComponent<EnemyMovement>().GetDirection().normalized;
+        
+        if (_currentDirection.x > 0.1f) // Right
+        {
+            _animator.SetTrigger("RightIdle");
+        }
+        else if (_currentDirection.x < -0.1f) // Left
+        {
+            _animator.SetTrigger("LeftIdle");
+        }
+        else if (_currentDirection.y > 0.1f) // Up
+        {
+            _animator.SetTrigger("UpIdle");
+        }
+        else                                // Down 
+        {
+            _animator.SetTrigger("DownIdle");
         }   
     }
 }

@@ -17,6 +17,7 @@ public class Bullet : MonoBehaviour
     private Vector3 _targetPosition;  // Lưu vị trí target ban đầu
     private bool _hasReachedTarget = false;  // Kiểm tra đã chạm vị trí target
     private float _destroyTimer = 0f;  // Timer đợi trước khi destroy
+    private bool _isDealingDamage = false;
 
     public void SetTarget(Transform target)
     {
@@ -27,59 +28,70 @@ public class Bullet : MonoBehaviour
 
     private void FixedUpdate()
     {
-        // Nếu đã đạt vị trí target (nhưng enemy chết), dừng lại và đợi destroy
-        if (_hasReachedTarget)
+        // 1. Nếu đã đạt vị trí target hoặc đã va chạm, chỉ đếm ngược để xóa
+        if (_hasReachedTarget || _isDealingDamage)
         {
             _rb.velocity = Vector2.zero;
-            this.gameObject.GetComponent<Collider2D>().enabled = false;  // Vô hiệu hóa collider để tránh va chạm thêm
             _destroyTimer += Time.fixedDeltaTime;
-            if (_destroyTimer >= 1f)
+            if (_destroyTimer >= 0.5f) 
             {
                 Destroy(gameObject);
             }
             return;
         }
 
-        // Cập nhật vị trí target nếu enemy còn sống
-        if(_target != null)
+        // 2. Cập nhật vị trí nếu target còn sống
+        if (_target != null && _target.gameObject.activeInHierarchy)
         {
             _targetPosition = _target.position;
         }
 
-        // Bay đến vị trí target
-        Vector2 direction = (_targetPosition - transform.position).normalized;
+        // 3. Di chuyển
+        Vector2 direction = ((Vector2)_targetPosition - (Vector2)transform.position).normalized;
         _rb.velocity = direction * _bulletSpeed;
 
-        // Xoay mũi tên theo hướng bay
-        UpdateRotation(transform.position);
-        _lastPosition = transform.position;
+        // 4. Xoay theo hướng vận tốc
+        if (_rb.velocity.sqrMagnitude > 0.1f)
+        {
+            float angle = Mathf.Atan2(_rb.velocity.y, _rb.velocity.x) * Mathf.Rad2Deg - 90f;
+            transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
+        }
 
-        // Kiểm tra khi chạm vị trị target (ngay cả khi target đã chết)
-        float distanceToTarget = Vector3.Distance(transform.position, _targetPosition);
-        if (distanceToTarget < 0.1f)  // Nếu sát vào vị trí target
+        // 5. Kiểm tra khoảng cách bằng sqrMagnitude (Nhanh hơn Distance)
+        float distanceSqr = ((Vector2)_targetPosition - (Vector2)transform.position).sqrMagnitude;
+        if (distanceSqr < 0.01f) // 0.1 * 0.1 = 0.01
         {
             _hasReachedTarget = true;
             _destroyTimer = 0f;
-        }
-    }
-
-    private void UpdateRotation(Vector3 currentPos)
-    {
-        // Tính hướng từ vị trí frame trước đến vị trí hiện tại
-        Vector3 direction = currentPos - _lastPosition;
-        if (direction != Vector3.zero)
-        {
-            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f;  // -90f để mũi tên hướng lên
-            transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
+            // Tắt collider ngay khi đến đích để tránh va chạm nhầm thằng khác
+            if (TryGetComponent<Collider2D>(out Collider2D col)) col.enabled = false;
         }
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        // 1. Kiểm tra Khóa: Nếu đang xử lý va chạm rồi thì thoát ngay
+        if (_isDealingDamage) return;
+
         if (collision.gameObject.layer == LayerMask.NameToLayer("Enemy"))
         {
-            collision.gameObject.GetComponent<EnemyManager>().TakeDamage(_bulletDamage);
+            // 2. Bật Khóa ngay lập tức
+            _isDealingDamage = true;
+
+            // 3. Tắt Collider và dừng đạn
+            GetComponent<Collider2D>().enabled = false;
+            _rb.velocity = Vector2.zero;
+
+            // 4. Gây sát thương
+            EnemyManager enemy = collision.gameObject.GetComponent<EnemyManager>();
+            if (enemy != null)
+            {
+                enemy.TakeDamage(_bulletDamage);
+            }
+
+            // 5. Xóa đạn
             Destroy(gameObject);
         }
     }
 }
+

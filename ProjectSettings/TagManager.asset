@@ -13,7 +13,7 @@ TagManager:
   - UI
   - Enemy
   - Bullet
-  - 
+  - Player
   - 
   - 
   - 
@@ -55,4 +55,7 @@ TagManager:
     locked: 0
   - name: UI
     uniqueID: 886799415
+    locked: 0
+  - name: Player
+    uniqueID: 4173758957
     locked: 0

@@ -37,7 +37,7 @@ public class RangerTower : MonoBehaviour
         _upgradeBtn.onClick.AddListener(UpgradeTower);
     }
 
-    private void FixedUpdate()
+    private void Update()
     {
         if (_target == null)
         {
@@ -101,7 +101,7 @@ public class RangerTower : MonoBehaviour
             return false;
 
         EnemyManager enemyManager = _target.GetComponent<EnemyManager>();
-        if (enemyManager != null && enemyManager.isEnemyDead)
+        if (enemyManager != null && enemyManager.IsEnemyDead)
             return false;
 
         return true;

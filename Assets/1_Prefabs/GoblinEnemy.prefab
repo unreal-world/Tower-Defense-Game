@@ -269,9 +269,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _maxHealth: 3
   _currencyReward: 50
+  _range: 0.5
+  _attackSpeed: 1
   _healthBarSlider: {fileID: 1987296782878204544}
   _enemyAnim: {fileID: 1712720263078991750}
   _enemyMovement: {fileID: 2498504028780032936}
+  _playerMask:
+    serializedVersion: 2
+    m_Bits: 256
 --- !u!114 &2498504028780032936
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -285,7 +290,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _rb: {fileID: 3714377355409877968}
-  _moveSpeed: 2
+  _moveSpeed: 4
 --- !u!114 &1712720263078991750
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -315,7 +320,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDrag: 0
   m_AngularDrag: 0.05
-  m_GravityScale: 1
+  m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -358,7 +363,7 @@ BoxCollider2D:
     m_Bits: 4294967295
   m_IsTrigger: 0
   m_UsedByEffector: 0
-  m_UsedByComposite: 1
+  m_UsedByComposite: 0
   m_Offset: {x: 0.007437095, y: -0.06507456}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
