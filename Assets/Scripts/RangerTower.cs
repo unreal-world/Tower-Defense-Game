@@ -17,7 +17,7 @@ public class RangerTower : MonoBehaviour
 
     [Header("Attributes")]
     [SerializeField] private float _targetRange = 3f;
-    [SerializeField] private float _bulletPerSecond = 1f;
+    [SerializeField] private float _attackSpeed = 1f;
     [SerializeField] private int _baseUpgradeCost = 100;
 
     private float _bulltetPerSecondBase;
@@ -25,12 +25,13 @@ public class RangerTower : MonoBehaviour
     private UpgradeTowerManager _upgradeTowerManager;
 
     private Transform _target;
-    private float _fireCooldown = 10f; // Start ready to fire
+    private float _fireCooldown; // Start ready to fire
 
     private void Start()
     {
-        _bulltetPerSecondBase = _bulletPerSecond;
+        //_bulltetPerSecondBase = _bulletPerSecond;
         _targetRangeBase = _targetRange;
+        _fireCooldown = 0f; // Start ready to fire
 
         _upgradeTowerManager = GetComponent<UpgradeTowerManager>();
 
@@ -39,6 +40,8 @@ public class RangerTower : MonoBehaviour
 
     private void Update()
     {
+        _fireCooldown -= Time.deltaTime;
+
         if (_target == null)
         {
             FindTarget();
@@ -53,11 +56,10 @@ public class RangerTower : MonoBehaviour
         }
         else
         {
-            _fireCooldown += Time.deltaTime;
-            if (_fireCooldown >= 1f / _bulletPerSecond)
+            if (_fireCooldown <= 0f)
             {
                 Shoot();
-                _fireCooldown = 0f;
+                _fireCooldown = 1f / _attackSpeed;
             }
         }
     }
@@ -138,6 +140,7 @@ public class RangerTower : MonoBehaviour
     {
         return _target;
     }
+
     public void SetTarget(Transform target)
     {
         _target = target;

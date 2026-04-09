@@ -36,6 +36,8 @@ public class EnemyManager : MonoBehaviour
 
     private void Update()
     {
+        _attackCooldown  -= Time.deltaTime;
+        
         if (_playerTarget == null)
         {
             FindTarget();
@@ -62,10 +64,6 @@ public class EnemyManager : MonoBehaviour
             if (_attackCooldown <= 0f)
             {
                 Attack();
-            }
-            else
-            {
-                _attackCooldown -= Time.deltaTime;
             }
         }
     }
