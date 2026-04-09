@@ -8,91 +8,40 @@ public class EnemyAnim : MonoBehaviour
     [SerializeField] private Animator _animator;
     [SerializeField] private EnemyMovement _enemyMovement;
 
-    private Vector2 _currentDirection = Vector2.zero;
+    // Cache các ID để tăng hiệu suất
+    private static readonly int XRun = Animator.StringToHash("XRun");
+    private static readonly int YRun = Animator.StringToHash("YRun");
+    private static readonly int AttackTag = Animator.StringToHash("Attack");
+    private static readonly int IdleTag = Animator.StringToHash("Idle");
+    private static readonly int RunTag = Animator.StringToHash("Run");
+    private static readonly int DeathTag = Animator.StringToHash("Death");
 
-    private void FixedUpdate()
+    private void Update()
     {
-        RunAnimation();
+        UpdateAnimationDirection();
     }
 
-    private void RunAnimation()
+    // Các hàm này giờ chỉ tập trung vào việc kích hoạt Trigger
+    public void PlayDeathAnimation() => _animator.SetTrigger(DeathTag);
+    public void PlayAttackAnimation() => _animator.SetTrigger(AttackTag);
+    public void PlayIdleAnimation() => _animator.SetTrigger(IdleTag);
+    public void PlayRunAnimation() => _animator.SetTrigger(RunTag);
+
+    private void UpdateAnimationDirection()
     {
-        if (_enemyMovement == null || _animator == null)
+        if (_enemyMovement == null || _animator == null) 
             return;
 
         Vector2 direction = _enemyMovement.GetDirection();
-        _animator.SetFloat("XRun", direction.x);
-        _animator.SetFloat("YRun", direction.y);
+        _animator.SetFloat(XRun, direction.x);
+        _animator.SetFloat(YRun, direction.y);
     }
 
-    public void ResetRunAnimation()
+    public void ResetAnimationTriggers()
     {
-        _animator.SetTrigger("Run");
+        _animator.ResetTrigger(RunTag);
+        _animator.ResetTrigger(AttackTag);
+        _animator.ResetTrigger(IdleTag);
     }
 
-    public void PlayDeathAnimation()
-    {
-        _currentDirection = GetComponent<EnemyMovement>().GetDirection().normalized;
-        
-        if (_currentDirection.x > 0.1f) // Right
-        {
-            _animator.SetTrigger("RightDeath");
-        }
-        else if (_currentDirection.x < -0.1f) // Left
-        {
-            _animator.SetTrigger("LeftDeath");
-        }
-        else if (_currentDirection.y > 0.1f) // Up
-        {
-            _animator.SetTrigger("UpDeath");
-        }
-        else                                // Down 
-        {
-            _animator.SetTrigger("DownDeath");
-        }   
-    }
-
-    public void PlayAttackAnimation()
-    {
-        _currentDirection = GetComponent<EnemyMovement>().GetDirection().normalized;
-        
-        if (_currentDirection.x > 0.1f) // Right
-        {
-            _animator.SetTrigger("RightAttack");
-        }
-        else if (_currentDirection.x < -0.1f) // Left
-        {
-            _animator.SetTrigger("LeftAttack");
-        }
-        else if (_currentDirection.y > 0.1f) // Up
-        {
-            _animator.SetTrigger("UpAttack");
-        }
-        else                                // Down 
-        {
-            _animator.SetTrigger("DownAttack");
-        }   
-    }
-
-    public void PlayIdleAnimation()
-    {
-        _currentDirection = GetComponent<EnemyMovement>().GetDirection().normalized;
-        
-        if (_currentDirection.x > 0.1f) // Right
-        {
-            _animator.SetTrigger("RightIdle");
-        }
-        else if (_currentDirection.x < -0.1f) // Left
-        {
-            _animator.SetTrigger("LeftIdle");
-        }
-        else if (_currentDirection.y > 0.1f) // Up
-        {
-            _animator.SetTrigger("UpIdle");
-        }
-        else                                // Down 
-        {
-            _animator.SetTrigger("DownIdle");
-        }   
-    }
 }

@@ -2954,7 +2954,7 @@ Transform:
   m_GameObject: {fileID: 757028292}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.6, y: -4.98, z: 0}
+  m_LocalPosition: {x: 0.48, y: -3.97, z: 0}
   m_LocalScale: {x: 5, y: 5, z: 5}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -3050,7 +3050,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &824321488
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3168,10 +3168,10 @@ RectTransform:
   - {fileID: 940172751}
   m_Father: {fileID: 2092016683}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 125, y: -35}
+  m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &863362727
 MonoBehaviour:
@@ -4027,8 +4027,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enemyPrefab:
-  - {fileID: 4982745036914121164, guid: 9145ebfcb2e41584da524539216fc2e1, type: 3}
-  _baseEnemiesToSpawn: 5
+  - {fileID: 4982745036914121164, guid: c26e93b4fb69b794cbce8d0792dbe07d, type: 3}
+  _baseEnemiesToSpawn: 1
   _enemiesPerSecond: 1
   _timeBetweenWaves: 1
   _difficultScalingFactor: 0.75
@@ -4371,10 +4371,10 @@ RectTransform:
   - {fileID: 79842884}
   m_Father: {fileID: 2092016683}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 125, y: -105}
+  m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1889608636
 MonoBehaviour:

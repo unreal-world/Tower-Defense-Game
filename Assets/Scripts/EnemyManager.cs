@@ -20,6 +20,7 @@ public class EnemyManager : MonoBehaviour
     private float _currentHealth;
     private float _attackCooldown;
     private Transform _playerTarget;
+    private bool _isSearching = false;
 
     public bool IsEnemyDead { get; private set; } = false;
 
@@ -28,7 +29,7 @@ public class EnemyManager : MonoBehaviour
     {
         _currentHealth = _maxHealth;
         _healthBarSlider.value = 1f;
-        _attackCooldown = 0f;
+        _attackCooldown = 1f / _attackSpeed;
 
         _healthBarSlider.gameObject.SetActive(false);
     }
@@ -43,13 +44,21 @@ public class EnemyManager : MonoBehaviour
 
         if (CheckTargetIsInRange() == false)
         {
-            _playerTarget = null;
-            Debug.Log("Player out of range, searching for new target...");
-            _enemyAnim.ResetRunAnimation();
-            _enemyMovement.ResetSpeed();
+            if (!_isSearching)
+            {
+                _playerTarget = null;
+                Debug.Log("Player out of range, searching for new target...");
+                _enemyAnim.ResetAnimationTriggers();
+                _enemyAnim.PlayRunAnimation(); // Chuyển sang chạy để tìm tiếp
+                _enemyMovement.ResetSpeed();
+                _isSearching = true;
+            }
         }
         else
         {
+            _isSearching = false;
+            _enemyAnim.PlayIdleAnimation(); // Chuyển sang idle khi có mục tiêu trong tầm
+            _enemyMovement.UpdateSpeed(0f); // Dừng di chuyển khi có mục tiêu trong tầm
             if (_attackCooldown <= 0f)
             {
                 Attack();
@@ -124,9 +133,7 @@ public class EnemyManager : MonoBehaviour
 
     private void Attack()
     {
-        _enemyAnim.PlayIdleAnimation();
         _enemyAnim.PlayAttackAnimation();
-        _enemyMovement.UpdateSpeed(0f); // Dừng di chuyển khi tấn công
         _attackCooldown = 1f / _attackSpeed;
     }
 
