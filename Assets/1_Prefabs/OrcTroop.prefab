@@ -58,7 +58,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.8962264, g: 0, b: 0.13578235, a: 1}
+  m_Color: {r: 0, g: 0.19377357, b: 0.8980392, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -269,6 +269,7 @@ MonoBehaviour:
   _maxHealth: 2
   _attackRange: 2
   _attackSpeed: 1
+  _moveSpeed: 2
   _healthBarSlider: {fileID: 1987296782878204544}
   _troopAnim: {fileID: 360420502921125024}
   _enemyMask:
@@ -287,7 +288,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _animator: {fileID: 6614939359087311443}
-  _enemyMovement: {fileID: 0}
 --- !u!50 &3714377355409877968
 Rigidbody2D:
   serializedVersion: 4

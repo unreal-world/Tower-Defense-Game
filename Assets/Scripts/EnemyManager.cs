@@ -8,7 +8,7 @@ public class EnemyManager : MonoBehaviour
     [Header("Attributes")]
     [SerializeField] private float _maxHealth = 2f;
     [SerializeField] private int _currencyReward = 50;
-    [SerializeField] private float _range = 2f;
+    [SerializeField] private float _attackRange = 1f;
     [SerializeField] private float _attackSpeed = 1f;
 
     [Header("References")]
@@ -21,9 +21,11 @@ public class EnemyManager : MonoBehaviour
     private float _attackCooldown;
     private Transform _playerTarget;
     private bool _isSearching = false;
+    private float _detectionRange = 2f;
+    private bool _isAttacking = false;
 
+    public bool HasTarget => _playerTarget != null;
     public bool IsEnemyDead { get; private set; } = false;
-
 
     private void Start()
     {
@@ -36,35 +38,77 @@ public class EnemyManager : MonoBehaviour
 
     private void Update()
     {
-        _attackCooldown  -= Time.deltaTime;
-        
+        // 1. Chặn toàn bộ logic nếu quái đã chết
+        if (IsEnemyDead) return;
+
+        _attackCooldown -= Time.deltaTime;
+
+        // 2. Xác thực mục tiêu: Bỏ mục tiêu nếu nó đã bị hủy, tắt GameObject, hoặc tắt Collider
+        if (_playerTarget != null)
+        {
+            Collider2D targetCollider = _playerTarget.GetComponent<Collider2D>();
+            if (!_playerTarget.gameObject.activeInHierarchy || (targetCollider != null && !targetCollider.enabled))
+            {
+                _playerTarget = null;
+            }
+        }
+
+        // 3. Nếu KHÔNG CÓ mục tiêu -> Đi tìm
         if (_playerTarget == null)
         {
             FindTarget();
-            return;
-        }
 
-        if (CheckTargetIsInRange() == false)
-        {
-            if (!_isSearching)
+            if (_playerTarget == null) // Tìm xong vẫn không thấy -> Trở lại trạng thái di chuyển bình thường
             {
-                _playerTarget = null;
-                Debug.Log("Player out of range, searching for new target...");
-                _enemyAnim.ResetAnimationTriggers();
-                _enemyAnim.PlayRunAnimation(); // Chuyển sang chạy để tìm tiếp
-                _enemyMovement.ResetSpeed();
-                _isSearching = true;
+                if (!_isSearching)
+                {
+                    _isSearching = true;
+                    _isAttacking = false;
+                    _enemyMovement.ResetSpeed(); // Đi tiếp theo đường mặc định
+                    _enemyAnim.PlayRunAnimation();
+                }
+                return;
             }
         }
-        else
+
+        // --- TỪ ĐÂY TRỞ ĐI: CHẮC CHẮN ĐÃ CÓ MỤC TIÊU HỢP LỆ ---
+
+        // 4. Kiểm tra tầm phát hiện (Detection Range)
+        if (!CheckTargetIsInDetectionRange())
         {
-            _isSearching = false;
-            _enemyAnim.PlayIdleAnimation(); // Chuyển sang idle khi có mục tiêu trong tầm
-            _enemyMovement.UpdateSpeed(0f); // Dừng di chuyển khi có mục tiêu trong tầm
+            // Rời khỏi tầm phát hiện -> Bỏ mục tiêu
+            _playerTarget = null;
+            _enemyMovement.ClearMoveTarget();
+            return; // Return để frame sau nó tự động quay lại bước 3 (Đi tìm)
+        }
+
+        // 5. Kiểm tra tầm đánh (Attack Range)
+        if (CheckTargetIsInAttackRange())
+        {
+            // TRONG TẦM ĐÁNH -> Dừng lại và tấn công
+            if (!_isAttacking)
+            {
+                Debug.Log("Target in attack range: " + _playerTarget.name);
+                _isSearching = false;
+                _isAttacking = true;
+                _enemyMovement.UpdateSpeed(0f); // Dừng hẳn lại
+                _enemyAnim.PlayIdleAnimation(); // Đứng chờ
+            }
+
             if (_attackCooldown <= 0f)
             {
                 Attack();
             }
+        }
+        else
+        {
+            // TRONG TẦM PHÁT HIỆN nhưng NGOÀI TẦM ĐÁNH -> Tiến lại gần mục tiêu
+            _isSearching = false;
+            _isAttacking = false;
+
+            _enemyMovement.ResetSpeed();
+            _enemyMovement.SetMoveTarget(_playerTarget);
+            _enemyAnim.PlayRunAnimation(); // Đảm bảo quái chạy animation Run khi lao tới lính
         }
     }
 
@@ -94,16 +138,10 @@ public class EnemyManager : MonoBehaviour
         Destroy(gameObject);
     }
 
-    private void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, _range);
-    }
-
     private void FindTarget()
     {
         // Tìm tất cả các Collider trong tầm
-        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, _range, _playerMask);
+        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, _detectionRange, _playerMask);
 
         if (hits.Length > 0)
         {
@@ -121,7 +159,7 @@ public class EnemyManager : MonoBehaviour
                 }
             }
 
-            if (minDistance <= _range)
+            if (minDistance <= _detectionRange)
             {
                 _playerTarget = closestTarget;
                 Debug.Log("Player found: " + _playerTarget.name);
@@ -135,9 +173,24 @@ public class EnemyManager : MonoBehaviour
         _attackCooldown = 1f / _attackSpeed;
     }
 
-    private bool CheckTargetIsInRange()
+    private bool CheckTargetIsInDetectionRange()
     {
         // Dùng chung một công thức tính với FindTarget
-        return Vector2.Distance(transform.position, _playerTarget.position) <= _range;
+        return Vector2.Distance(transform.position, _playerTarget.position) <= _detectionRange;
+    }
+
+    private bool CheckTargetIsInAttackRange()
+    {
+        // Dùng chung một công thức tính với FindTarget
+        return Vector2.Distance(transform.position, _playerTarget.position) <= _attackRange;
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, _attackRange);
+
+        Gizmos.color = Color.green;
+        Gizmos.DrawWireSphere(transform.position, _detectionRange);
     }
 }

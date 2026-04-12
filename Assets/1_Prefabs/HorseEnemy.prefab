@@ -407,7 +407,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _maxHealth: 3
   _currencyReward: 50
-  _range: 2
+  _attackRange: 1
   _attackSpeed: 1
   _healthBarSlider: {fileID: 3427713640999077908}
   _enemyAnim: {fileID: 1712720263078991750}
@@ -428,6 +428,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _rb: {fileID: 3714377355409877968}
+  _enemyManager: {fileID: 6307545021766814746}
   _moveSpeed: 2
 --- !u!114 &1712720263078991750
 MonoBehaviour:

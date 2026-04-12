@@ -2,46 +2,40 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EnemyAnim : MonoBehaviour
+public class EnemyAnim : UnitAnim
 {
-    [Header("Animation Settings")]
-    [SerializeField] private Animator _animator;
+    [Header("Atributes")]
     [SerializeField] private EnemyMovement _enemyMovement;
-
-    // Cache các ID để tăng hiệu suất
-    private static readonly int XRun = Animator.StringToHash("XRun");
-    private static readonly int YRun = Animator.StringToHash("YRun");
-    private static readonly int AttackTag = Animator.StringToHash("Attack");
-    private static readonly int IdleTag = Animator.StringToHash("Idle");
-    private static readonly int RunTag = Animator.StringToHash("Run");
-    private static readonly int DeathTag = Animator.StringToHash("Death");
 
     private void Update()
     {
         UpdateAnimationDirection();
     }
 
-    // Các hàm này giờ chỉ tập trung vào việc kích hoạt Trigger
-    public void PlayDeathAnimation() => _animator.SetTrigger(DeathTag);
-    public void PlayAttackAnimation() => _animator.SetTrigger(AttackTag);
-    public void PlayIdleAnimation() => _animator.SetTrigger(IdleTag);
-    public void PlayRunAnimation() => _animator.SetTrigger(RunTag);
-
     private void UpdateAnimationDirection()
     {
-        if (_enemyMovement == null || _animator == null) 
+        if (_enemyMovement == null || _animator == null)
             return;
 
         Vector2 direction = _enemyMovement.GetDirection();
-        _animator.SetFloat(XRun, direction.x);
-        _animator.SetFloat(YRun, direction.y);
+        
+        // Chỉ update animation khi có movement (direction != 0)
+        // Nếu direction = (0,0) -> bỏ qua, để Idle animation play
+        if (direction != Vector2.zero)
+        {
+            _animator.SetFloat(XRun, direction.x);
+            _animator.SetFloat(YRun, direction.y);
+        }
     }
 
-    public void ResetAnimationTriggers()
+    // Override để reset hướng khi chuyển sang Idle (tránh animation Blend Tree bị ảnh hưởng)
+    public override void PlayIdleAnimation()
     {
-        _animator.ResetTrigger(RunTag);
-        _animator.ResetTrigger(AttackTag);
-        _animator.ResetTrigger(IdleTag);
+        if (_enemyMovement != null)
+        {
+            _enemyMovement.SetDirection(Vector2.zero);
+        }
+        base.PlayIdleAnimation();
     }
 
 }

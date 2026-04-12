@@ -6,45 +6,80 @@ public class EnemyMovement : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private Rigidbody2D _rb;
+    [SerializeField] private EnemyManager _enemyManager;
 
     [Header("Attributes")]
     [SerializeField] private float _moveSpeed = 2f;
 
-    private Transform _target;
+    private Transform _waypointTarget; // Mục tiêu là các điểm trên đường đi
     private int _pathIndex = 0;
     private float _baseSpeed;
+    private Vector2 _currentDirection; // THÊM DÒNG NÀY: Để nhớ hướng đi hiện tại
+    private Transform _moveTarget; // Mục tiêu để đuổi (từ EnemyManager)
 
     private void Start()
     {
         _baseSpeed = _moveSpeed;
-        _target = LevelManager.Instance.path[_pathIndex];
+
+        // Tránh lỗi nếu chưa có đường đi
+        if (LevelManager.Instance != null && LevelManager.Instance.path.Length > 0)
+        {
+            _waypointTarget = LevelManager.Instance.path[_pathIndex];
+        }
     }
 
     private void Update()
     {
-        if (Vector2.Distance(_target.position, transform.position) < 0.1f)
-        {
-            _pathIndex++;
+        // Nếu Manager đang có mục tiêu (đuổi/đánh lính) -> Dừng check chuyển Waypoint
+        if (_enemyManager != null && _enemyManager.HasTarget) return;
 
-            if (_pathIndex >= LevelManager.Instance.path.Length)
+        // Nếu KHÔNG có lính -> Đi theo đường tuần tra bình thường
+        if (_waypointTarget != null)
+        {
+            if (Vector2.Distance(_waypointTarget.position, transform.position) < 0.1f)
             {
-                EnemySpawner.onEnemyDestroy.Invoke();
-                Destroy(gameObject);
-                return; 
-            }
-            else
-            {
-                _target = LevelManager.Instance.path[_pathIndex];
+                _pathIndex++;
+
+                if (_pathIndex >= LevelManager.Instance.path.Length)
+                {
+                    EnemySpawner.onEnemyDestroy.Invoke();
+                    Destroy(gameObject);
+                    return;
+                }
+                else
+                {
+                    _waypointTarget = LevelManager.Instance.path[_pathIndex];
+                }
             }
         }
     }
 
     private void FixedUpdate()
     {
-        Vector2 direction = (_target.position - transform.position).normalized;
+        // Nếu không di chuyển (speed = 0) -> Dừng hẳn, không update direction
+        if (_moveSpeed <= 0f)
+        {
+            _rb.velocity = Vector2.zero;
+            return;
+        }
 
-        _rb.velocity = direction * _moveSpeed;
+        // Nếu có mục tiêu đuổi -> Di chuyển về phía mục tiêu + update direction
+        if (_moveTarget != null)
+        {
+            _currentDirection = (_moveTarget.position - transform.position).normalized;
+            _rb.velocity = _currentDirection * _moveSpeed;
+            return;
+        }
+
+        // Nếu không có mục tiêu đuổi -> Di chuyển theo waypoint
+        if (_waypointTarget != null)
+        {
+            _currentDirection = (_waypointTarget.position - transform.position).normalized;
+            _rb.velocity = _currentDirection * _moveSpeed;
+        }
     }
+
+    // --- CÁC HÀM TIỆN ÍCH DÀNH CHO ENEMY MANAGER GỌI ---
 
     public void UpdateSpeed(float newSpeed)
     {
@@ -56,12 +91,28 @@ public class EnemyMovement : MonoBehaviour
         _moveSpeed = _baseSpeed;
     }
 
+    // Manager gọi hàm này để đuổi lính
+    public void SetMoveTarget(Transform target)
+    {
+        _moveTarget = target;
+    }
+
+    // Xóa mục tiêu đuổi (khi lính ra khỏi tầm phát hiện)
+    public void ClearMoveTarget()
+    {
+        _moveTarget = null;
+    }
+
+    // Hàm để set direction (dùng cho animation khi Idle)
+    public void SetDirection(Vector2 direction)
+    {
+        _currentDirection = direction;
+    }
+
     public Vector2 GetDirection()
     {
-        if (_target == null)
-            return Vector2.zero;
-
-        return (_target.position - transform.position).normalized;
+        // Bây giờ chỉ việc trả về cái hướng mà quái đang thực sự đi!
+        return _currentDirection;
     }
 
 }
