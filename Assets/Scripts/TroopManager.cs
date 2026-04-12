@@ -104,6 +104,16 @@ public class TroopManager : MonoBehaviour
         Destroy(gameObject);
     }
 
+    private void Die()
+    {
+        // Troop tự xóa nó khỏi danh sách của LevelManager trước khi biến mất
+        if (LevelManager.Instance != null)
+        {
+            LevelManager.Instance.RemoveAttacker(this.transform, null); // Có thể sửa lại logic RemoveAttacker bên LevelManager một chút để ai cũng xóa được target
+        }
+        Destroy(gameObject);
+    }
+
     private void FindTarget()
     {
         // Tìm tất cả các Collider trong tầm

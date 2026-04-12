@@ -49,6 +49,7 @@ public class EnemyManager : MonoBehaviour
             Collider2D targetCollider = _playerTarget.GetComponent<Collider2D>();
             if (!_playerTarget.gameObject.activeInHierarchy || (targetCollider != null && !targetCollider.enabled))
             {
+                ClearAttackerFromTarget();
                 _playerTarget = null;
             }
         }
@@ -77,6 +78,7 @@ public class EnemyManager : MonoBehaviour
         if (!CheckTargetIsInDetectionRange())
         {
             // Rời khỏi tầm phát hiện -> Bỏ mục tiêu
+            ClearAttackerFromTarget();
             _playerTarget = null;
             _enemyMovement.ClearMoveTarget();
             return; // Return để frame sau nó tự động quay lại bước 3 (Đi tìm)
@@ -85,6 +87,20 @@ public class EnemyManager : MonoBehaviour
         // 5. Kiểm tra tầm đánh (Attack Range)
         if (CheckTargetIsInAttackRange())
         {
+            // Kiểm tra xem có quyền tấn công target này không
+            if (!LevelManager.Instance.CanAttackTarget(_playerTarget, this))
+            {
+                // Không có quyền -> Bỏ target và đi theo pathway
+                ClearAttackerFromTarget();
+                _playerTarget = null;
+                _isAttacking = false;
+                _isSearching = true;
+                _enemyMovement.ResetSpeed();
+                _enemyMovement.ClearMoveTarget();
+                _enemyAnim.PlayRunAnimation();
+                return;
+            }
+
             // TRONG TẦM ĐÁNH -> Dừng lại và tấn công
             if (!_isAttacking)
             {
@@ -123,6 +139,7 @@ public class EnemyManager : MonoBehaviour
         _healthBarSlider.value = _currentHealth / _maxHealth;
         if (_currentHealth <= 0f && !IsEnemyDead)
         {
+            ClearAttackerFromTarget();
             _enemyMovement.UpdateSpeed(0f);
             this.gameObject.GetComponent<Collider2D>().enabled = false;  // Vô hiệu hóa collider để tránh va chạm thêm
             EnemySpawner.onEnemyDestroy.Invoke();
@@ -135,31 +152,33 @@ public class EnemyManager : MonoBehaviour
 
     public void DestroyGameObject()
     {
+        ClearAttackerFromTarget();
         Destroy(gameObject);
     }
 
     private void FindTarget()
     {
-        // Tìm tất cả các Collider trong tầm
         Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, _detectionRange, _playerMask);
-
         if (hits.Length > 0)
         {
-            Transform closestTarget = hits[0].transform;
-            float minDistance = Vector2.Distance(transform.position, closestTarget.position);
+            Transform closestTarget = null;
+            float minDistance = Mathf.Infinity;
 
-            // Logic: Luôn tìm thằng gần nhất để tránh mục tiêu bị nhảy
             foreach (var hit in hits)
             {
-                float dist = Vector2.Distance(transform.position, hit.transform.position);
-                if (dist < minDistance)
+                // CHECK QUAN TRỌNG: Chỉ xét những mục tiêu chưa bị ai đánh, HOẶC đang bị chính con quái này đánh
+                if (LevelManager.Instance.CanAttackTarget(hit.transform, this))
                 {
-                    minDistance = dist;
-                    closestTarget = hit.transform;
+                    float dist = Vector2.Distance(transform.position, hit.transform.position);
+                    if (dist < minDistance)
+                    {
+                        minDistance = dist;
+                        closestTarget = hit.transform;
+                    }
                 }
             }
 
-            if (minDistance <= _detectionRange)
+            if (closestTarget != null)
             {
                 _playerTarget = closestTarget;
                 Debug.Log("Player found: " + _playerTarget.name);
@@ -183,6 +202,15 @@ public class EnemyManager : MonoBehaviour
     {
         // Dùng chung một công thức tính với FindTarget
         return Vector2.Distance(transform.position, _playerTarget.position) <= _attackRange;
+    }
+
+    /// Hủy đăng ký attacker từ LevelManager khi cần
+    private void ClearAttackerFromTarget()
+    {
+        if (_playerTarget != null && LevelManager.Instance != null)
+        {
+            LevelManager.Instance.RemoveAttacker(_playerTarget, this);
+        }
     }
 
     private void OnDrawGizmosSelected()

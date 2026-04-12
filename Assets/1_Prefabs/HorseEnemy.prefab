@@ -414,7 +414,7 @@ MonoBehaviour:
   _enemyMovement: {fileID: 2498504028780032936}
   _playerMask:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 768
 --- !u!114 &2498504028780032936
 MonoBehaviour:
   m_ObjectHideFlags: 0
