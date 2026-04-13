@@ -174,7 +174,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8819644080121842981}
   - component: {fileID: 5024458957176490249}
-  - component: {fileID: 6307545021766814746}
+  - component: {fileID: 221392373415151879}
   - component: {fileID: 2498504028780032936}
   - component: {fileID: 1712720263078991750}
   - component: {fileID: 3714377355409877968}
@@ -255,7 +255,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 1
---- !u!114 &6307545021766814746
+--- !u!114 &221392373415151879
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -267,16 +267,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c254eb47808366244b74591218f444a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _maxHealth: 3
+  _maxHealth: 2
   _currencyReward: 50
   _attackRange: 0.6
   _attackSpeed: 1
+  _attackDamage: 1
   _healthBarSlider: {fileID: 1987296782878204544}
   _enemyAnim: {fileID: 1712720263078991750}
   _enemyMovement: {fileID: 2498504028780032936}
   _playerMask:
     serializedVersion: 2
-    m_Bits: 512
+    m_Bits: 768
 --- !u!114 &2498504028780032936
 MonoBehaviour:
   m_ObjectHideFlags: 0

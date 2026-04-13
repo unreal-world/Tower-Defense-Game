@@ -18,13 +18,22 @@ public class EnemyAnim : UnitAnim
             return;
 
         Vector2 direction = _enemyMovement.GetDirection();
-        
-        // Chỉ update animation khi có movement (direction != 0)
-        // Nếu direction = (0,0) -> bỏ qua, để Idle animation play
+
+        // Snap về 4 hướng chính để tránh blend chéo gây trigger animation event 2 lần.
         if (direction != Vector2.zero)
         {
-            _animator.SetFloat(XRun, direction.x);
-            _animator.SetFloat(YRun, direction.y);
+            Vector2 cardinalDirection;
+            if (Mathf.Abs(direction.x) >= Mathf.Abs(direction.y))
+            {
+                cardinalDirection = new Vector2(Mathf.Sign(direction.x), 0f);
+            }
+            else
+            {
+                cardinalDirection = new Vector2(0f, Mathf.Sign(direction.y));
+            }
+
+            _animator.SetFloat(XRun, cardinalDirection.x);
+            _animator.SetFloat(YRun, cardinalDirection.y);
         }
     }
 

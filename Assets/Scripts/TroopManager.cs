@@ -89,7 +89,6 @@ public class TroopManager : MonoBehaviour
         _healthBarSlider.gameObject.SetActive(true);
 
         _currentHealth -= damage;
-        Debug.Log("Troop took damage: " + damage + ", current health: " + _currentHealth);
         _healthBarSlider.value = _currentHealth / _maxHealth;
         if (_currentHealth <= 0f)
         {
