@@ -10,6 +10,7 @@ public class EnemyManager : MonoBehaviour
     [SerializeField] private int _currencyReward = 50;
     [SerializeField] private float _attackRange = 1f;
     [SerializeField] private float _attackSpeed = 1f;
+    [SerializeField] private float _attackDamage = 1f;
 
     [Header("References")]
     [SerializeField] private Slider _healthBarSlider;
@@ -51,6 +52,8 @@ public class EnemyManager : MonoBehaviour
             {
                 ClearAttackerFromTarget();
                 _playerTarget = null;
+                
+                _enemyMovement.ClearMoveTarget();
             }
         }
 
@@ -65,6 +68,7 @@ public class EnemyManager : MonoBehaviour
                 {
                     _isSearching = true;
                     _isAttacking = false;
+                    _enemyMovement.ClearMoveTarget();
                     _enemyMovement.ResetSpeed(); // Đi tiếp theo đường mặc định
                     _enemyAnim.PlayRunAnimation();
                 }
@@ -88,7 +92,7 @@ public class EnemyManager : MonoBehaviour
         if (CheckTargetIsInAttackRange())
         {
             // Kiểm tra xem có quyền tấn công target này không
-            if (!LevelManager.Instance.CanAttackTarget(_playerTarget, this))
+            if (!LevelManager.Instance.IsTargetAvailable(_playerTarget, this))
             {
                 // Không có quyền -> Bỏ target và đi theo pathway
                 ClearAttackerFromTarget();
@@ -113,7 +117,8 @@ public class EnemyManager : MonoBehaviour
 
             if (_attackCooldown <= 0f)
             {
-                Attack();
+                _enemyAnim.PlayAttackAnimation();
+                _attackCooldown = 1f / _attackSpeed;
             }
         }
         else
@@ -150,12 +155,6 @@ public class EnemyManager : MonoBehaviour
         }
     }
 
-    public void DestroyGameObject()
-    {
-        ClearAttackerFromTarget();
-        Destroy(gameObject);
-    }
-
     private void FindTarget()
     {
         Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, _detectionRange, _playerMask);
@@ -167,7 +166,7 @@ public class EnemyManager : MonoBehaviour
             foreach (var hit in hits)
             {
                 // CHECK QUAN TRỌNG: Chỉ xét những mục tiêu chưa bị ai đánh, HOẶC đang bị chính con quái này đánh
-                if (LevelManager.Instance.CanAttackTarget(hit.transform, this))
+                if (LevelManager.Instance.IsTargetAvailable(hit.transform, this))
                 {
                     float dist = Vector2.Distance(transform.position, hit.transform.position);
                     if (dist < minDistance)
@@ -181,15 +180,22 @@ public class EnemyManager : MonoBehaviour
             if (closestTarget != null)
             {
                 _playerTarget = closestTarget;
+                LevelManager.Instance.LockTarget(_playerTarget, this);
                 Debug.Log("Player found: " + _playerTarget.name);
             }
         }
     }
 
+    //Được call từ animation event trong Death animation clip
+     private void DestroyGameObject()
+    {
+        Destroy(gameObject);
+    }
+
+    //Attack được call từ animation event trong Attack animation clip
     private void Attack()
     {
-        _enemyAnim.PlayAttackAnimation();
-        _attackCooldown = 1f / _attackSpeed;
+        _playerTarget.GetComponent<TroopManager>()?.TakeDamage(_attackDamage);
     }
 
     private bool CheckTargetIsInDetectionRange()

@@ -10,6 +10,7 @@ public class TroopManager : MonoBehaviour
     [SerializeField] private float _attackRange = 2f;
     [SerializeField] private float _attackSpeed = 1f;
     [SerializeField] private float _moveSpeed = 2f;
+    [SerializeField] private float _attackDamage = 1f;
 
     [Header("References")]
     [SerializeField] private Slider _healthBarSlider;
@@ -24,7 +25,7 @@ public class TroopManager : MonoBehaviour
     private float _findTargetRange = 2f;
     private float _baseSpeed;
 
-    //public bool IsEnemyDead { get; private set; } = false;
+    public bool IsDead { get; private set; } = false;
 
 
     private void Start()
@@ -82,35 +83,27 @@ public class TroopManager : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
-        //if (IsEnemyDead)
-        // return;
+        if (IsDead)
+            return;
 
         _healthBarSlider.gameObject.SetActive(true);
 
         _currentHealth -= damage;
+        Debug.Log("Troop took damage: " + damage + ", current health: " + _currentHealth);
         _healthBarSlider.value = _currentHealth / _maxHealth;
         if (_currentHealth <= 0f)
         {
             this.gameObject.GetComponent<Collider2D>().enabled = false;  // Vô hiệu hóa collider để tránh va chạm thêm
-            EnemySpawner.onEnemyDestroy.Invoke();
-            // IsEnemyDead = true;
+            IsDead = true;
             _healthBarSlider.gameObject.SetActive(false);
+            //ClearAttackerFromTarget();
             _troopAnim.PlayDeathAnimation();
         }
     }
 
-    public void DestroyGameObject()
+    //Được call từ animation event trong Death animation clip
+    private void DestroyGameObject()
     {
-        Destroy(gameObject);
-    }
-
-    private void Die()
-    {
-        // Troop tự xóa nó khỏi danh sách của LevelManager trước khi biến mất
-        if (LevelManager.Instance != null)
-        {
-            LevelManager.Instance.RemoveAttacker(this.transform, null); // Có thể sửa lại logic RemoveAttacker bên LevelManager một chút để ai cũng xóa được target
-        }
         Destroy(gameObject);
     }
 

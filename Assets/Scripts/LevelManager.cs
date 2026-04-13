@@ -22,7 +22,7 @@ public class LevelManager : MonoBehaviour
             Destroy(gameObject);
             return;
         }
-        
+
         Instance = this;
     }
 
@@ -50,26 +50,6 @@ public class LevelManager : MonoBehaviour
         }
     }
 
-    /// Enemy muốn tấn công target - Kiểm tra xem target đã bị Enemy khác tấn công chưa
-    public bool CanAttackTarget(Transform target, EnemyManager enemy)
-    {
-        // Nếu target chưa bị ai tấn công → cho phép
-        if (!_targetAttackers.ContainsKey(target))
-        {
-            _targetAttackers[target] = enemy;
-            return true;
-        }
-        
-        // Nếu đang bị enemy này tấn công → cho phép
-        if (_targetAttackers[target] == enemy)
-        {
-            return true;
-        }
-
-        // Enemy khác đang tấn công → từ chối
-        return false;
-    }
-
     /// Hủy đăng ký Enemy đang tấn công target
     public void RemoveAttacker(Transform target, EnemyManager enemy)
     {
@@ -77,5 +57,27 @@ public class LevelManager : MonoBehaviour
         {
             _targetAttackers.Remove(target);
         }
+    }
+
+    // Hàm này CHỈ ĐỂ KIỂM TRA, tuyệt đối không ghi sổ
+    public bool IsTargetAvailable(Transform target, EnemyManager enemy)
+    {
+        if (!_targetAttackers.ContainsKey(target))
+        {
+            return true; // Rảnh
+        }
+
+        if (_targetAttackers[target] == enemy)
+        {
+            return true; // Chính mình đang đánh
+        }
+
+        return false; // Bị đứa khác đánh
+    }
+
+    // Hàm này CHỈ ĐỂ KHÓA MỤC TIÊU sau khi đã chốt sổ
+    public void LockTarget(Transform target, EnemyManager enemy)
+    {
+        _targetAttackers[target] = enemy;
     }
 }
