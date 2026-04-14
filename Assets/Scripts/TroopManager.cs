@@ -17,6 +17,7 @@ public class TroopManager : MonoBehaviour
     private Transform _enemyTarget;
     private EnemyManager _currentEnemyManager;
     private EnemyMovement _currentEnemyMovement;
+    private Collider2D _troopCollider;
     private bool _isLockedByEnemy;
 
     public bool IsDead { get; private set; } = false;
@@ -27,6 +28,7 @@ public class TroopManager : MonoBehaviour
         _currentHealth = _maxHealth;
         _healthBarSlider.value = 1f;
         _attackCooldown = 1f / _attackSpeed;
+        _troopCollider = GetComponent<Collider2D>();
 
         _healthBarSlider.gameObject.SetActive(false);
     }
@@ -39,7 +41,7 @@ public class TroopManager : MonoBehaviour
             return;
 
         FaceOppositeEnemyDirection();
-        if (_attackCooldown <= 0f)
+        if (_attackCooldown <= 0f && IsEnemyAttackRangeTouchingTroop())
         {
             Attack();
             _attackCooldown = 1f / _attackSpeed;
@@ -143,6 +145,18 @@ public class TroopManager : MonoBehaviour
         {
             _troopAnim.UpdateAnimationDirection(-enemyDirection);
         }
+    }
+
+    private bool IsEnemyAttackRangeTouchingTroop()
+    {
+        if (_currentEnemyManager == null || _enemyTarget == null || _troopCollider == null)
+            return false;
+
+        Vector2 enemyPosition = _enemyTarget.position;
+        Vector2 closestPointOnTroop = _troopCollider.ClosestPoint(enemyPosition);
+        float distanceToTroopCollider = Vector2.Distance(enemyPosition, closestPointOnTroop);
+
+        return distanceToTroopCollider <= _currentEnemyManager.AttackRange;
     }
 
 }

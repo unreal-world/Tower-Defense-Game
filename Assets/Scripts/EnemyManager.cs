@@ -27,6 +27,7 @@ public class EnemyManager : MonoBehaviour
 
     public bool HasTarget => _playerTarget != null;
     public bool IsEnemyDead { get; private set; } = false;
+    public float AttackRange => _attackRange;
 
     private void Start()
     {

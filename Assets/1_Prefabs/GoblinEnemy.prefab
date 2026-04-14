@@ -269,7 +269,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _maxHealth: 5
   _currencyReward: 50
-  _attackRange: 0.6
+  _attackRange: 0.5
   _attackSpeed: 1
   _attackDamage: 1
   _healthBarSlider: {fileID: 1987296782878204544}
