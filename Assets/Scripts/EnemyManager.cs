@@ -50,6 +50,7 @@ public class EnemyManager : MonoBehaviour
             Collider2D targetCollider = _playerTarget.GetComponent<Collider2D>();
             if (!_playerTarget.gameObject.activeInHierarchy || (targetCollider != null && !targetCollider.enabled))
             {
+                _playerTarget.GetComponent<TroopManager>()?.UnlockByEnemy(transform);
                 ClearAttackerFromTarget();
                 _playerTarget = null;
                 
@@ -82,6 +83,7 @@ public class EnemyManager : MonoBehaviour
         if (!CheckTargetIsInDetectionRange())
         {
             // Rời khỏi tầm phát hiện -> Bỏ mục tiêu
+            _playerTarget.GetComponent<TroopManager>()?.UnlockByEnemy(transform);
             ClearAttackerFromTarget();
             _playerTarget = null;
             _enemyMovement.ClearMoveTarget();
@@ -95,6 +97,7 @@ public class EnemyManager : MonoBehaviour
             if (!LevelManager.Instance.IsTargetAvailable(_playerTarget, this))
             {
                 // Không có quyền -> Bỏ target và đi theo pathway
+                _playerTarget.GetComponent<TroopManager>()?.UnlockByEnemy(transform);
                 ClearAttackerFromTarget();
                 _playerTarget = null;
                 _isAttacking = false;
@@ -144,6 +147,7 @@ public class EnemyManager : MonoBehaviour
         _healthBarSlider.value = _currentHealth / _maxHealth;
         if (_currentHealth <= 0f && !IsEnemyDead)
         {
+            _playerTarget?.GetComponent<TroopManager>()?.UnlockByEnemy(transform);
             ClearAttackerFromTarget();
             _enemyMovement.UpdateSpeed(0f);
             this.gameObject.GetComponent<Collider2D>().enabled = false;  // Vô hiệu hóa collider để tránh va chạm thêm
@@ -181,6 +185,7 @@ public class EnemyManager : MonoBehaviour
             {
                 _playerTarget = closestTarget;
                 LevelManager.Instance.LockTarget(_playerTarget, this);
+                _playerTarget.GetComponent<TroopManager>()?.LockByEnemy(transform);
                 Debug.Log("Player found: " + _playerTarget.name);
             }
         }

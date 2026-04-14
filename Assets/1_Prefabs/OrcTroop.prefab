@@ -267,7 +267,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _maxHealth: 5
-  _attackRange: 2
+  _attackRange: 0.4
   _attackSpeed: 1
   _moveSpeed: 2
   _attackDamage: 1

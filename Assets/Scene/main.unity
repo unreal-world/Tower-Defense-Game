@@ -3578,7 +3578,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8819644080121842981, guid: 4c343298d07f0f643a2914732a109a8b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.8
+      value: -3.67
       objectReference: {fileID: 0}
     - target: {fileID: 8819644080121842981, guid: 4c343298d07f0f643a2914732a109a8b, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4074,7 +4074,7 @@ MonoBehaviour:
   _enemyPrefab:
   - {fileID: 4982745036914121164, guid: 9145ebfcb2e41584da524539216fc2e1, type: 3}
   _baseEnemiesToSpawn: 1
-  _enemiesPerSecond: 1
+  _enemiesPerSecond: 4
   _timeBetweenWaves: 1
   _difficultScalingFactor: 0.75
 --- !u!114 &1395714770
@@ -4134,11 +4134,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8819644080121842981, guid: 4c343298d07f0f643a2914732a109a8b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.17
+      value: 1.56
       objectReference: {fileID: 0}
     - target: {fileID: 8819644080121842981, guid: 4c343298d07f0f643a2914732a109a8b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.5
+      value: -3.96
       objectReference: {fileID: 0}
     - target: {fileID: 8819644080121842981, guid: 4c343298d07f0f643a2914732a109a8b, type: 3}
       propertyPath: m_LocalPosition.z
