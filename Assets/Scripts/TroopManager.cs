@@ -44,7 +44,6 @@ public class TroopManager : MonoBehaviour
         if (_attackCooldown <= 0f && IsEnemyAttackRangeTouchingTroop())
         {
             Attack();
-            _attackCooldown = 1f / _attackSpeed;
         }
     }
 
@@ -68,12 +67,6 @@ public class TroopManager : MonoBehaviour
         }
     }
 
-    //Được call từ animation event trong Death animation clip
-    private void DestroyGameObject()
-    {
-        Destroy(gameObject);
-    }
-
     private void Attack()
     {
         if (_enemyTarget == null || IsDead || !_isLockedByEnemy)
@@ -83,7 +76,23 @@ public class TroopManager : MonoBehaviour
             return;
 
         _troopAnim.PlayAttackAnimation();
-        _currentEnemyManager.TakeDamage(_attackDamage);
+        _attackCooldown = 1f / _attackSpeed;
+    }
+
+    //Được call từ animation event trong Death animation clip
+    private void DestroyGameObject()
+    {
+        Destroy(gameObject);
+    }
+
+    //DealDamage được call từ animation event trong Attack animation clip
+    private void DealDamage()
+    {
+        // Animation event can fire after enemy lock is cleared (enemy died/despawned).
+        if (!TryGetLockedEnemy(out EnemyManager enemy))
+            return;
+
+        enemy.TakeDamage(_attackDamage);
     }
 
     public void LockByEnemy(Transform enemyTarget)

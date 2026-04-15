@@ -121,8 +121,7 @@ public class EnemyManager : MonoBehaviour
 
             if (_attackCooldown <= 0f)
             {
-                _enemyAnim.PlayAttackAnimation();
-                _attackCooldown = 1f / _attackSpeed;
+                Attack();
             }
         }
         else
@@ -198,10 +197,16 @@ public class EnemyManager : MonoBehaviour
         Destroy(gameObject);
     }
 
-    //Attack được call từ animation event trong Attack animation clip
-    private void Attack()
+    //DealDamage được call từ animation event trong Attack animation clip
+    private void DealDamge()
     {
         _playerTarget.GetComponent<TroopManager>()?.TakeDamage(_attackDamage);
+    }
+
+    private void Attack()
+    {
+        _enemyAnim.PlayAttackAnimation();
+        _attackCooldown = 1f / _attackSpeed;
     }
 
     private bool CheckTargetIsInDetectionRange()
