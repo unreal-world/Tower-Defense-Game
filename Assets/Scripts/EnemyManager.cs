@@ -11,6 +11,7 @@ public class EnemyManager : MonoBehaviour
     [SerializeField] private float _attackRange = 1f;
     [SerializeField] private float _attackSpeed = 1f;
     [SerializeField] private float _attackDamage = 1f;
+    [SerializeField] private float _detectionRange = 5f;
 
     [Header("References")]
     [SerializeField] private Slider _healthBarSlider;
@@ -22,7 +23,6 @@ public class EnemyManager : MonoBehaviour
     private float _attackCooldown;
     private Transform _playerTarget;
     private bool _isSearching = false;
-    private float _detectionRange = 2f;
     private bool _isAttacking = false;
 
     public bool HasTarget => _playerTarget != null;

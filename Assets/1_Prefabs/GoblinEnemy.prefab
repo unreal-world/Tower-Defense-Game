@@ -272,6 +272,7 @@ MonoBehaviour:
   _attackRange: 0.5
   _attackSpeed: 1
   _attackDamage: 1
+  _detectionRange: 3
   _healthBarSlider: {fileID: 1987296782878204544}
   _enemyAnim: {fileID: 1712720263078991750}
   _enemyMovement: {fileID: 2498504028780032936}

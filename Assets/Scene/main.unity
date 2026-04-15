@@ -897,6 +897,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: OrcTroop
       objectReference: {fileID: 0}
+    - target: {fileID: 4982745036914121164, guid: 4c343298d07f0f643a2914732a109a8b, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8578071752561655210, guid: 4c343298d07f0f643a2914732a109a8b, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -907,11 +911,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8819644080121842981, guid: 4c343298d07f0f643a2914732a109a8b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.44
+      value: 0.37
       objectReference: {fileID: 0}
     - target: {fileID: 8819644080121842981, guid: 4c343298d07f0f643a2914732a109a8b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.1
+      value: -3.44
       objectReference: {fileID: 0}
     - target: {fileID: 8819644080121842981, guid: 4c343298d07f0f643a2914732a109a8b, type: 3}
       propertyPath: m_LocalPosition.z
@@ -944,6 +948,10 @@ PrefabInstance:
     - target: {fileID: 8819644080121842981, guid: 4c343298d07f0f643a2914732a109a8b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8969993828431593055, guid: 4c343298d07f0f643a2914732a109a8b, type: 3}
+      propertyPath: _attackDamage
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3231,11 +3239,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8819644080121842981, guid: 4c343298d07f0f643a2914732a109a8b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.37
+      value: 1.22
       objectReference: {fileID: 0}
     - target: {fileID: 8819644080121842981, guid: 4c343298d07f0f643a2914732a109a8b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.08
+      value: -2.2
       objectReference: {fileID: 0}
     - target: {fileID: 8819644080121842981, guid: 4c343298d07f0f643a2914732a109a8b, type: 3}
       propertyPath: m_LocalPosition.z

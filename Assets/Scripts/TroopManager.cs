@@ -7,6 +7,7 @@ public class TroopManager : MonoBehaviour
     [SerializeField] private float _maxHealth = 2f;
     [SerializeField] private float _attackSpeed = 1f;
     [SerializeField] private float _attackDamage = 1f;
+    [SerializeField] private float _moveSpeed = 2f;
 
     [Header("References")]
     [SerializeField] private Slider _healthBarSlider;
@@ -19,6 +20,7 @@ public class TroopManager : MonoBehaviour
     private EnemyMovement _currentEnemyMovement;
     private Collider2D _troopCollider;
     private bool _isLockedByEnemy;
+    private bool _isMovingToEnemy;
 
     public bool IsDead { get; private set; } = false;
 
@@ -38,10 +40,25 @@ public class TroopManager : MonoBehaviour
         _attackCooldown -= Time.deltaTime;
 
         if (!TryGetLockedEnemy(out EnemyManager enemy))
+        {
+            SetMovementAnimationState(false);
             return;
+        }
 
         FaceOppositeEnemyDirection();
-        if (_attackCooldown <= 0f && IsEnemyAttackRangeTouchingTroop())
+
+        if (!IsEnemyAttackRangeTouchingTroop())
+        {
+            SetMovementAnimationState(true);
+            MoveTowardsEnemy();
+            return;
+        }
+        else
+        {
+            SetMovementAnimationState(false);
+        }
+
+        if (_attackCooldown <= 0f)
         {
             Attack();
         }
@@ -61,6 +78,7 @@ public class TroopManager : MonoBehaviour
             this.gameObject.GetComponent<Collider2D>().enabled = false;  // Vô hiệu hóa collider để tránh va chạm thêm
             IsDead = true;
             ClearEnemyLock();
+            SetMovementAnimationState(false);
             _healthBarSlider.gameObject.SetActive(false);
             _troopAnim.PlayDeathAnimation();
             return;
@@ -124,6 +142,7 @@ public class TroopManager : MonoBehaviour
         _currentEnemyManager = null;
         _currentEnemyMovement = null;
         _isLockedByEnemy = false;
+        SetMovementAnimationState(false);
     }
 
     private bool TryGetLockedEnemy(out EnemyManager enemy)
@@ -166,6 +185,32 @@ public class TroopManager : MonoBehaviour
         float distanceToTroopCollider = Vector2.Distance(enemyPosition, closestPointOnTroop);
 
         return distanceToTroopCollider <= _currentEnemyManager.AttackRange;
+    }
+
+    private void MoveTowardsEnemy()
+    {
+        if (_enemyTarget == null || IsDead)
+            return;
+
+        Vector3 targetPosition = _enemyTarget.position;
+        targetPosition.z = transform.position.z;
+        transform.position = Vector3.MoveTowards(transform.position, targetPosition, _moveSpeed * Time.deltaTime);
+    }
+
+    private void SetMovementAnimationState(bool isMoving)
+    {
+        if (_troopAnim == null || _isMovingToEnemy == isMoving)
+            return;
+
+        _isMovingToEnemy = isMoving;
+        if (_isMovingToEnemy)
+        {
+            _troopAnim.PlayRunAnimation();
+        }
+        else
+        {
+            _troopAnim.PlayIdleAnimation();
+        }
     }
 
 }
