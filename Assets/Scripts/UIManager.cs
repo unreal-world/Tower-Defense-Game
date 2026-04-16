@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class UIManager : MonoBehaviour
 {
@@ -27,6 +28,13 @@ public class UIManager : MonoBehaviour
 
     public bool IsHoveringUI()
     {
-        return _isHoveringUI;
+        if (_isHoveringUI) return true;
+
+        if (EventSystem.current != null)
+        {
+            return EventSystem.current.IsPointerOverGameObject();
+        }
+
+        return false;
     }
 }

@@ -11,6 +11,7 @@ public class BuildManager : MonoBehaviour
     [SerializeField] private Tower[] _towerPrefabs;
 
     private int _selectedTower = 0;
+    private PlaceForTower _pendingPlaceForTower;
 
     private void Awake()
     {
@@ -20,13 +21,95 @@ public class BuildManager : MonoBehaviour
         Instance = this;
     }
 
+    private void Update()
+    {
+        // Nhận diện click chuột trái (hoặc chuột phải) để đóng giao diện
+        if (Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1))
+        {
+            if (_pendingPlaceForTower == null)
+                return;
+
+            // Nếu người chơi đang trỏ vào một UI (chẳng hạn nút trên Build UI), bỏ qua
+            if (UIManager.Instance != null && UIManager.Instance.IsHoveringUI())
+                return;
+
+            // Kiểm tra xem chuột có đang nằm trên một ô đất (PlaceForTower) hay không
+            if (Camera.main != null)
+            {
+                Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+                Collider2D hit = Physics2D.OverlapPoint(mousePos);
+                
+                if (hit != null && hit.GetComponent<PlaceForTower>() != null)
+                {
+                    // Người chơi tự bấm vào một ô đất khác, để script PlaceForTower tự xử lý
+                    return;
+                }
+            }
+
+            // Bấm ra ngoài khoảng không, hủy đặt tháp
+            CancelPlacement();
+        }
+    }
+
     public Tower GetSelectedTower()
     {
         return _towerPrefabs[_selectedTower];
     }
 
+    public void RequestPlacement(PlaceForTower placeForTower)
+    {
+        if (placeForTower == null)
+            return;
+
+        // Nếu bấm sang ô khác thì đóng UI của ô cũ
+        if (_pendingPlaceForTower != null && _pendingPlaceForTower != placeForTower)
+        {
+            _pendingPlaceForTower.CloseBuildUI();
+        }
+
+        _pendingPlaceForTower = placeForTower;
+    }
+
+    public void CancelPlacement()
+    {
+        if (_pendingPlaceForTower != null)
+        {
+            _pendingPlaceForTower.CloseBuildUI();
+        }
+
+        _pendingPlaceForTower = null;
+    }
+
     public void SetSelectedTower(int selectedTower)
     {
+        if (selectedTower < 0 || selectedTower >= _towerPrefabs.Length)
+            return;
+
         _selectedTower = selectedTower;
+
+        // Nếu đang chờ người chơi chọn tháp cho ô đang được click => build ngay.
+        if (_pendingPlaceForTower != null)
+            TryBuildPending();
+    }
+
+    private void TryBuildPending()
+    {
+        if (_pendingPlaceForTower == null)
+            return;
+
+        Tower towerToBuild = GetSelectedTower();
+
+        if (towerToBuild == null)
+            return;
+
+        // Không đủ tiền thì giữ shop mở để người chơi chọn lại.
+        if (towerToBuild.cost > LevelManager.Instance.currency)
+            return;
+
+        if (!LevelManager.Instance.SpendCurrency(towerToBuild.cost))
+            return;
+
+        _pendingPlaceForTower.PlaceTowerFromSelection(towerToBuild);
+        CancelPlacement();
     }
 }
