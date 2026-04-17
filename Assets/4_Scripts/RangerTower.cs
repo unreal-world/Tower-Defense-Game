@@ -20,19 +20,16 @@ public class RangerTower : MonoBehaviour
     [SerializeField] private float _attackSpeed = 1f;
     [SerializeField] private int _baseUpgradeCost = 100;
 
-    private float _bulltetPerSecondBase;
-    private float _targetRangeBase;
+    //private float _bulltetPerSecondBase;
+    //private float _targetRangeBase;
     private UpgradeTowerManager _upgradeTowerManager;
-
     private Transform _target;
-    private float _fireCooldown; // Start ready to fire
+    private float _fireCooldown = 0f; // Start ready to fire
+
+    public float FireCooldown => _fireCooldown;
 
     private void Start()
     {
-        //_bulltetPerSecondBase = _bulletPerSecond;
-        _targetRangeBase = _targetRange;
-        _fireCooldown = 0f; // Start ready to fire
-
         _upgradeTowerManager = GetComponent<UpgradeTowerManager>();
 
         _upgradeBtn.onClick.AddListener(UpgradeTower);
@@ -144,6 +141,11 @@ public class RangerTower : MonoBehaviour
     public void SetTarget(Transform target)
     {
         _target = target;
+    }
+
+    public void SetFireCooldown(float fireCooldown)
+    {
+        _fireCooldown = fireCooldown;
     }
 
     private void OnDrawGizmosSelected()

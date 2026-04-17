@@ -40,6 +40,7 @@ public class UpgradeTowerManager : MonoBehaviour
         
         // Lưu lại thông tin hiện tại
         Transform currentTarget = _rangerTower.GetTarget();
+        float currentFireCooldown = _rangerTower.FireCooldown;
         Vector3 currentPosition = transform.position;
         Quaternion currentRotation = transform.rotation;
         PlaceForTower placeForTower = _placeForTower;
@@ -52,10 +53,16 @@ public class UpgradeTowerManager : MonoBehaviour
         GameObject newTowerObject = Instantiate(_nextLevelPrefab, currentPosition, currentRotation, placeForTowerTransform);
         RangerTower newTower = newTowerObject.GetComponent<RangerTower>();
         
-        if (newTower != null && currentTarget != null)
+        if (newTower != null)
         {
-            // Gán target cho tower mới
-            newTower.SetTarget(currentTarget);
+            if (currentTarget != null)
+            {
+                // Gán target cho tower mới
+                newTower.SetTarget(currentTarget);
+            }
+            
+            // Chuyển cooldown từ tower cũ sang
+            newTower.SetFireCooldown(currentFireCooldown);
         }
         
         // Update lại reference trong PlaceForTower
