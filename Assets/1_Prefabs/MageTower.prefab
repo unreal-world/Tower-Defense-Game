@@ -74,7 +74,7 @@ SpriteRenderer:
   m_SortingLayerID: 744305873
   m_SortingLayer: 3
   m_SortingOrder: 4
-  m_Sprite: {fileID: 221600860, guid: a23a77e44e898c74eace961d6b4aaa01, type: 3}
+  m_Sprite: {fileID: 507732169, guid: daefbd3bd29ba444abd9393c9242133f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -95,7 +95,7 @@ Animator:
   m_GameObject: {fileID: 808198368410456073}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: b5e3c0f52bf2e3e46a1f2cdb08ec849a, type: 2}
+  m_Controller: {fileID: 9100000, guid: ff39ff2b47f474540a96f2c8ef732ac3, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -131,7 +131,7 @@ Transform:
   m_GameObject: {fileID: 1258769922496605674}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.276, y: 1.013, z: 0}
+  m_LocalPosition: {x: -0.276, y: 1.184, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -598,7 +598,7 @@ Transform:
   m_GameObject: {fileID: 6866322782631488368}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.284, z: 0}
+  m_LocalPosition: {x: 0, y: 0.8, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -645,7 +645,7 @@ SpriteRenderer:
   m_SortingLayerID: 744305873
   m_SortingLayer: 3
   m_SortingOrder: 5
-  m_Sprite: {fileID: -836170006, guid: ae9e4c6e0ca15d24691c2c45b3e48a07, type: 3}
+  m_Sprite: {fileID: -513236612, guid: d9c0e707a96aadc49a78157589cc2a2d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -666,7 +666,7 @@ Animator:
   m_GameObject: {fileID: 6866322782631488368}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 9c349a7e0e1201648bfc43e0cccdb723, type: 2}
+  m_Controller: {fileID: 9100000, guid: c0d718643cb59e64c9d15a1513ca187e, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -744,13 +744,13 @@ MonoBehaviour:
   _enemyMask:
     serializedVersion: 2
     m_Bits: 64
-  _bulltetPrefab: {fileID: 6391462522386653761, guid: 1c1649bee46b72b478bc4e5e0057658a, type: 3}
+  _bulltetPrefab: {fileID: 6391462522386653761, guid: 3012f094e6dc98241ab2a43d436daf4a, type: 3}
   _firePoint: {fileID: 4537251472180772888}
   _upgradeUI: {fileID: 6515570178025859387}
   _upgradeBtn: {fileID: 1713928356127121106}
   _rangerTowerAnim: {fileID: 6048151792109015015}
   _targetRange: 4
-  _bulletPerSecond: 1
+  _attackSpeed: 1
   _baseUpgradeCost: 150
 --- !u!114 &6259596092442703723
 MonoBehaviour:
@@ -792,4 +792,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb40d36ef21e2624a91155ea1ae68d6c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _nextLevelPrefab: {fileID: 7658481744020454166, guid: 7f48266c1ae521f43aadd983ffe402e2, type: 3}
+  _nextLevelPrefab: {fileID: 7658481744020454166, guid: 79abd4fa3c9d297418783ec004676a78, type: 3}
