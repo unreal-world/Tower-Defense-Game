@@ -6,7 +6,7 @@ AnimationClip:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: TowerBaseIdle
+  m_Name: LeftIdle
   serializedVersion: 7
   m_Legacy: 0
   m_Compressed: 0
@@ -21,13 +21,13 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: 221600860, guid: a23a77e44e898c74eace961d6b4aaa01, type: 3}
+      value: {fileID: 1948795145, guid: 91c24138aa8f5b14baadee05c9d8b783, type: 3}
     - time: 0.18333334
-      value: {fileID: 331466243, guid: a23a77e44e898c74eace961d6b4aaa01, type: 3}
+      value: {fileID: -627245788, guid: 91c24138aa8f5b14baadee05c9d8b783, type: 3}
     - time: 0.31666666
-      value: {fileID: -711286429, guid: a23a77e44e898c74eace961d6b4aaa01, type: 3}
+      value: {fileID: -1998063446, guid: 91c24138aa8f5b14baadee05c9d8b783, type: 3}
     - time: 0.5
-      value: {fileID: 749706704, guid: a23a77e44e898c74eace961d6b4aaa01, type: 3}
+      value: {fileID: 879742613, guid: 91c24138aa8f5b14baadee05c9d8b783, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
@@ -50,10 +50,10 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     pptrCurveMapping:
-    - {fileID: 221600860, guid: a23a77e44e898c74eace961d6b4aaa01, type: 3}
-    - {fileID: 331466243, guid: a23a77e44e898c74eace961d6b4aaa01, type: 3}
-    - {fileID: -711286429, guid: a23a77e44e898c74eace961d6b4aaa01, type: 3}
-    - {fileID: 749706704, guid: a23a77e44e898c74eace961d6b4aaa01, type: 3}
+    - {fileID: 1948795145, guid: 91c24138aa8f5b14baadee05c9d8b783, type: 3}
+    - {fileID: -627245788, guid: 91c24138aa8f5b14baadee05c9d8b783, type: 3}
+    - {fileID: -1998063446, guid: 91c24138aa8f5b14baadee05c9d8b783, type: 3}
+    - {fileID: 879742613, guid: 91c24138aa8f5b14baadee05c9d8b783, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}

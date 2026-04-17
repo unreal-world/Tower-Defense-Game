@@ -6,7 +6,7 @@ AnimationClip:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: RightIdle
+  m_Name: RightIdleLv2
   serializedVersion: 7
   m_Legacy: 0
   m_Compressed: 0
@@ -31,7 +31,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.26666668
+        time: 0.5
         value: 0
         inSlope: Infinity
         outSlope: Infinity
@@ -51,13 +51,13 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: -716719195, guid: 5b97e6293788dd04d8400fa435ba40fb, type: 3}
-    - time: 0.083333336
-      value: {fileID: 1846363812, guid: 5b97e6293788dd04d8400fa435ba40fb, type: 3}
-    - time: 0.16666667
-      value: {fileID: -2009878129, guid: 5b97e6293788dd04d8400fa435ba40fb, type: 3}
-    - time: 0.25
-      value: {fileID: 9737539, guid: 5b97e6293788dd04d8400fa435ba40fb, type: 3}
+      value: {fileID: 1599640389, guid: a205174cdbe3e6d46b378c0d206e8940, type: 3}
+    - time: 0.15
+      value: {fileID: 397987829, guid: a205174cdbe3e6d46b378c0d206e8940, type: 3}
+    - time: 0.31666666
+      value: {fileID: -671899320, guid: a205174cdbe3e6d46b378c0d206e8940, type: 3}
+    - time: 0.46666667
+      value: {fileID: 713856749, guid: a205174cdbe3e6d46b378c0d206e8940, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
@@ -89,16 +89,16 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     pptrCurveMapping:
-    - {fileID: -716719195, guid: 5b97e6293788dd04d8400fa435ba40fb, type: 3}
-    - {fileID: 1846363812, guid: 5b97e6293788dd04d8400fa435ba40fb, type: 3}
-    - {fileID: -2009878129, guid: 5b97e6293788dd04d8400fa435ba40fb, type: 3}
-    - {fileID: 9737539, guid: 5b97e6293788dd04d8400fa435ba40fb, type: 3}
+    - {fileID: 1599640389, guid: a205174cdbe3e6d46b378c0d206e8940, type: 3}
+    - {fileID: 397987829, guid: a205174cdbe3e6d46b378c0d206e8940, type: 3}
+    - {fileID: -671899320, guid: a205174cdbe3e6d46b378c0d206e8940, type: 3}
+    - {fileID: 713856749, guid: a205174cdbe3e6d46b378c0d206e8940, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.26666668
+    m_StopTime: 0.5
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
@@ -128,7 +128,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.26666668
+        time: 0.5
         value: 0
         inSlope: Infinity
         outSlope: Infinity
