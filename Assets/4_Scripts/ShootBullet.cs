@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class RangerTowerAnimEvent : MonoBehaviour
+public class ShootBullet : MonoBehaviour
 {
     private RangerTower _tower;
 
@@ -11,7 +11,7 @@ public class RangerTowerAnimEvent : MonoBehaviour
         _tower = GetComponentInParent<RangerTower>();
     }
 
-    public void  ShootBulletEvent()
+    public void SpawnBullet()
     {
         _tower.SpawnBullet();
     }

@@ -106,7 +106,7 @@ public class RangerTower : BaseTower
     public override void TransferStateTo(BaseTower newTower)
     {
         base.TransferStateTo(newTower);
-        
+
         RangerTower rangerTower = newTower as RangerTower;
         if (rangerTower != null)
         {

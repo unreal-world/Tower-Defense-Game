@@ -7,55 +7,98 @@ public class GuardianTower : BaseTower
 {
     [Header("References")]
     [SerializeField] private GameObject _troopPrefab;
-    [SerializeField] private Transform _spawnPoint;
+    [SerializeField] private Transform _rallyPoint;
+    [SerializeField] private Transform _doorPosition;
+    [SerializeField] private GuardianTowerAnim _towerAnim;
 
     [Header("Attributes")]
     [SerializeField] private int _maxTroops = 3;
     [SerializeField] private float _respawnTime = 5f;
 
     private List<GameObject> _spawnedTroops = new List<GameObject>();
-    private float _respawnTimer = 0f;
+    private float _respawnCooldown = 0f;
+    private int _spawningCount = 0;
+    private bool _isInitializing = false;
 
     protected override void Start()
     {
         base.Start();
-        SpawnInitialTroops();
+        if (_towerAnim == null)
+            _towerAnim = GetComponentInChildren<GuardianTowerAnim>();
+
+        _isInitializing = true;
+        StartCoroutine(SpawnInitialTroopsRoutine());
     }
 
     private void Update()
     {
+        if (_isInitializing) return;
+
         // Clean up dead/destroyed troops from the list
         _spawnedTroops.RemoveAll(t => t == null || t.GetComponent<TroopManager>().IsDead);
 
-        if (_spawnedTroops.Count < _maxTroops)
+        if (_spawnedTroops.Count + _spawningCount < _maxTroops)
         {
-            _respawnTimer -= Time.deltaTime;
-            if (_respawnTimer <= 0f)
+            _respawnCooldown -= Time.deltaTime;
+            if (_respawnCooldown <= 0f)
             {
                 SpawnTroop();
-                _respawnTimer = _respawnTime;
+                _respawnCooldown = _respawnTime;
             }
         }
     }
 
-    private void SpawnInitialTroops()
+    private IEnumerator SpawnInitialTroopsRoutine()
     {
         for (int i = 0; i < _maxTroops; i++)
         {
             SpawnTroop();
+            yield return new WaitForSeconds(0.5f); // Cách nhau 0.5s để nhìn tự nhiên hơn
         }
-        _respawnTimer = _respawnTime;
+        
+        // Chờ đến khi tất cả lính ban đầu đã hoàn tất việc chạy ra khỏi cửa
+        while (_spawningCount > 0)
+        {
+            yield return null;
+        }
+        
+        _respawnCooldown = _respawnTime;
+        _isInitializing = false;
     }
 
     private void SpawnTroop()
     {
-        if (_troopPrefab == null || _spawnPoint == null) return;
-        
-        // Add random offset so they don't stack perfectly at exactly the same point
-        Vector3 spawnPos = _spawnPoint.position + (Vector3)Random.insideUnitCircle * 0.5f;
+        if (_troopPrefab == null || _rallyPoint == null || _doorPosition == null) return;
+        _spawningCount++;
+        StartCoroutine(SpawnTroopRoutine());
+    }
 
-        GameObject troop = Instantiate(_troopPrefab, spawnPos, Quaternion.identity);
+    private IEnumerator SpawnTroopRoutine()
+    {
+        if (_towerAnim != null)
+        {
+            _towerAnim.OpenDoor();
+            yield return new WaitForSeconds(0.1f); // Đợi cửa mở một chút
+        }
+
+        // Spawn tại vị trí Cửa thay vì điểm Rally Point
+        GameObject troop = Instantiate(_troopPrefab, _doorPosition.position, Quaternion.identity);
         _spawnedTroops.Add(troop);
+        _spawningCount--;
+
+        // Ra lệnh cho quân lính vừa sinh ra di chuyển về hướng SpawnPoint (Rally Point)
+        TroopManager troopManager = troop.GetComponent<TroopManager>();
+        if (troopManager != null)
+        {
+            Vector3 rallyPos = _rallyPoint.position + (Vector3)Random.insideUnitCircle * 0.5f;
+            troopManager.MoveToRallyPoint(rallyPos);
+        }
+
+        if (_towerAnim != null)
+        {
+            yield return new WaitForSeconds(0.1f); // Đợi lính đi ra khỏi cửa một đoạn
+            _towerAnim.CloseDoor();
+        }
     }
 
     private void OnDestroy()

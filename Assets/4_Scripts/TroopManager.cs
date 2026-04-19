@@ -21,6 +21,7 @@ public class TroopManager : MonoBehaviour
     private Collider2D _troopCollider;
     private bool _isLockedByEnemy;
     private bool _isMovingToEnemy;
+    private Vector3? _rallyPoint;
 
     public bool IsDead { get; private set; } = false;
 
@@ -41,7 +42,14 @@ public class TroopManager : MonoBehaviour
 
         if (!TryGetLockedEnemy(out EnemyManager enemy))
         {
-            SetMovementAnimationState(false);
+            if (_rallyPoint.HasValue)
+            {
+                MoveTowardsRallyPoint();
+            }
+            else
+            {
+                SetMovementAnimationState(false);
+            }
             return;
         }
 
@@ -142,7 +150,11 @@ public class TroopManager : MonoBehaviour
         _currentEnemyManager = null;
         _currentEnemyMovement = null;
         _isLockedByEnemy = false;
-        SetMovementAnimationState(false);
+        
+        if (!_rallyPoint.HasValue)
+        {
+            SetMovementAnimationState(false);
+        }
     }
 
     private bool TryGetLockedEnemy(out EnemyManager enemy)
@@ -212,5 +224,36 @@ public class TroopManager : MonoBehaviour
             _troopAnim.PlayIdleAnimation();
         }
     }
+    
+    public void MoveToRallyPoint(Vector3 rallyPoint)
+    {
+        _rallyPoint = rallyPoint;
+    }
 
+    private void MoveTowardsRallyPoint()
+    {
+        if (!_rallyPoint.HasValue || IsDead)
+            return;
+
+        float distance = Vector2.Distance(transform.position, _rallyPoint.Value);
+        if (distance > 0.05f)
+        {
+            SetMovementAnimationState(true);
+            
+            // Cập nhật hướng quay mặt
+            Vector2 direction = _rallyPoint.Value - transform.position;
+            if (direction.sqrMagnitude > Mathf.Epsilon && _troopAnim != null)
+            {
+                _troopAnim.UpdateAnimationDirection(direction);
+            }
+
+            transform.position = Vector3.MoveTowards(transform.position, _rallyPoint.Value, _moveSpeed * Time.deltaTime);
+        }
+        else
+        {
+            // Đã đến nơi
+            SetMovementAnimationState(false);
+            _rallyPoint = null;
+        }
+    }
 }
