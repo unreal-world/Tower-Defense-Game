@@ -6,16 +6,16 @@ public class UpgradeTowerManager : MonoBehaviour
 {
     [SerializeField] private GameObject _nextLevelPrefab;
 
-    private RangerTower _rangerTower;
+    private BaseTower _baseTower;
     private PlaceForTower _placeForTower;
 
     private void Start()
     {
-        _rangerTower = GetComponent<RangerTower>();
+        _baseTower = GetComponent<BaseTower>();
         
-        if (_rangerTower == null)
+        if (_baseTower == null)
         {
-            Debug.LogError("UpgradeTowerManager phải được gắn cùng GameObject với RangerTower!");
+            Debug.LogError("UpgradeTowerManager phải được gắn cùng GameObject với BaseTower!");
         }
     }
 
@@ -37,33 +37,24 @@ public class UpgradeTowerManager : MonoBehaviour
             Debug.LogError("PlaceForTower không tìm thấy!");
             return;
         }
-        
-        // Lưu lại thông tin hiện tại
-        Transform currentTarget = _rangerTower.GetTarget();
-        float currentFireCooldown = _rangerTower.FireCooldown;
+
         Vector3 currentPosition = transform.position;
         Quaternion currentRotation = transform.rotation;
         PlaceForTower placeForTower = _placeForTower;
         Transform placeForTowerTransform = placeForTower.transform;
         
-        // Destroy tower cũ
-        Destroy(gameObject);
-        
         // Instantiate tower mới từ prefab (set parent thành PlaceForTower)
         GameObject newTowerObject = Instantiate(_nextLevelPrefab, currentPosition, currentRotation, placeForTowerTransform);
-        RangerTower newTower = newTowerObject.GetComponent<RangerTower>();
         
-        if (newTower != null)
+        // Transfer states form old tower to new tower
+        BaseTower newTower = newTowerObject.GetComponent<BaseTower>();
+        if (_baseTower != null && newTower != null)
         {
-            if (currentTarget != null)
-            {
-                // Gán target cho tower mới
-                newTower.SetTarget(currentTarget);
-            }
-            
-            // Chuyển cooldown từ tower cũ sang
-            newTower.SetFireCooldown(currentFireCooldown);
+            _baseTower.TransferStateTo(newTower);
         }
+        
+        // Mọi thứ hoàn tất thì destroy tower cũ
+        Destroy(gameObject);
         
         // Update lại reference trong PlaceForTower
         placeForTower.SetTowerObject(newTowerObject);

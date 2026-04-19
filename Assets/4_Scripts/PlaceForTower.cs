@@ -10,7 +10,6 @@ public class PlaceForTower : MonoBehaviour
     [SerializeField] private GameObject _buildUI; // Thêm reference đến UI của từng ô
 
     public GameObject _towerObj;
-    private RangerTower _rangerTower;
     private Color _startColor;
 
     private void Start()
@@ -45,7 +44,11 @@ public class PlaceForTower : MonoBehaviour
         {
             // Khi bấm vào tháp đã đặt => đóng trạng thái chờ chọn tháp (nếu có)
             BuildManager.Instance.CancelPlacement();
-            _rangerTower.OpenUpgradeUI();
+            BaseTower baseTower = _towerObj.GetComponent<BaseTower>();
+            if (baseTower != null)
+            {
+                baseTower.OpenUpgradeUI();
+            }
             return;
         }
         
@@ -69,7 +72,6 @@ public class PlaceForTower : MonoBehaviour
             return;
 
         _towerObj = Instantiate(towerToBuild.prefab, transform.position, Quaternion.identity);
-        _rangerTower = _towerObj.GetComponent<RangerTower>();
 
         // Set reference cho UpgradeTowerManager
         UpgradeTowerManager upgradeManager = _towerObj.GetComponent<UpgradeTowerManager>();
@@ -86,8 +88,6 @@ public class PlaceForTower : MonoBehaviour
     public void SetTowerObject(GameObject towerObject)
     {
         _towerObj = towerObject;
-        _rangerTower = _towerObj.GetComponent<RangerTower>();
-        
         // Set reference cho UpgradeTowerManager
         UpgradeTowerManager upgradeManager = _towerObj.GetComponent<UpgradeTowerManager>();
         if (upgradeManager != null)

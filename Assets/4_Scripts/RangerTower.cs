@@ -4,35 +4,27 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class RangerTower : MonoBehaviour
+public class RangerTower : BaseTower
 {
     [Header("References")]
     [SerializeField] private GameObject _flipPoint;
     [SerializeField] private LayerMask _enemyMask;
     [SerializeField] private GameObject _bulltetPrefab;
     [SerializeField] private Transform _firePoint;
-    [SerializeField] private GameObject _upgradeUI;
-    [SerializeField] private Button _upgradeBtn;
     [SerializeField] private RangerTowerAnim _rangerTowerAnim;
 
     [Header("Attributes")]
     [SerializeField] private float _targetRange = 3f;
     [SerializeField] private float _attackSpeed = 1f;
-    [SerializeField] private int _baseUpgradeCost = 100;
 
-    //private float _bulltetPerSecondBase;
-    //private float _targetRangeBase;
-    private UpgradeTowerManager _upgradeTowerManager;
     private Transform _target;
     private float _fireCooldown = 0f; // Start ready to fire
 
     public float FireCooldown => _fireCooldown;
 
-    private void Start()
+    protected override void Start()
     {
-        _upgradeTowerManager = GetComponent<UpgradeTowerManager>();
-
-        _upgradeBtn.onClick.AddListener(UpgradeTower);
+        base.Start();
     }
 
     private void Update()
@@ -106,36 +98,24 @@ public class RangerTower : MonoBehaviour
         return true;
     }
 
-    public void OpenUpgradeUI()
-    {
-        _upgradeUI.SetActive(true);
-    }
-
-    public void CloseUpgradeUI()
-    {
-        _upgradeUI.SetActive(false);
-        UIManager.Instance.SetHoveringState(false);
-    }
-
-    public void UpgradeTower()
-    {
-        if (_upgradeTowerManager == null)
-        {
-            Debug.LogError("UpgradeTowerManager không tìm thấy!");
-            return;
-        }
-
-        if (LevelManager.Instance.currency < _baseUpgradeCost)
-            return;
-
-        LevelManager.Instance.SpendCurrency(_baseUpgradeCost);
-        CloseUpgradeUI();
-        _upgradeTowerManager.UpgradeTower();
-    }
-
     public Transform GetTarget()
     {
         return _target;
+    }
+
+    public override void TransferStateTo(BaseTower newTower)
+    {
+        base.TransferStateTo(newTower);
+        
+        RangerTower rangerTower = newTower as RangerTower;
+        if (rangerTower != null)
+        {
+            if (this._target != null)
+            {
+                rangerTower.SetTarget(this._target);
+            }
+            rangerTower.SetFireCooldown(this._fireCooldown);
+        }
     }
 
     public void SetTarget(Transform target)
