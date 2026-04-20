@@ -19,6 +19,7 @@ public class RangerTower : BaseTower
 
     private Transform _target;
     private float _fireCooldown = 0f; // Start ready to fire
+    private bool _isShooting = false;
 
     public float FireCooldown => _fireCooldown;
 
@@ -29,7 +30,10 @@ public class RangerTower : BaseTower
 
     private void Update()
     {
-        _fireCooldown -= Time.deltaTime;
+        if (!_isShooting)
+        {
+            _fireCooldown -= Time.deltaTime;
+        }
 
         if (_target == null)
         {
@@ -45,10 +49,10 @@ public class RangerTower : BaseTower
         }
         else
         {
-            if (_fireCooldown <= 0f)
+            if (_fireCooldown <= 0f && !_isShooting)
             {
+                _isShooting = true;
                 Shoot();
-                _fireCooldown = 1f / _attackSpeed;
             }
         }
     }
@@ -70,6 +74,9 @@ public class RangerTower : BaseTower
 
     public void SpawnBullet()
     {
+        _isShooting = false;
+        _fireCooldown = 1f / _attackSpeed;
+
         if (_target == null) return;
 
         GameObject bulletObject = Instantiate(_bulltetPrefab, _firePoint.position, Quaternion.identity);
