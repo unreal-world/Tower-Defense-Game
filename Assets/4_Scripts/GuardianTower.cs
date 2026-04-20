@@ -29,6 +29,7 @@ public class GuardianTower : BaseTower
 
         if (!_hasUpgradedTroops)
         {
+            SetRallyPointToNearestPath(); // Cập nhật Rally Point cho tháp mới
             _isInitializing = true;
             StartCoroutine(SpawnInitialTroopsRoutine());
         }
@@ -126,6 +127,8 @@ public class GuardianTower : BaseTower
     {
         _hasUpgradedTroops = true; // prevent initial spawning
 
+        SetRallyPointToNearestPath(); // Cập nhật Rally Point lập tức trước khi điều quân
+
         foreach (var oldTroop in oldTroops)
         {
             if (oldTroop == null) continue;
@@ -156,6 +159,79 @@ public class GuardianTower : BaseTower
         {
             newGuardianTower.ReceiveAndUpgradeTroops(_spawnedTroops);
             _spawnedTroops.Clear(); // Ngăn tháp cũ huỷ quân khi Destroy
+        }
+    }
+
+    private void SetRallyPointToNearestPath()
+    {
+        if (LevelManager.Instance == null || LevelManager.Instance.path == null || LevelManager.Instance.path.Length == 0) 
+            return;
+            
+        if (_rallyPoint == null) 
+            return;
+
+        // Liệt kê tất cả các điểm tạo thành đường đi
+        List<Vector2> waypoints = new List<Vector2>();
+        if (LevelManager.Instance.startPoint != null)
+        {
+            waypoints.Add(LevelManager.Instance.startPoint.position);
+        }
+        foreach (var p in LevelManager.Instance.path)
+        {
+            if (p != null) waypoints.Add(p.position);
+        }
+
+        if (waypoints.Count < 2) return;
+
+        Vector2 towerPos = transform.position;
+        Vector2 closestPoint = Vector2.zero;
+        float minDistance = float.MaxValue;
+
+        // Tìm điểm gần nhất trên các đoạn thẳng nối giữa các waypoint
+        for (int i = 0; i < waypoints.Count - 1; i++)
+        {
+            Vector2 p1 = waypoints[i];
+            Vector2 p2 = waypoints[i + 1];
+
+            Vector2 pointOnSegment = GetClosestPointOnSegment(p1, p2, towerPos);
+            float dist = Vector2.Distance(towerPos, pointOnSegment);
+            
+            if (dist < minDistance)
+            {
+                minDistance = dist;
+                closestPoint = pointOnSegment;
+            }
+        }
+
+        // Dời Rally Point ra đúng điểm gần nhất trên đường đi
+        if (minDistance < float.MaxValue)
+        {
+            _rallyPoint.position = new Vector3(closestPoint.x, closestPoint.y, _rallyPoint.position.z);
+        }
+    }
+
+    private Vector2 GetClosestPointOnSegment(Vector2 lineStart, Vector2 lineEnd, Vector2 point)
+    {
+        Vector2 lineDirection = lineEnd - lineStart;
+        float segmentLength = lineDirection.magnitude;
+        if (segmentLength <= 0f) return lineStart;
+        
+        lineDirection.Normalize();
+
+        Vector2 pointVector = point - lineStart;
+        float dotProduct = Vector2.Dot(pointVector, lineDirection);
+
+        if (dotProduct <= 0)
+        {
+            return lineStart; // Điểm gần nhất là điểm đầu
+        }
+        else if (dotProduct >= segmentLength)
+        {
+            return lineEnd; // Điểm gần nhất là điểm cuối
+        }
+        else
+        {
+            return lineStart + lineDirection * dotProduct; // Nằm trên đoạn thẳng
         }
     }
 }
