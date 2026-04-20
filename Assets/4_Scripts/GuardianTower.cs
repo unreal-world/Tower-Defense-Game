@@ -19,6 +19,7 @@ public class GuardianTower : BaseTower
     private float _respawnCooldown = 0f;
     private int _spawningCount = 0;
     private bool _isInitializing = false;
+    private bool _hasUpgradedTroops = false;
 
     protected override void Start()
     {
@@ -26,8 +27,15 @@ public class GuardianTower : BaseTower
         if (_towerAnim == null)
             _towerAnim = GetComponentInChildren<GuardianTowerAnim>();
 
-        _isInitializing = true;
-        StartCoroutine(SpawnInitialTroopsRoutine());
+        if (!_hasUpgradedTroops)
+        {
+            _isInitializing = true;
+            StartCoroutine(SpawnInitialTroopsRoutine());
+        }
+        else
+        {
+            _isInitializing = false;
+        }
     }
 
     private void Update()
@@ -55,13 +63,13 @@ public class GuardianTower : BaseTower
             SpawnTroop();
             yield return new WaitForSeconds(0.5f); // Cách nhau 0.5s để nhìn tự nhiên hơn
         }
-        
+
         // Chờ đến khi tất cả lính ban đầu đã hoàn tất việc chạy ra khỏi cửa
         while (_spawningCount > 0)
         {
             yield return null;
         }
-        
+
         _respawnCooldown = _respawnTime;
         _isInitializing = false;
     }
@@ -112,5 +120,42 @@ public class GuardianTower : BaseTower
             }
         }
         _spawnedTroops.Clear();
+    }
+
+    public void ReceiveAndUpgradeTroops(List<GameObject> oldTroops)
+    {
+        _hasUpgradedTroops = true; // prevent initial spawning
+
+        foreach (var oldTroop in oldTroops)
+        {
+            if (oldTroop == null) continue;
+
+            // Xoá lính cũ và tạo lính mới tại vị trí lính cũ bằng TroopUpgrade
+            GameObject upgradedTroop = TroopUpgrade.UpgradeTroopAtPosition(oldTroop, _troopPrefab);
+
+            if (upgradedTroop != null)
+            {
+                _spawnedTroops.Add(upgradedTroop);
+
+                // Giao nhiệm vụ cho lính mới tới rally point của tháp mới
+                TroopManager troopManager = upgradedTroop.GetComponent<TroopManager>();
+                if (troopManager != null && _rallyPoint != null)
+                {
+                    Vector3 rallyPos = _rallyPoint.position + (Vector3)UnityEngine.Random.insideUnitCircle * 0.5f;
+                    troopManager.MoveToRallyPoint(rallyPos);
+                }
+            }
+        }
+    }
+
+    public override void TransferStateTo(BaseTower newTower)
+    {
+        base.TransferStateTo(newTower);
+
+        if (newTower is GuardianTower newGuardianTower)
+        {
+            newGuardianTower.ReceiveAndUpgradeTroops(_spawnedTroops);
+            _spawnedTroops.Clear(); // Ngăn tháp cũ huỷ quân khi Destroy
+        }
     }
 }

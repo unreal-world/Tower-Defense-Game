@@ -266,9 +266,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d7a3733d8b591f42b1ad0761bb71df6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _maxHealth: 5
+  _maxHealth: 8
   _attackSpeed: 0.5
-  _attackDamage: 1
+  _attackDamage: 1.5
   _moveSpeed: 2
   _healthBarSlider: {fileID: 1987296782878204544}
   _troopAnim: {fileID: 360420502921125024}
