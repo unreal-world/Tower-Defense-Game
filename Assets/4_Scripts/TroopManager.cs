@@ -22,6 +22,9 @@ public class TroopManager : MonoBehaviour
     private bool _isLockedByEnemy;
     private bool _isMovingToEnemy;
     private Vector3? _rallyPoint;
+    private Vector3 _originalRallyPoint;
+    private bool _hasReachedFirstRallyPoint = false;
+    private float _idleTimer = 0f;
 
     public bool IsDead { get; private set; } = false;
 
@@ -49,9 +52,27 @@ public class TroopManager : MonoBehaviour
             else
             {
                 SetMovementAnimationState(false);
+
+                // Múi giờ rảnh: nếu đã từng đến đường đi rồi, ta đếm giờ
+                if (_hasReachedFirstRallyPoint)
+                {
+                    _idleTimer += Time.deltaTime;
+                    if (_idleTimer >= 3f)
+                    {
+                        // Nếu lính đang đứng xa trạm chính > 0.5f, lện cho nó về lại _originalRallyPoint
+                        if (Vector2.Distance(transform.position, _originalRallyPoint) > 0.5f)
+                        {
+                            _rallyPoint = _originalRallyPoint;
+                        }
+                        _idleTimer = 0f;
+                    }
+                }
             }
             return;
         }
+
+        // Nếu có mục tiêu, reset giờ nghỉ
+        _idleTimer = 0f;
 
         FaceOppositeEnemyDirection();
 
@@ -150,7 +171,7 @@ public class TroopManager : MonoBehaviour
         _currentEnemyManager = null;
         _currentEnemyMovement = null;
         _isLockedByEnemy = false;
-        
+
         if (!_rallyPoint.HasValue)
         {
             SetMovementAnimationState(false);
@@ -224,10 +245,12 @@ public class TroopManager : MonoBehaviour
             _troopAnim.PlayIdleAnimation();
         }
     }
-    
+
     public void MoveToRallyPoint(Vector3 rallyPoint)
     {
         _rallyPoint = rallyPoint;
+        _originalRallyPoint = rallyPoint;
+        _idleTimer = 0f;
     }
 
     private void MoveTowardsRallyPoint()
@@ -239,7 +262,7 @@ public class TroopManager : MonoBehaviour
         if (distance > 0.05f)
         {
             SetMovementAnimationState(true);
-            
+
             // Cập nhật hướng quay mặt
             Vector2 direction = _rallyPoint.Value - transform.position;
             if (direction.sqrMagnitude > Mathf.Epsilon && _troopAnim != null)
@@ -254,6 +277,18 @@ public class TroopManager : MonoBehaviour
             // Đã đến nơi
             SetMovementAnimationState(false);
             _rallyPoint = null;
+            _hasReachedFirstRallyPoint = true;
+        }
+    }
+
+    private void LateUpdate()
+    {
+        if (IsDead || LevelManager.Instance == null) return;
+
+        // Chỉ trói lính vào đường đi sau khi nó đã chạy từ cửa tháp ra đến điểm tập kết (trên đường)
+        if (_hasReachedFirstRallyPoint)
+        {
+            transform.position = LevelManager.Instance.ClampPositionToPath(transform.position);
         }
     }
 }

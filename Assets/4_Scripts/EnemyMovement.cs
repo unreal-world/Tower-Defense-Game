@@ -79,6 +79,15 @@ public class EnemyMovement : MonoBehaviour
         }
     }
 
+    private void LateUpdate()
+    {
+        if (LevelManager.Instance != null)
+        {
+            // Trói chặt vị trí của Enemy không cho lọt ra khỏi đường đi
+            transform.position = LevelManager.Instance.ClampPositionToPath(transform.position);
+        }
+    }
+
     // --- CÁC HÀM TIỆN ÍCH DÀNH CHO ENEMY MANAGER GỌI ---
 
     public void UpdateSpeed(float newSpeed)

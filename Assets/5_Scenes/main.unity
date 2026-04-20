@@ -3148,6 +3148,7 @@ MonoBehaviour:
   - {fileID: 2053906413}
   - {fileID: 1689956000}
   - {fileID: 892865244}
+  maxPathWidth: 1.2
 --- !u!4 &1395714768
 Transform:
   m_ObjectHideFlags: 0
