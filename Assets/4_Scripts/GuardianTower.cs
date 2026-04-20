@@ -234,4 +234,47 @@ public class GuardianTower : BaseTower
             return lineStart + lineDirection * dotProduct; // Nằm trên đoạn thẳng
         }
     }
+
+    // ------ RALLY POINT INTERACTION ------
+
+    // Hàm này sẽ dùng để gán vào thuộc tính OnClick() của Button Set Rally Point bạn tạo
+    public void EnableSetRallyPointMode()
+    {
+        if (BuildManager.Instance != null)
+        {
+            BuildManager.Instance.RequestSetRallyPoint(this);
+            CloseUpgradeUI(); // Ẩn bảng upgrade đi để dễ chọn điểm
+        }
+    }
+
+    // Hàm này được BuildManager gọi ngay khi người chơi bấm click xuống màn hình MÀ KHÔNG PHẢI VÀO UI
+    public void UpdateRallyPoint(Vector2 newPosition)
+    {
+        Vector3 newPos3D = new Vector3(newPosition.x, newPosition.y, transform.position.z);
+
+        // Vẫn ép vị trí click của người chơi phải vào đường đi nếu họ vô tình bấm ra ngoài bãi cỏ
+        if (LevelManager.Instance != null)
+        {
+            newPos3D = LevelManager.Instance.ClampPositionToPath(newPos3D);
+        }
+
+        if (_rallyPoint != null)
+        {
+            _rallyPoint.position = newPos3D;
+        }
+
+        // Kêu gọi TẤT CẢ lính hiện có điều quân ra vị trí mới
+        foreach (var troop in _spawnedTroops)
+        {
+            if (troop != null)
+            {
+                TroopManager troopManager = troop.GetComponent<TroopManager>();
+                if (troopManager != null && !troopManager.IsDead && _rallyPoint != null)
+                {
+                    Vector3 rallyPos = _rallyPoint.position + (Vector3)UnityEngine.Random.insideUnitCircle * 0.5f;
+                    troopManager.MoveToRallyPoint(rallyPos);
+                }
+            }
+        }
+    }
 }

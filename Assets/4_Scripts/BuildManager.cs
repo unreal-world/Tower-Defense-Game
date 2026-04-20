@@ -12,6 +12,7 @@ public class BuildManager : MonoBehaviour
 
     private int _selectedTower = 0;
     private PlaceForTower _pendingPlaceForTower;
+    private GuardianTower _towerSettingRallyPoint;
 
     private void Awake()
     {
@@ -26,6 +27,27 @@ public class BuildManager : MonoBehaviour
         // Nhận diện click chuột trái (hoặc chuột phải) để đóng giao diện
         if (Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1))
         {
+            // Trạng thái chọn điểm tập kết cho tháp
+            if (_towerSettingRallyPoint != null)
+            {
+                if (Input.GetMouseButtonDown(1)) // Click phải HỦY chọn
+                {
+                    _towerSettingRallyPoint = null;
+                    return;
+                }
+
+                if (UIManager.Instance != null && UIManager.Instance.IsHoveringUI())
+                    return;
+
+                if (Camera.main != null)
+                {
+                    Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+                    _towerSettingRallyPoint.UpdateRallyPoint(mousePos);
+                    _towerSettingRallyPoint = null;
+                }
+                return;
+            }
+
             if (_pendingPlaceForTower == null)
                 return;
 
@@ -68,6 +90,12 @@ public class BuildManager : MonoBehaviour
         }
 
         _pendingPlaceForTower = placeForTower;
+    }
+
+    public void RequestSetRallyPoint(GuardianTower tower)
+    {
+        _towerSettingRallyPoint = tower;
+        CancelPlacement(); // Hủy các UI xây tháp đang mở để tránh bị đè click
     }
 
     public void CancelPlacement()
