@@ -123,11 +123,14 @@ public class GuardianTower : BaseTower
         _spawnedTroops.Clear();
     }
 
-    public void ReceiveAndUpgradeTroops(List<GameObject> oldTroops)
+    public void ReceiveAndUpgradeTroops(List<GameObject> oldTroops, Vector3 inheritedRallyPoint)
     {
         _hasUpgradedTroops = true; // prevent initial spawning
 
-        SetRallyPointToNearestPath(); // Cập nhật Rally Point lập tức trước khi điều quân
+        if (_rallyPoint != null)
+        {
+            _rallyPoint.position = inheritedRallyPoint; // Kế thừa cờ từ tháp cũ
+        }
 
         foreach (var oldTroop in oldTroops)
         {
@@ -157,7 +160,8 @@ public class GuardianTower : BaseTower
 
         if (newTower is GuardianTower newGuardianTower)
         {
-            newGuardianTower.ReceiveAndUpgradeTroops(_spawnedTroops);
+            Vector3 currentRallyPos = _rallyPoint != null ? _rallyPoint.position : transform.position;
+            newGuardianTower.ReceiveAndUpgradeTroops(_spawnedTroops, currentRallyPos);
             _spawnedTroops.Clear(); // Ngăn tháp cũ huỷ quân khi Destroy
         }
     }
