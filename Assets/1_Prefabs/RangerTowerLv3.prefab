@@ -825,8 +825,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _baseUpgradeCost: 0
-  _towerRange: 3
-  _rangeIndicator: {fileID: 7786191834099472603}
+  _towerRange: 4
+  _rangeIndicator: {fileID: 481314452288940058}
   _upgradeBtn: {fileID: 1713928356127121106}
   _upgradeUI: {fileID: 6515570178025859387}
   _flipPoint: {fileID: 6866322782631488368}

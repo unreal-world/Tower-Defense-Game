@@ -1085,7 +1085,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _baseUpgradeCost: 100
   _towerRange: 3
-  _rangeIndicator: {fileID: 6441700809124143263}
+  _rangeIndicator: {fileID: 435268535499984412}
   _upgradeBtn: {fileID: 1713928356127121106}
   _upgradeUI: {fileID: 6515570178025859387}
   _troopPrefab: {fileID: 4982745036914121164, guid: 4b4075f2ff1d02848b1a979dbeaae4c5, type: 3}

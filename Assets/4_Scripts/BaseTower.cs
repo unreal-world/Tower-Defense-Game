@@ -8,7 +8,7 @@ public abstract class BaseTower : MonoBehaviour
     [SerializeField] protected float _towerRange = 3f;
 
     [Header("Base References")]
-    [SerializeField] protected SpriteRenderer _rangeIndicator;
+    [SerializeField] protected GameObject _rangeIndicator;
     [SerializeField] protected Button _upgradeBtn;
     [SerializeField] protected GameObject _upgradeUI;
     protected UpgradeTowerManager _upgradeTowerManager;
@@ -17,7 +17,10 @@ public abstract class BaseTower : MonoBehaviour
     {
         _upgradeTowerManager = GetComponent<UpgradeTowerManager>();
 
-        _rangeIndicator.transform.localScale = new Vector3(_towerRange * 2, _towerRange * 2, 1);
+        if (_rangeIndicator != null)
+        {
+            _rangeIndicator.transform.localScale = new Vector3(_towerRange * 2, _towerRange * 2, 1);
+        }
         
         if (_upgradeBtn != null)
         {
@@ -30,7 +33,11 @@ public abstract class BaseTower : MonoBehaviour
         if (_upgradeUI != null)
         {
             _upgradeUI.SetActive(true);
-            _rangeIndicator.enabled = true; 
+        }
+        
+        if (_rangeIndicator != null)
+        {
+            _rangeIndicator.SetActive(true);
         }
     }
 
@@ -39,7 +46,11 @@ public abstract class BaseTower : MonoBehaviour
         if (_upgradeUI != null)
         {
             _upgradeUI.SetActive(false);
-            _rangeIndicator.enabled = false; 
+        }
+        
+        if (_rangeIndicator != null)
+        {
+            _rangeIndicator.SetActive(false);
         }
             
         if (UIManager.Instance != null)
