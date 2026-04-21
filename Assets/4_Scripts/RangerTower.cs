@@ -14,7 +14,6 @@ public class RangerTower : BaseTower
     [SerializeField] private RangerTowerAnim _rangerTowerAnim;
 
     [Header("Attributes")]
-    [SerializeField] private float _targetRange = 3f;
     [SerializeField] private float _attackSpeed = 1f;
 
     private Transform _target;
@@ -59,7 +58,7 @@ public class RangerTower : BaseTower
 
     private void FindTarget()
     {
-        RaycastHit2D[] hits = Physics2D.CircleCastAll(transform.position, _targetRange, (Vector2)transform.position, 0f, _enemyMask);
+        RaycastHit2D[] hits = Physics2D.CircleCastAll(transform.position, _towerRange, (Vector2)transform.position, 0f, _enemyMask);
 
         if (hits.Length > 0)
         {
@@ -90,7 +89,7 @@ public class RangerTower : BaseTower
 
     private bool CheckTargetIsInRange()
     {
-        return Vector2.Distance(transform.position, _target.position) <= _targetRange;
+        return Vector2.Distance(transform.position, _target.position) <= _towerRange;
     }
 
     private bool CheckTargetIsAlive()
@@ -135,9 +134,11 @@ public class RangerTower : BaseTower
         _fireCooldown = fireCooldown;
     }
 
+#if UNITY_EDITOR
     private void OnDrawGizmosSelected()
     {
-        Handles.color = Color.red;
-        Handles.DrawWireDisc(transform.position, transform.forward, _targetRange);
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, _towerRange);
     }
+#endif
 }

@@ -3,16 +3,21 @@ using UnityEngine.UI;
 
 public abstract class BaseTower : MonoBehaviour
 {
-    [Header("Base Tower UI")]
-    [SerializeField] protected GameObject _upgradeUI;
-    [SerializeField] protected Button _upgradeBtn;
+    [Header("Base Attributes")]
     [SerializeField] protected int _baseUpgradeCost = 100;
+    [SerializeField] protected float _towerRange = 3f;
 
+    [Header("Base References")]
+    [SerializeField] protected SpriteRenderer _rangeIndicator;
+    [SerializeField] protected Button _upgradeBtn;
+    [SerializeField] protected GameObject _upgradeUI;
     protected UpgradeTowerManager _upgradeTowerManager;
 
     protected virtual void Start()
     {
         _upgradeTowerManager = GetComponent<UpgradeTowerManager>();
+
+        _rangeIndicator.transform.localScale = new Vector3(_towerRange * 2, _towerRange * 2, 1);
         
         if (_upgradeBtn != null)
         {
@@ -23,13 +28,19 @@ public abstract class BaseTower : MonoBehaviour
     public virtual void OpenUpgradeUI()
     {
         if (_upgradeUI != null)
+        {
             _upgradeUI.SetActive(true);
+            _rangeIndicator.enabled = true; 
+        }
     }
 
     public virtual void CloseUpgradeUI()
     {
         if (_upgradeUI != null)
+        {
             _upgradeUI.SetActive(false);
+            _rangeIndicator.enabled = false; 
+        }
             
         if (UIManager.Instance != null)
             UIManager.Instance.SetHoveringState(false);

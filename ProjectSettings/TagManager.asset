@@ -47,15 +47,9 @@ TagManager:
   - name: Ground
     uniqueID: 2432431551
     locked: 0
-  - name: Tower
-    uniqueID: 744305873
-    locked: 0
-  - name: Enemy
+  - name: General
     uniqueID: 1127954205
     locked: 0
   - name: UI
     uniqueID: 886799415
-    locked: 0
-  - name: Player
-    uniqueID: 4173758957
     locked: 0

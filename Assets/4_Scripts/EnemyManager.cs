@@ -230,6 +230,7 @@ public class EnemyManager : MonoBehaviour
         }
     }
 
+#if UNITY_EDITOR
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
@@ -238,4 +239,5 @@ public class EnemyManager : MonoBehaviour
         Gizmos.color = Color.green;
         Gizmos.DrawWireSphere(transform.position, _detectionRange);
     }
+#endif
 }

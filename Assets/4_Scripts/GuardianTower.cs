@@ -12,7 +12,6 @@ public class GuardianTower : BaseTower
     [SerializeField] private GuardianTowerAnim _towerAnim;
 
     [Header("Attributes")]
-    [SerializeField] private float _rallyRange = 4f;
     [SerializeField] private int _maxTroops = 3;
     [SerializeField] private float _respawnTime = 5f;
 
@@ -257,7 +256,7 @@ public class GuardianTower : BaseTower
     {
         Vector3 newPos3D = new Vector3(newPosition.x, newPosition.y, transform.position.z);
 
-        if (Vector2.Distance(transform.position, newPosition) > _rallyRange)
+        if (Vector2.Distance(transform.position, newPosition) > _towerRange)
         {
             return;
         }
@@ -295,7 +294,7 @@ public class GuardianTower : BaseTower
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, _rallyRange);
+        Gizmos.DrawWireSphere(transform.position, _towerRange);
     }
 #endif
 }

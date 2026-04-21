@@ -11,7 +11,8 @@ public class ShootBullet : MonoBehaviour
         _tower = GetComponentInParent<RangerTower>();
     }
 
-    public void SpawnBullet()
+    // This function is called by the animation event at the moment of shooting
+    private void SpawnBullet()
     {
         _tower.SpawnBullet();
     }

@@ -48,9 +48,11 @@ public class IceTower : MonoBehaviour
         enemyMovement.ResetSpeed();
     }
 
+#if UNITY_EDITOR
     private void OnDrawGizmosSelected()
     {
-        Handles.color = Color.red; 
-        Handles.DrawWireDisc(transform.position, transform.forward, _targetRange);
+        Gizmos.color = Color.red; 
+        Gizmos.DrawWireSphere(transform.position, _targetRange);
     }
+#endif
 }
