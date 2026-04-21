@@ -12,6 +12,7 @@ public class GuardianTower : BaseTower
     [SerializeField] private GuardianTowerAnim _towerAnim;
 
     [Header("Attributes")]
+    [SerializeField] private float _rallyRange = 4f;
     [SerializeField] private int _maxTroops = 3;
     [SerializeField] private float _respawnTime = 5f;
 
@@ -168,10 +169,10 @@ public class GuardianTower : BaseTower
 
     private void SetRallyPointToNearestPath()
     {
-        if (LevelManager.Instance == null || LevelManager.Instance.path == null || LevelManager.Instance.path.Length == 0) 
+        if (LevelManager.Instance == null || LevelManager.Instance.path == null || LevelManager.Instance.path.Length == 0)
             return;
-            
-        if (_rallyPoint == null) 
+
+        if (_rallyPoint == null)
             return;
 
         // Liệt kê tất cả các điểm tạo thành đường đi
@@ -199,7 +200,7 @@ public class GuardianTower : BaseTower
 
             Vector2 pointOnSegment = GetClosestPointOnSegment(p1, p2, towerPos);
             float dist = Vector2.Distance(towerPos, pointOnSegment);
-            
+
             if (dist < minDistance)
             {
                 minDistance = dist;
@@ -219,7 +220,7 @@ public class GuardianTower : BaseTower
         Vector2 lineDirection = lineEnd - lineStart;
         float segmentLength = lineDirection.magnitude;
         if (segmentLength <= 0f) return lineStart;
-        
+
         lineDirection.Normalize();
 
         Vector2 pointVector = point - lineStart;
@@ -256,10 +257,18 @@ public class GuardianTower : BaseTower
     {
         Vector3 newPos3D = new Vector3(newPosition.x, newPosition.y, transform.position.z);
 
-        // Vẫn ép vị trí click của người chơi phải vào đường đi nếu họ vô tình bấm ra ngoài bãi cỏ
+        if (Vector2.Distance(transform.position, newPosition) > _rallyRange)
+        {
+            return;
+        }
+
         if (LevelManager.Instance != null)
         {
-            newPos3D = LevelManager.Instance.ClampPositionToPath(newPos3D);
+            Vector3 clampedPos = LevelManager.Instance.ClampPositionToPath(newPos3D);
+            if (clampedPos != newPos3D)
+            {
+                return;
+            }
         }
 
         if (_rallyPoint != null)
@@ -281,4 +290,12 @@ public class GuardianTower : BaseTower
             }
         }
     }
+
+#if UNITY_EDITOR
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(transform.position, _rallyRange);
+    }
+#endif
 }

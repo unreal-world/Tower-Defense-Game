@@ -16,9 +16,9 @@ public class BuildManager : MonoBehaviour
 
     private void Awake()
     {
-        if (Instance != null)        
+        if (Instance != null)
             return;
-        
+
         Instance = this;
     }
 
@@ -60,7 +60,7 @@ public class BuildManager : MonoBehaviour
             {
                 Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
                 Collider2D hit = Physics2D.OverlapPoint(mousePos);
-                
+
                 if (hit != null && hit.GetComponent<PlaceForTower>() != null)
                 {
                     // Người chơi tự bấm vào một ô đất khác, để script PlaceForTower tự xử lý
