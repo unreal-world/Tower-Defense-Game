@@ -7,10 +7,12 @@ public class PlaceForTower : MonoBehaviour
     [Header("References")]
     [SerializeField] private SpriteRenderer _spriteRenderer;
     [SerializeField] private Color _hoverColor;
-    [SerializeField] private GameObject _buildUI; // Thêm reference đến UI của từng ô
+    [SerializeField] private GameObject _buildTowerUI; // Thêm reference đến UI của từng ô
+
+    private Color _startColor;
 
     public GameObject _towerObj;
-    private Color _startColor;
+    public bool HasTower => _towerObj != null;
 
     private void Start()
     {
@@ -24,7 +26,7 @@ public class PlaceForTower : MonoBehaviour
             return;
 
         // Bỏ qua nếu menu BuildUI của ô vuông này đang được bật
-        if (_buildUI != null && _buildUI.activeSelf) 
+        if (_buildTowerUI != null && _buildTowerUI.activeSelf) 
             return;
 
         _spriteRenderer.color = _hoverColor;
@@ -54,9 +56,9 @@ public class PlaceForTower : MonoBehaviour
         
         // Chưa có tháp => mở UI shop chọn loại tháp,
         // sau đó người chơi chọn 1 ô => BuildManager sẽ spawn tower.
-        if (_buildUI != null) 
+        if (_buildTowerUI != null) 
         {
-            _buildUI.SetActive(true);
+            _buildTowerUI.SetActive(true);
             _spriteRenderer.color = _startColor; // Cụp hiệu ứng sáng hover ngay khi vừa bật UI
         }
             
@@ -83,8 +85,6 @@ public class PlaceForTower : MonoBehaviour
             _spriteRenderer.enabled = false;
     }
 
-    public bool HasTower => _towerObj != null;
-
     public void SetTowerObject(GameObject towerObject)
     {
         _towerObj = towerObject;
@@ -98,8 +98,8 @@ public class PlaceForTower : MonoBehaviour
 
     public void CloseBuildUI()
     {
-        if (_buildUI != null) 
-            _buildUI.SetActive(false);
+        if (_buildTowerUI != null) 
+            _buildTowerUI.SetActive(false);
     }
 
     // Hàm này sẽ dùng để gán vào sự kiện On Click() của 4 Nút trên giao diện
