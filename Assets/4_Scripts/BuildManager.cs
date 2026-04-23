@@ -48,8 +48,15 @@ public class BuildManager : MonoBehaviour
                 if (Camera.main != null)
                 {
                     Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-                    _towerSettingRallyPoint.UpdateRallyPoint(mousePos);
-                    _towerSettingRallyPoint = null;
+                    bool success = _towerSettingRallyPoint.UpdateRallyPoint(mousePos);
+                    
+                    if (success)
+                    {
+                        // Đặt cờ thành công => đóng UI và thoát trạng thái Rally
+                        _towerSettingRallyPoint.CloseUpgradeUI();
+                        _towerSettingRallyPoint = null;
+                    }
+                    // Nếu thất bại (success == false), giữ nguyên trạng thái chọn cờ để người chơi chọn lại
                 }
                 return;
             }

@@ -266,18 +266,18 @@ public class GuardianTower : BaseTower
         if (BuildManager.Instance != null)
         {
             BuildManager.Instance.RequestSetRallyPoint(this);
-            CloseUpgradeUI(); // Ẩn bảng upgrade đi để dễ chọn điểm
+            // Không tự động ẩn bảng upgrade nữa, sẽ để BuildManager lo việc ẩn khi set thành công
         }
     }
 
     // Hàm này được BuildManager gọi ngay khi người chơi bấm click xuống màn hình MÀ KHÔNG PHẢI VÀO UI
-    public void UpdateRallyPoint(Vector2 newPosition)
+    public bool UpdateRallyPoint(Vector2 newPosition)
     {
         Vector3 newPos3D = new Vector3(newPosition.x, newPosition.y, transform.position.z);
 
         if (Vector2.Distance(transform.position, newPosition) > _towerRange)
         {
-            return;
+            return false;
         }
 
         if (LevelManager.Instance != null)
@@ -285,7 +285,7 @@ public class GuardianTower : BaseTower
             Vector3 clampedPos = LevelManager.Instance.ClampPositionToPath(newPos3D);
             if (clampedPos != newPos3D)
             {
-                return;
+                return false;
             }
         }
 
@@ -307,6 +307,7 @@ public class GuardianTower : BaseTower
                 }
             }
         }
+        return true;
     }
 
 #if UNITY_EDITOR
