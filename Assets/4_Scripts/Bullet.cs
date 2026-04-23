@@ -61,6 +61,16 @@ public class Bullet : MonoBehaviour
         float distanceSqr = ((Vector2)_targetPosition - (Vector2)transform.position).sqrMagnitude;
         if (distanceSqr < 0.01f) // 0.1 * 0.1 = 0.01
         {
+            if (!_isDealingDamage && _target != null)
+            {
+                _isDealingDamage = true;
+                EnemyManager enemy = _target.GetComponent<EnemyManager>();
+                if (enemy != null && !enemy.IsEnemyDead)
+                {
+                    enemy.TakeDamage(_bulletDamage);
+                }
+            }
+
             _hasReachedTarget = true;
             _destroyTimer = 0f;
             // Tắt collider ngay khi đến đích để tránh va chạm nhầm thằng khác
