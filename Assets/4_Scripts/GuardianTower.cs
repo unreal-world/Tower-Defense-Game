@@ -8,6 +8,7 @@ public class GuardianTower : BaseTower
     [Header("References")]
     [SerializeField] private GameObject _troopPrefab;
     [SerializeField] private Transform _rallyPoint;
+    [SerializeField] private GameObject _rallyUI;
     [SerializeField] private Transform _doorPosition;
     [SerializeField] private GuardianTowerAnim _towerAnim;
 
@@ -36,6 +37,24 @@ public class GuardianTower : BaseTower
         else
         {
             _isInitializing = false;
+        }
+    }
+
+    public override void OpenUpgradeUI()
+    {
+        base.OpenUpgradeUI();
+        if (_rallyUI != null)
+        {
+            _rallyUI.SetActive(true);
+        }
+    }
+
+    public override void CloseUpgradeUI()
+    {
+        base.CloseUpgradeUI();
+        if (_rallyUI != null)
+        {
+            _rallyUI.SetActive(false);
         }
     }
 

@@ -55,6 +55,9 @@ public abstract class BaseTower : MonoBehaviour
             
         if (UIManager.Instance != null)
             UIManager.Instance.SetHoveringState(false);
+            
+        if (BuildManager.Instance != null)
+            BuildManager.Instance.ClearUpgradeUI(this);
     }
 
     public virtual void UpgradeTower()

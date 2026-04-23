@@ -17,11 +17,6 @@ public class UpgradeUIHandler : MonoBehaviour, IPointerEnterHandler, IPointerExi
     {
         mouseOver = false;
         UIManager.Instance.SetHoveringState(false);
-        BaseTower baseTower = GetComponent<BaseTower>();
-        if (baseTower != null)
-        {
-            baseTower.CloseUpgradeUI();
-        }
     }
 
 }

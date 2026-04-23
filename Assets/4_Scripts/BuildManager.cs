@@ -12,7 +12,9 @@ public class BuildManager : MonoBehaviour
 
     private int _selectedTower = 0;
     private PlaceForTower _pendingPlaceForTower;
+    private BaseTower _selectedUpgradeTower;
     private GuardianTower _towerSettingRallyPoint;
+    private int _rallyModeStartFrame;
 
     private void Awake()
     {
@@ -30,6 +32,10 @@ public class BuildManager : MonoBehaviour
             // Trạng thái chọn điểm tập kết cho tháp
             if (_towerSettingRallyPoint != null)
             {
+                // Bỏ qua click chuột ở cùng frame mà người chơi vừa bấm nút Set Rally Point (tránh dính click đúp)
+                if (Time.frameCount == _rallyModeStartFrame)
+                    return;
+
                 if (Input.GetMouseButtonDown(1)) // Click phải HỦY chọn
                 {
                     _towerSettingRallyPoint = null;
@@ -48,7 +54,7 @@ public class BuildManager : MonoBehaviour
                 return;
             }
 
-            if (_pendingPlaceForTower == null)
+            if (_pendingPlaceForTower == null && _selectedUpgradeTower == null)
                 return;
 
             // Nếu người chơi đang trỏ vào một UI (chẳng hạn nút trên Build UI), bỏ qua
@@ -59,17 +65,21 @@ public class BuildManager : MonoBehaviour
             if (Camera.main != null)
             {
                 Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-                Collider2D hit = Physics2D.OverlapPoint(mousePos);
-
-                if (hit != null && hit.GetComponent<PlaceForTower>() != null)
+                Collider2D[] hits = Physics2D.OverlapPointAll(mousePos);
+                
+                foreach (var hit in hits)
                 {
-                    // Người chơi tự bấm vào một ô đất khác, để script PlaceForTower tự xử lý
-                    return;
+                    if (hit.GetComponent<PlaceForTower>() != null || hit.GetComponent<BaseTower>() != null)
+                    {
+                        // Người chơi tự bấm vào một ô đất hoặc tháp, để script của nó tự xử lý
+                        return;
+                    }
                 }
             }
 
-            // Bấm ra ngoài khoảng không, hủy đặt tháp
+            // Bấm ra ngoài khoảng không, hủy đặt tháp và UI upgrade
             CancelPlacement();
+            CancelUpgrade();
         }
     }
 
@@ -89,12 +99,15 @@ public class BuildManager : MonoBehaviour
             _pendingPlaceForTower.CloseBuildUI();
         }
 
+        CancelUpgrade(); // Hủy UI nâng cấp tháp đang mở (nếu có)
+
         _pendingPlaceForTower = placeForTower;
     }
 
     public void RequestSetRallyPoint(GuardianTower tower)
     {
         _towerSettingRallyPoint = tower;
+        _rallyModeStartFrame = Time.frameCount;
         CancelPlacement(); // Hủy các UI xây tháp đang mở để tránh bị đè click
     }
 
@@ -106,6 +119,47 @@ public class BuildManager : MonoBehaviour
         }
 
         _pendingPlaceForTower = null;
+    }
+
+    public void ToggleUpgradeUI(BaseTower tower)
+    {
+        if (_selectedUpgradeTower == tower)
+        {
+            CancelUpgrade();
+        }
+        else
+        {
+            SetSelectedUpgradeTower(tower);
+            tower.OpenUpgradeUI();
+        }
+    }
+
+    public void SetSelectedUpgradeTower(BaseTower tower)
+    {
+        if (_selectedUpgradeTower != null && _selectedUpgradeTower != tower)
+        {
+            _selectedUpgradeTower.CloseUpgradeUI();
+        }
+        
+        _selectedUpgradeTower = tower;
+        CancelPlacement(); // Hủy UI xây tháp đang mở
+    }
+
+    public void CancelUpgrade()
+    {
+        if (_selectedUpgradeTower != null)
+        {
+            _selectedUpgradeTower.CloseUpgradeUI();
+            _selectedUpgradeTower = null;
+        }
+    }
+
+    public void ClearUpgradeUI(BaseTower tower)
+    {
+        if (_selectedUpgradeTower == tower)
+        {
+            _selectedUpgradeTower = null;
+        }
     }
 
     public void SetSelectedTower(int selectedTower)

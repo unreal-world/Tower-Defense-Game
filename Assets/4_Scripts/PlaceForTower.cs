@@ -37,19 +37,18 @@ public class PlaceForTower : MonoBehaviour
         _spriteRenderer.color = _startColor;
     }
 
-    private void OnMouseDown()
+    private void OnMouseUpAsButton()
     {
         if (UIManager.Instance.IsHoveringUI())
             return;
         
         if (_towerObj != null)
         {
-            // Khi bấm vào tháp đã đặt => đóng trạng thái chờ chọn tháp (nếu có)
-            BuildManager.Instance.CancelPlacement();
+            // Khi bấm vào tháp đã đặt => mở/đóng UI nâng cấp thông qua BuildManager
             BaseTower baseTower = _towerObj.GetComponent<BaseTower>();
             if (baseTower != null)
             {
-                baseTower.OpenUpgradeUI();
+                BuildManager.Instance.ToggleUpgradeUI(baseTower);
             }
             return;
         }
