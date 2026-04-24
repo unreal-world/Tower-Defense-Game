@@ -7,18 +7,18 @@ using UnityEngine.UI;
 public class RangerTower : BaseTower
 {
     [Header("References")]
-    [SerializeField] private GameObject _flipPoint;
-    [SerializeField] private LayerMask _enemyMask;
-    [SerializeField] private GameObject _bulltetPrefab;
-    [SerializeField] private Transform _firePoint;
-    [SerializeField] private RangerTowerAnim _rangerTowerAnim;
+    [SerializeField] protected GameObject _flipPoint;
+    [SerializeField] protected LayerMask _enemyMask;
+    [SerializeField] protected GameObject _bulltetPrefab;
+    [SerializeField] protected Transform _firePoint;
+    [SerializeField] protected RangerTowerAnim _rangerTowerAnim;
 
     [Header("Attributes")]
-    [SerializeField] private float _attackSpeed = 1f;
+    [SerializeField] protected float _attackSpeed = 1f;
 
-    private Transform _target;
-    private float _fireCooldown = 0f; // Start ready to fire
-    private bool _isShooting = false;
+    protected Transform _target;
+    protected float _fireCooldown = 0f; // Start ready to fire
+    protected bool _isShooting = false;
 
     public float FireCooldown => _fireCooldown;
 
@@ -71,7 +71,7 @@ public class RangerTower : BaseTower
         _rangerTowerAnim.PlayShootAnimation();
     }
 
-    public void SpawnBullet()
+    public virtual void SpawnBullet()
     {
         _isShooting = false;
         _fireCooldown = 1f / _attackSpeed;

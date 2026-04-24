@@ -242,7 +242,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1127954205
-  m_SortingLayer: 4
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_Sprite: {fileID: 726402112, guid: 2e442428679bd5c4582e22322b9d6c7d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -293,7 +293,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _rb: {fileID: 3714377355409877968}
   _enemyManager: {fileID: 0}
-  _moveSpeed: 2
+  _moveSpeed: 1
 --- !u!114 &1712720263078991750
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -367,7 +367,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.007437095, y: -0.06507456}
+  m_Offset: {x: 0.0005391836, y: -0.10416269}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -378,7 +378,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.30837253, y: 0.22051024}
+  m_Size: {x: 0.32216835, y: 0.4366446}
   m_EdgeRadius: 0
 --- !u!95 &6614939359087311443
 Animator:
