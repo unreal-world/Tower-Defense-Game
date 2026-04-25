@@ -3178,7 +3178,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _enemyPrefab:
   - {fileID: 4982745036914121164, guid: c26e93b4fb69b794cbce8d0792dbe07d, type: 3}
-  _baseEnemiesToSpawn: 2
+  _baseEnemiesToSpawn: 1
   _enemiesPerSecond: 4
   _timeBetweenWaves: 1
   _difficultScalingFactor: 0.75

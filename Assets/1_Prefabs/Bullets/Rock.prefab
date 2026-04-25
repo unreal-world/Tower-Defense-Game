@@ -97,6 +97,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58d14f57776b04743bd5e6de5be215aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _explosionEffect: {fileID: 4596945147555095771, guid: 5ec0c5056ee9c50429b131471995993b, type: 3}
   _bulletSpeed: 6
   _bulletDamage: 2
   _arcHeightFactor: 0.8

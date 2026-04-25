@@ -4,6 +4,9 @@ using UnityEngine;
 
 public class CatapultBullet : MonoBehaviour
 {
+    [Header("References")]
+    [SerializeField] private GameObject _explosionEffect;
+
     [Header("Attributes")]
     [SerializeField] private float _bulletSpeed = 5f;
     [SerializeField] private float _bulletDamage = 2f;
@@ -11,7 +14,7 @@ public class CatapultBullet : MonoBehaviour
     [SerializeField] private float _explosionRadius = 1.5f; // Bán kính nổ (Sát thương lan)
     [SerializeField] private float _rotationSpeed = 360f; // Tốc độ xoay của viên đạn (đá)
 
-    private Transform _target;
+    //private Transform _target;
     private Vector2 _targetPosition;
     private Vector2 _currentGroundPos;
     private float _initialDistance = 0f;
@@ -20,7 +23,7 @@ public class CatapultBullet : MonoBehaviour
 
     public void SetTarget(Transform target)
     {
-        _target = target;
+        //_target = target;
         _targetPosition = target.position;
         _currentGroundPos = transform.position;
 
@@ -65,6 +68,13 @@ public class CatapultBullet : MonoBehaviour
     {
         _hasReachedTarget = true;
 
+        // Ẩn hình ảnh viên đạn thay vì xoá ngay lập tức
+        SpriteRenderer[] bulletRenderers = GetComponentsInChildren<SpriteRenderer>();
+        foreach (SpriteRenderer sr in bulletRenderers)
+        {
+            sr.enabled = false;
+        }
+
         // Tạo sát thương diện rộng (AoE) khi chạm đất
         Collider2D[] colliders = Physics2D.OverlapCircleAll(_targetPosition, _explosionRadius);
         foreach (Collider2D col in colliders)
@@ -79,10 +89,55 @@ public class CatapultBullet : MonoBehaviour
             }
         }
 
-        // TODO: Có thể thêm hiệu ứng nổ (Instantiate Particle System) tại _targetPosition ở đây
+        SpawnExplosionEffect();
+    }
 
-        // Xoá viên đạn
-        Destroy(gameObject);
+    private void SpawnExplosionEffect()
+    {
+        GameObject effect = Instantiate(_explosionEffect, _targetPosition, Quaternion.identity);
+
+        // Scale the effect based on the explosion radius (diameter = radius * 2)
+        effect.transform.localScale = new Vector3(_explosionRadius * 2f, _explosionRadius * 2f, 1f);
+
+        SpriteRenderer[] srs = effect.GetComponentsInChildren<SpriteRenderer>();
+
+        if (srs.Length > 0)
+        {
+            StartCoroutine(FadeOutAndDestroy(effect, srs, 1f));
+        }
+        else
+        {
+            Destroy(effect, 1f);
+            Destroy(gameObject, 1f);
+        }
+    }
+
+    private IEnumerator FadeOutAndDestroy(GameObject effect, SpriteRenderer[] srs, float duration)
+    {
+        float elapsedTime = 0f;
+        Color[] startColors = new Color[srs.Length];
+
+        for (int i = 0; i < srs.Length; i++)
+        {
+            startColors[i] = srs[i].color;
+        }
+
+        while (elapsedTime < duration)
+        {
+            elapsedTime += Time.deltaTime;
+            for (int i = 0; i < srs.Length; i++)
+            {
+                if (srs[i] != null)
+                {
+                    float alpha = Mathf.Lerp(startColors[i].a, 0f, elapsedTime / duration);
+                    srs[i].color = new Color(startColors[i].r, startColors[i].g, startColors[i].b, alpha);
+                }
+            }
+            yield return null;
+        }
+
+        Destroy(effect);
+        Destroy(gameObject); // Lúc này mới xoá viên đạn
     }
 
     private void OnDrawGizmosSelected()
