@@ -16,6 +16,7 @@ public class CatapultTower : RangerTower
         if (bullet != null)
         {
             bullet.SetTarget(_target);
+            bullet.GetDamageFromTower(this);
         }
     }
 }

@@ -757,10 +757,12 @@ MonoBehaviour:
   _enemyMask:
     serializedVersion: 2
     m_Bits: 64
-  _bulltetPrefab: {fileID: 6391462522386653761, guid: 2850c15a328eed949945a8099747fa2c, type: 3}
+  _bulltetPrefab: {fileID: 6391462522386653761, guid: 1c1649bee46b72b478bc4e5e0057658a, type: 3}
   _firePoint: {fileID: 4537251472180772888}
   _rangerTowerAnim: {fileID: 6048151792109015015}
   _attackSpeed: 1
+  _minDamage: 1
+  _maxDamage: 1
 --- !u!114 &6259596092442703723
 MonoBehaviour:
   m_ObjectHideFlags: 0

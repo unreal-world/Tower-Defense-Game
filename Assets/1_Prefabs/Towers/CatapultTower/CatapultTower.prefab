@@ -215,7 +215,7 @@ Transform:
   m_GameObject: {fileID: 1258769922496605674}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.21, y: 1.14, z: 0}
+  m_LocalPosition: {x: -0.19, y: 1.14, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -883,6 +883,8 @@ MonoBehaviour:
   _firePoint: {fileID: 4537251472180772888}
   _rangerTowerAnim: {fileID: 6048151792109015015}
   _attackSpeed: 1
+  _minDamage: 1
+  _maxDamage: 1
 --- !u!114 &6259596092442703723
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -923,4 +925,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb40d36ef21e2624a91155ea1ae68d6c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _nextLevelPrefab: {fileID: 7658481744020454166, guid: 7f48266c1ae521f43aadd983ffe402e2, type: 3}
+  _nextLevelPrefab: {fileID: 7658481744020454166, guid: b9219516aac4e8f4b990459e4e19d861, type: 3}

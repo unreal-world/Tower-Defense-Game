@@ -140,6 +140,11 @@ public class CatapultBullet : MonoBehaviour
         Destroy(gameObject); // Lúc này mới xoá viên đạn
     }
 
+    public void GetDamageFromTower(RangerTower tower)
+    {
+        _bulletDamage = tower.CalculateDamage();
+    }
+
     private void OnDrawGizmosSelected()
     {
         // Hiển thị vòng tròn sát thương trong Editor

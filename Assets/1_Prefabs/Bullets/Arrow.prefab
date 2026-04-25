@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 7487994233721778092}
   - component: {fileID: 1653012432950586054}
   m_Layer: 7
-  m_Name: ArrowLv1
+  m_Name: Arrow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
