@@ -10,20 +10,20 @@ public class Bullet : MonoBehaviour
 
     [Header("Attributes")]
     [SerializeField] private float _bulletSpeed = 10f;
-    [SerializeField] private float _bulletDamage = 1f;
 
     Transform _target;
-    private Vector3 _lastPosition;
+    //private Vector3 _lastPosition;
     private Vector3 _targetPosition;  // Lưu vị trí target ban đầu
     private bool _hasReachedTarget = false;  // Kiểm tra đã chạm vị trí target
     private float _destroyTimer = 0f;  // Timer đợi trước khi destroy
     private bool _isDealingDamage = false;
+    private float _bulletDamage = 1f;
 
     public void SetTarget(Transform target)
     {
         _target = target;
         _targetPosition = target.position;  // Lưu vị trí target
-        _lastPosition = transform.position;
+        //_lastPosition = transform.position;
     }
 
     private void FixedUpdate()
@@ -33,7 +33,7 @@ public class Bullet : MonoBehaviour
         {
             _rb.velocity = Vector2.zero;
             _destroyTimer += Time.fixedDeltaTime;
-            if (_destroyTimer >= 0.5f) 
+            if (_destroyTimer >= 0.5f)
             {
                 Destroy(gameObject);
             }
@@ -102,6 +102,11 @@ public class Bullet : MonoBehaviour
             // 5. Xóa đạn
             Destroy(gameObject);
         }
+    }
+
+    public void GetDamageFromTower(RangerTower tower)
+    {
+        _bulletDamage = tower.CalculateDamage();
     }
 }
 

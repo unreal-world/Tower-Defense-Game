@@ -15,6 +15,8 @@ public class RangerTower : BaseTower
 
     [Header("Attributes")]
     [SerializeField] protected float _attackSpeed = 1f;
+    [SerializeField] protected float _minDamage = 1f;
+    [SerializeField] protected float _maxDamage = 1f;
 
     protected Transform _target;
     protected float _fireCooldown = 0f; // Start ready to fire
@@ -84,10 +86,11 @@ public class RangerTower : BaseTower
         if (bullet != null)
         {
             bullet.SetTarget(_target);
+            bullet.GetDamageFromTower(this);
         }
     }
 
-     public void CastLightning()
+    public void CastLightning()
     {
         _isShooting = false;
         _fireCooldown = 1f / _attackSpeed;
@@ -100,6 +103,7 @@ public class RangerTower : BaseTower
         if (bullet != null)
         {
             bullet.SetTarget(_target);
+            bullet.GetDamageFromTower(this);
         }
     }
 
@@ -149,6 +153,11 @@ public class RangerTower : BaseTower
     public void SetFireCooldown(float fireCooldown)
     {
         _fireCooldown = fireCooldown;
+    }
+
+    public float CalculateDamage()
+    {
+        return Random.Range(_minDamage, _maxDamage);
     }
 
 #if UNITY_EDITOR
