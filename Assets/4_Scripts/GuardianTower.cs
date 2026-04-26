@@ -311,6 +311,27 @@ public class GuardianTower : BaseTower
         return true;
     }
 
+    public bool IsValidRallyPoint(Vector2 position)
+    {
+        Vector3 newPos3D = new Vector3(position.x, position.y, transform.position.z);
+
+        if (Vector2.Distance(transform.position, position) > _towerRange)
+        {
+            return false;
+        }
+
+        if (LevelManager.Instance != null)
+        {
+            Vector3 clampedPos = LevelManager.Instance.ClampPositionToPath(newPos3D);
+            if (clampedPos != newPos3D)
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     private void AssignRallyPointToTroop(TroopManager troopManager, Vector3 startPos, Vector3 rallyPos)
     {
         if (troopManager == null) return;

@@ -3148,7 +3148,7 @@ MonoBehaviour:
   - {fileID: 2053906413}
   - {fileID: 1689956000}
   - {fileID: 892865244}
-  maxPathWidth: 1.2
+  maxPathWidth: 1.5
 --- !u!4 &1395714768
 Transform:
   m_ObjectHideFlags: 0
@@ -3207,6 +3207,8 @@ MonoBehaviour:
   - name: Catapult
     cost: 100
     prefab: {fileID: 7658481744020454166, guid: 16a5c8dfe98276b4f94c8b7fb3b2266d, type: 3}
+  _validRallySprite: {fileID: 21300000, guid: cc9c0a27d5a9d4b43af56675ef6ed506, type: 3}
+  _invalidRallySprite: {fileID: 21300000, guid: 209e4a0e91cec1743b0f797afeb4b1ce, type: 3}
 --- !u!114 &1395714771
 MonoBehaviour:
   m_ObjectHideFlags: 0

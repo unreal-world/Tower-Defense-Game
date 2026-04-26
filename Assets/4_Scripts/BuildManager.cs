@@ -10,6 +10,12 @@ public class BuildManager : MonoBehaviour
     //[SerializeField] private GameObject[] _towerPrefabs;
     [SerializeField] private Tower[] _towerPrefabs;
 
+    [Header("Rally Point Indicator")]
+    [SerializeField] private Sprite _validRallySprite;
+    [SerializeField] private Sprite _invalidRallySprite;
+    private GameObject _rallyIndicatorObject;
+    private SpriteRenderer _rallyIndicatorRenderer;
+
     private int _selectedTower = 0;
     private PlaceForTower _pendingPlaceForTower;
     private BaseTower _selectedUpgradeTower;
@@ -24,8 +30,65 @@ public class BuildManager : MonoBehaviour
         Instance = this;
     }
 
+    private void EnsureRallyIndicatorExists()
+    {
+        if (_rallyIndicatorObject == null)
+        {
+            _rallyIndicatorObject = new GameObject("RallyIndicator");
+            _rallyIndicatorRenderer = _rallyIndicatorObject.AddComponent<SpriteRenderer>();
+            _rallyIndicatorObject.SetActive(false);
+            _rallyIndicatorRenderer.sortingOrder = 100;
+        }
+        else if (_rallyIndicatorRenderer == null)
+        {
+            _rallyIndicatorRenderer = _rallyIndicatorObject.GetComponent<SpriteRenderer>();
+            if (_rallyIndicatorRenderer == null)
+                _rallyIndicatorRenderer = _rallyIndicatorObject.AddComponent<SpriteRenderer>();
+        }
+    }
+
     private void Update()
     {
+        if (_towerSettingRallyPoint != null)
+        {
+            if (Camera.main != null)
+            {
+                EnsureRallyIndicatorExists();
+                _rallyIndicatorObject.SetActive(true);
+
+                Vector3 mousePos3D = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+                // Đặt Z = -5 để chắc chắn nó không bị lấp sau background hoặc ngoài Camera
+                _rallyIndicatorObject.transform.position = new Vector3(mousePos3D.x, mousePos3D.y, -5f);
+
+                bool isValid = _towerSettingRallyPoint.IsValidRallyPoint(mousePos3D);
+                
+                if (_validRallySprite != null || _invalidRallySprite != null)
+                {
+                    _rallyIndicatorRenderer.sprite = isValid ? _validRallySprite : _invalidRallySprite;
+                    _rallyIndicatorRenderer.color = Color.white;
+                }
+                else
+                {
+                    // Đề phòng bạn chưa gán ảnh, nó sẽ hiển thị bằng một hình cơ bản đổi màu
+                    _rallyIndicatorRenderer.color = isValid ? new Color(0, 1, 0, 0.5f) : new Color(1, 0, 0, 0.5f);
+                }
+
+                _rallyIndicatorRenderer.sortingOrder = 32767;
+
+                // Đồng bộ Sorting Layer với tháp để chắc chắn không bị background đè lên
+                SpriteRenderer towerSprite = _towerSettingRallyPoint.GetComponentInChildren<SpriteRenderer>();
+                if (towerSprite != null)
+                {
+                    _rallyIndicatorRenderer.sortingLayerID = towerSprite.sortingLayerID;
+                }
+            }
+        }
+        else
+        {
+            if (_rallyIndicatorObject != null && _rallyIndicatorObject.activeSelf)
+                _rallyIndicatorObject.SetActive(false);
+        }
+
         // Nhận diện click chuột trái (hoặc chuột phải) để đóng giao diện
         if (Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1))
         {
