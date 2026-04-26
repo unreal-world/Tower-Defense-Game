@@ -22,21 +22,43 @@ public class TroopManager : MonoBehaviour
     private bool _isLockedByEnemy;
     private bool _isMovingToEnemy;
     private Vector3? _rallyPoint;
+    private Vector3? _detourPoint;
     private Vector3 _originalRallyPoint;
     private bool _hasReachedFirstRallyPoint = false;
     private float _idleTimer = 0f;
+    private bool _isHealthInitialized = false;
 
     public bool IsDead { get; private set; } = false;
 
 
     private void Start()
     {
-        _currentHealth = _maxHealth;
-        _healthBarSlider.value = 1f;
+        if (!_isHealthInitialized)
+        {
+            _currentHealth = _maxHealth;
+            if (_healthBarSlider != null)
+            {
+                _healthBarSlider.value = 1f;
+                _healthBarSlider.gameObject.SetActive(false);
+            }
+        }
+        
         _attackCooldown = 1f / _attackSpeed;
         _troopCollider = GetComponent<Collider2D>();
+    }
 
-        _healthBarSlider.gameObject.SetActive(false);
+    public float HealthPercentage => _maxHealth > 0 ? _currentHealth / _maxHealth : 1f;
+
+    public void SetHealthPercentage(float percentage)
+    {
+        _currentHealth = _maxHealth * percentage;
+        _isHealthInitialized = true;
+        
+        if (_healthBarSlider != null)
+        {
+            _healthBarSlider.value = percentage;
+            _healthBarSlider.gameObject.SetActive(_currentHealth < _maxHealth);
+        }
     }
 
     private void Update()
@@ -246,9 +268,10 @@ public class TroopManager : MonoBehaviour
         }
     }
 
-    public void MoveToRallyPoint(Vector3 rallyPoint)
+    public void MoveToRallyPoint(Vector3 rallyPoint, Vector3? detourPoint = null)
     {
         _rallyPoint = rallyPoint;
+        _detourPoint = detourPoint;
         _originalRallyPoint = rallyPoint;
         _idleTimer = 0f;
     }
@@ -258,26 +281,36 @@ public class TroopManager : MonoBehaviour
         if (!_rallyPoint.HasValue || IsDead)
             return;
 
-        float distance = Vector2.Distance(transform.position, _rallyPoint.Value);
+        Vector3 currentTarget = _detourPoint.HasValue ? _detourPoint.Value : _rallyPoint.Value;
+
+        float distance = Vector2.Distance(transform.position, currentTarget);
         if (distance > 0.05f)
         {
             SetMovementAnimationState(true);
 
             // Cập nhật hướng quay mặt
-            Vector2 direction = _rallyPoint.Value - transform.position;
+            Vector2 direction = currentTarget - transform.position;
             if (direction.sqrMagnitude > Mathf.Epsilon && _troopAnim != null)
             {
                 _troopAnim.UpdateAnimationDirection(direction);
             }
 
-            transform.position = Vector3.MoveTowards(transform.position, _rallyPoint.Value, _moveSpeed * Time.deltaTime);
+            transform.position = Vector3.MoveTowards(transform.position, currentTarget, _moveSpeed * Time.deltaTime);
         }
         else
         {
-            // Đã đến nơi
-            SetMovementAnimationState(false);
-            _rallyPoint = null;
-            _hasReachedFirstRallyPoint = true;
+            if (_detourPoint.HasValue)
+            {
+                // Đã đến detour point, tiếp tục đến rally point
+                _detourPoint = null;
+            }
+            else
+            {
+                // Đã đến nơi
+                SetMovementAnimationState(false);
+                _rallyPoint = null;
+                _hasReachedFirstRallyPoint = true;
+            }
         }
     }
 

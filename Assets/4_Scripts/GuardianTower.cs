@@ -119,7 +119,7 @@ public class GuardianTower : BaseTower
         if (troopManager != null)
         {
             Vector3 rallyPos = _rallyPoint.position + (Vector3)Random.insideUnitCircle * 0.5f;
-            troopManager.MoveToRallyPoint(rallyPos);
+            AssignRallyPointToTroop(troopManager, troop.transform.position, rallyPos);
         }
 
         if (_towerAnim != null)
@@ -142,9 +142,10 @@ public class GuardianTower : BaseTower
         _spawnedTroops.Clear();
     }
 
-    public void ReceiveAndUpgradeTroops(List<GameObject> oldTroops, Vector3 inheritedRallyPoint)
+    public void ReceiveAndUpgradeTroops(List<GameObject> oldTroops, Vector3 inheritedRallyPoint, float inheritedCooldown)
     {
         _hasUpgradedTroops = true; // prevent initial spawning
+        _respawnCooldown = inheritedCooldown; // Kế thừa cooldown
 
         if (_rallyPoint != null)
         {
@@ -167,7 +168,7 @@ public class GuardianTower : BaseTower
                 if (troopManager != null && _rallyPoint != null)
                 {
                     Vector3 rallyPos = _rallyPoint.position + (Vector3)UnityEngine.Random.insideUnitCircle * 0.5f;
-                    troopManager.MoveToRallyPoint(rallyPos);
+                    AssignRallyPointToTroop(troopManager, upgradedTroop.transform.position, rallyPos);
                 }
             }
         }
@@ -180,7 +181,7 @@ public class GuardianTower : BaseTower
         if (newTower is GuardianTower newGuardianTower)
         {
             Vector3 currentRallyPos = _rallyPoint != null ? _rallyPoint.position : transform.position;
-            newGuardianTower.ReceiveAndUpgradeTroops(_spawnedTroops, currentRallyPos);
+            newGuardianTower.ReceiveAndUpgradeTroops(_spawnedTroops, currentRallyPos, _respawnCooldown);
             _spawnedTroops.Clear(); // Ngăn tháp cũ huỷ quân khi Destroy
         }
     }
@@ -303,11 +304,34 @@ public class GuardianTower : BaseTower
                 if (troopManager != null && !troopManager.IsDead && _rallyPoint != null)
                 {
                     Vector3 rallyPos = _rallyPoint.position + (Vector3)UnityEngine.Random.insideUnitCircle * 0.5f;
-                    troopManager.MoveToRallyPoint(rallyPos);
+                    AssignRallyPointToTroop(troopManager, troop.transform.position, rallyPos);
                 }
             }
         }
         return true;
+    }
+
+    private void AssignRallyPointToTroop(TroopManager troopManager, Vector3 startPos, Vector3 rallyPos)
+    {
+        if (troopManager == null) return;
+
+        Vector3 towerPos = transform.position;
+        Vector3? detourPoint = null;
+
+        // Nếu lính phải di chuyển từ dưới lên trên (đi ngang qua thân tháp)
+        if (rallyPos.y > towerPos.y + 0.1f && startPos.y < towerPos.y + 0.1f)
+        {
+            float sign = (rallyPos.x >= towerPos.x) ? 1f : -1f;
+            detourPoint = towerPos + new Vector3(sign * 1.8f, -0.2f, 0f);
+        }
+        // Nếu lính phải di chuyển từ trên xuống dưới
+        else if (rallyPos.y < towerPos.y + 0.1f && startPos.y > towerPos.y + 0.1f)
+        {
+            float sign = (rallyPos.x >= towerPos.x) ? 1f : -1f;
+            detourPoint = towerPos + new Vector3(sign * 0.8f, 0.4f, 0f);
+        }
+
+        troopManager.MoveToRallyPoint(rallyPos, detourPoint);
     }
 
 #if UNITY_EDITOR
