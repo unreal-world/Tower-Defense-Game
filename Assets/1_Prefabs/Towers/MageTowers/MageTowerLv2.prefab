@@ -706,7 +706,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7230895721006106522}
-  - component: {fileID: 4878412874791970370}
+  - component: {fileID: 1300379055118654447}
   - component: {fileID: 6259596092442703723}
   - component: {fileID: 6048151792109015015}
   - component: {fileID: 4969278788563965676}
@@ -737,7 +737,7 @@ Transform:
   - {fileID: 7639107803184356292}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4878412874791970370
+--- !u!114 &1300379055118654447
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -746,10 +746,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 7658481744020454166}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e129113b9522fc74e8f68c8043f0bc00, type: 3}
+  m_Script: {fileID: 11500000, guid: ed4fa71faf50ec94dbc25ed5ba0242db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _baseUpgradeCost: 150
+  _baseUpgradeCost: 100
   _towerRange: 3
   _rangeIndicator: {fileID: 1017190343532683233}
   _upgradeBtn: {fileID: 3560753907119786542}
@@ -762,6 +762,8 @@ MonoBehaviour:
   _firePoint: {fileID: 4537251472180772888}
   _rangerTowerAnim: {fileID: 6048151792109015015}
   _attackSpeed: 1
+  _minDamage: 1
+  _maxDamage: 1
 --- !u!114 &6259596092442703723
 MonoBehaviour:
   m_ObjectHideFlags: 0

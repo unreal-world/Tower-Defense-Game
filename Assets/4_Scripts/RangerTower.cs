@@ -90,24 +90,6 @@ public class RangerTower : BaseTower
         }
     }
 
-    public void CastLightning()
-    {
-        _isShooting = false;
-        _fireCooldown = 1f / _attackSpeed;
-
-        if (_target == null) return;
-
-        GameObject bulletObject = Instantiate(_bulltetPrefab, _target.position, Quaternion.identity);
-
-        Bullet bullet = bulletObject.GetComponent<Bullet>();
-        if (bullet != null)
-        {
-            bullet.SetTarget(_target);
-            bullet.GetDamageFromTower(this);
-        }
-    }
-
-
     private bool CheckTargetIsInRange()
     {
         return Vector2.Distance(transform.position, _target.position) <= _towerRange;

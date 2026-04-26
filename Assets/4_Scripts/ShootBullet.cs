@@ -16,9 +16,4 @@ public class ShootBullet : MonoBehaviour
     {
         _tower.SpawnBullet();
     }
-
-    private void CastLightning()
-    {
-        _tower.CastLightning();
-    }
 }
