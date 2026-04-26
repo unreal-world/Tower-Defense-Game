@@ -270,10 +270,18 @@ public class TroopManager : MonoBehaviour
 
     public void MoveToRallyPoint(Vector3 rallyPoint, Vector3? detourPoint = null)
     {
+        if (LevelManager.Instance != null)
+        {
+            rallyPoint = LevelManager.Instance.ClampPositionToPath(rallyPoint);
+        }
+
         _rallyPoint = rallyPoint;
         _detourPoint = detourPoint;
         _originalRallyPoint = rallyPoint;
         _idleTimer = 0f;
+        
+        // Tạm thời bỏ trói lính vào path để lính có thể đi detour vòng qua tháp
+        _hasReachedFirstRallyPoint = false;
     }
 
     private void MoveTowardsRallyPoint()
@@ -284,7 +292,7 @@ public class TroopManager : MonoBehaviour
         Vector3 currentTarget = _detourPoint.HasValue ? _detourPoint.Value : _rallyPoint.Value;
 
         float distance = Vector2.Distance(transform.position, currentTarget);
-        if (distance > 0.05f)
+        if (distance > 0.15f) // Tăng khoảng cách lên một chút để tránh việc các lính đẩy nhau không thể tới đích tuyệt đối
         {
             SetMovementAnimationState(true);
 
