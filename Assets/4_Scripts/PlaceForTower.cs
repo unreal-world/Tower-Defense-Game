@@ -74,6 +74,10 @@ public class PlaceForTower : MonoBehaviour
 
         _towerObj = Instantiate(towerToBuild.prefab, transform.position, Quaternion.identity);
 
+        BaseTower baseTower = _towerObj.GetComponent<BaseTower>();
+        if (baseTower != null)
+            baseTower.SetPlaceForTower(this);
+
         // Set reference cho UpgradeTowerManager
         UpgradeTowerManager upgradeManager = _towerObj.GetComponent<UpgradeTowerManager>();
         if (upgradeManager != null)
@@ -87,11 +91,26 @@ public class PlaceForTower : MonoBehaviour
     public void SetTowerObject(GameObject towerObject)
     {
         _towerObj = towerObject;
+        
+        BaseTower baseTower = _towerObj.GetComponent<BaseTower>();
+        if (baseTower != null)
+            baseTower.SetPlaceForTower(this);
+
         // Set reference cho UpgradeTowerManager
         UpgradeTowerManager upgradeManager = _towerObj.GetComponent<UpgradeTowerManager>();
         if (upgradeManager != null)
         {
             upgradeManager.SetPlaceForTower(this);
+        }
+    }
+
+    public void ClearTower()
+    {
+        _towerObj = null;
+        if (_spriteRenderer != null)
+        {
+            _spriteRenderer.enabled = true; // Hiện lại cục đất
+            _spriteRenderer.color = _startColor;
         }
     }
 

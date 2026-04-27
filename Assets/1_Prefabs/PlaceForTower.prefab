@@ -520,7 +520,7 @@ GameObject:
   - component: {fileID: 9036293052253628110}
   - component: {fileID: 9045901982146843889}
   m_Layer: 0
-  m_Name: Button (3)
+  m_Name: Button (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1077,8 +1077,8 @@ RectTransform:
   m_Children:
   - {fileID: 3818053904902707489}
   - {fileID: 3997561832121087018}
-  - {fileID: 7583332500338869915}
   - {fileID: 3934358167466717149}
+  - {fileID: 7583332500338869915}
   - {fileID: 1131909541566227890}
   m_Father: {fileID: 4143551448569161462}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1311,7 +1311,7 @@ GameObject:
   - component: {fileID: 5568014752231841861}
   - component: {fileID: 6617928378152006801}
   m_Layer: 0
-  m_Name: Button (2)
+  m_Name: Button (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -24,6 +24,11 @@ public class UpgradeTowerManager : MonoBehaviour
         _placeForTower = placeForTower;
     }
 
+    public PlaceForTower GetPlaceForTower()
+    {
+        return _placeForTower;
+    }
+
     public void UpgradeTower()
     {
         if (_nextLevelPrefab == null)

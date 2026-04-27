@@ -340,7 +340,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &6583126380231095917
 RectTransform:
   m_ObjectHideFlags: 0
@@ -551,7 +551,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &8263629892033946479
 RectTransform:
   m_ObjectHideFlags: 0
@@ -715,7 +715,7 @@ GameObject:
   - component: {fileID: 4321190525500147476}
   - component: {fileID: 9116037209485848312}
   m_Layer: 5
-  m_Name: Upgrade Btn
+  m_Name: Sell Btn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -916,7 +916,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7639107803184356292
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1248,10 +1248,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _baseUpgradeCost: 150
+  _towerCostWhenSelling: 100
   _towerRange: 3
   _rangeIndicator: {fileID: 26796777689293475}
   _upgradeBtn: {fileID: 1713928356127121106}
-  _upgradeUI: {fileID: 4427563798083857425}
+  _sellBtn: {fileID: 9116037209485848312}
+  _towerCanvas: {fileID: 6515570178025859387}
   _flipPoint: {fileID: 6866322782631488368}
   _enemyMask:
     serializedVersion: 2

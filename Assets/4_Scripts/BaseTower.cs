@@ -5,13 +5,21 @@ public abstract class BaseTower : MonoBehaviour
 {
     [Header("Base Attributes")]
     [SerializeField] protected int _baseUpgradeCost = 100;
+    [SerializeField] protected int _towerCostWhenSelling = 100; // Giá trị của tháp khi bán
     [SerializeField] protected float _towerRange = 3f;
 
     [Header("Base References")]
     [SerializeField] protected GameObject _rangeIndicator;
     [SerializeField] protected Button _upgradeBtn;
-    [SerializeField] protected GameObject _upgradeUI;
+    [SerializeField] protected Button _sellBtn;
+    [SerializeField] protected GameObject _towerCanvas;
     protected UpgradeTowerManager _upgradeTowerManager;
+    protected PlaceForTower _placeForTower;
+
+    public void SetPlaceForTower(PlaceForTower place)
+    {
+        _placeForTower = place;
+    }
 
     protected virtual void Start()
     {
@@ -21,20 +29,53 @@ public abstract class BaseTower : MonoBehaviour
         {
             _rangeIndicator.transform.localScale = new Vector3(_towerRange * 2, _towerRange * 2, 1);
         }
-        
+
         if (_upgradeBtn != null)
         {
             _upgradeBtn.onClick.AddListener(UpgradeTower);
         }
+
+        if (_sellBtn != null)
+        {
+            _sellBtn.onClick.AddListener(SellTower);
+        }
+    }
+
+    public virtual void SellTower()
+    {
+        // Nhận lại 80% giá trị
+        int refundAmount = Mathf.FloorToInt(_towerCostWhenSelling * 0.8f);
+        if (LevelManager.Instance != null)
+        {
+            LevelManager.Instance.IncreaseCurrency(refundAmount);
+        }
+
+        CloseUpgradeUI();
+
+        // Lấy PlaceForTower và reset nó
+        if (_placeForTower != null)
+        {
+            _placeForTower.ClearTower();
+        }
+        else if (_upgradeTowerManager != null)
+        {
+            PlaceForTower place = _upgradeTowerManager.GetPlaceForTower();
+            if (place != null)
+            {
+                place.ClearTower();
+            }
+        }
+
+        Destroy(gameObject);
     }
 
     public virtual void OpenUpgradeUI()
     {
-        if (_upgradeUI != null)
+        if (_towerCanvas != null)
         {
-            _upgradeUI.SetActive(true);
+            _towerCanvas.SetActive(true);
         }
-        
+
         if (_rangeIndicator != null)
         {
             _rangeIndicator.SetActive(true);
@@ -43,19 +84,19 @@ public abstract class BaseTower : MonoBehaviour
 
     public virtual void CloseUpgradeUI()
     {
-        if (_upgradeUI != null)
+        if (_towerCanvas != null)
         {
-            _upgradeUI.SetActive(false);
+            _towerCanvas.SetActive(false);
         }
-        
+
         if (_rangeIndicator != null)
         {
             _rangeIndicator.SetActive(false);
         }
-            
+
         if (UIManager.Instance != null)
             UIManager.Instance.SetHoveringState(false);
-            
+
         if (BuildManager.Instance != null)
             BuildManager.Instance.ClearUpgradeUI(this);
     }
@@ -73,7 +114,7 @@ public abstract class BaseTower : MonoBehaviour
 
         if (LevelManager.Instance != null)
             LevelManager.Instance.SpendCurrency(_baseUpgradeCost);
-            
+
         CloseUpgradeUI();
         _upgradeTowerManager.UpgradeTower();
     }
