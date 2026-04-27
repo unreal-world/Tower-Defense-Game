@@ -174,7 +174,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _rb: {fileID: 7487994233721778092}
   _bulletSpeed: 10
-  _bulletDamage: 1
 --- !u!1 &7504326609702308683
 GameObject:
   m_ObjectHideFlags: 0
@@ -246,9 +245,9 @@ TrailRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 744305873
-  m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingLayerID: 886799415
+  m_SortingLayer: 4
+  m_SortingOrder: 7
   m_Time: 1
   m_PreviewTimeScale: 1
   m_Parameters:

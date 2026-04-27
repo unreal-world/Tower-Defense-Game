@@ -101,5 +101,5 @@ MonoBehaviour:
   _bulletSpeed: 6
   _bulletDamage: 2
   _arcHeightFactor: 0.8
-  _explosionRadius: 0.75
+  _explosionRadius: 1
   _rotationSpeed: 360

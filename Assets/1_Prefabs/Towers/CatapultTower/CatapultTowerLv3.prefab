@@ -870,7 +870,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _baseUpgradeCost: 100
-  _towerRange: 4
+  _towerRange: 5
   _rangeIndicator: {fileID: 26796777689293475}
   _upgradeBtn: {fileID: 1713928356127121106}
   _upgradeUI: {fileID: 4427563798083857425}

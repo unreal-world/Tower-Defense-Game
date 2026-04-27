@@ -14,18 +14,20 @@ public class CatapultBullet : MonoBehaviour
     [SerializeField] private float _explosionRadius = 1.5f; // Bán kính nổ (Sát thương lan)
     [SerializeField] private float _rotationSpeed = 360f; // Tốc độ xoay của viên đạn (đá)
 
-    //private Transform _target;
+    private Transform _target;
     private Vector2 _targetPosition;
     private Vector2 _currentGroundPos;
+    private Vector2 _startPosition;
     private float _initialDistance = 0f;
     private float _actualArcHeight = 0f;
     private bool _hasReachedTarget = false;
 
     public void SetTarget(Transform target)
     {
-        //_target = target;
+        _target = target;
         _targetPosition = target.position;
         _currentGroundPos = transform.position;
+        _startPosition = _currentGroundPos;
 
         // Lưu lại khoảng cách ban đầu để tính độ cao Parabol
         _initialDistance = Vector2.Distance(_currentGroundPos, _targetPosition);
@@ -38,6 +40,12 @@ public class CatapultBullet : MonoBehaviour
     {
         if (_hasReachedTarget) return;
 
+        // Cập nhật vị trí mục tiêu liên tục nếu mục tiêu còn sống/tồn tại
+        if (_target != null)
+        {
+            _targetPosition = _target.position;
+        }
+
         // 1. Di chuyển "cái bóng" của viên đạn trên mặt đất về phía mục tiêu
         _currentGroundPos = Vector2.MoveTowards(_currentGroundPos, _targetPosition, _bulletSpeed * Time.deltaTime);
 
@@ -45,7 +53,9 @@ public class CatapultBullet : MonoBehaviour
         float remainingDistance = Vector2.Distance(_currentGroundPos, _targetPosition);
 
         // 2. Tính toán phần trăm tiến độ bay (0.0 -> 1.0)
-        float progress = 1f - (remainingDistance / Mathf.Max(_initialDistance, 0.1f));
+        float distanceTraveled = Vector2.Distance(_startPosition, _currentGroundPos);
+        float totalDistance = distanceTraveled + remainingDistance;
+        float progress = distanceTraveled / Mathf.Max(totalDistance, 0.1f);
         progress = Mathf.Clamp01(progress); // Đảm bảo luôn nằm trong khoảng 0-1
 
         // 3. Tính toán độ cao Parabol (dùng hàm Sin)
@@ -57,8 +67,8 @@ public class CatapultBullet : MonoBehaviour
         // Xoay viên đạn tạo cảm giác cục đá đang lộn nhào
         transform.Rotate(0, 0, _rotationSpeed * Time.deltaTime);
 
-        // Kiểm tra chạm đích (khoảng cách trên mặt đất rất nhỏ)
-        if (remainingDistance <= 0.05f)
+        // Kiểm tra chạm đích khi gần tới enemy (khoảng cách cỡ 0.5f)
+        if (remainingDistance <= 0.5f)
         {
             Explode();
         }
@@ -75,8 +85,8 @@ public class CatapultBullet : MonoBehaviour
             sr.enabled = false;
         }
 
-        // Tạo sát thương diện rộng (AoE) khi chạm đất
-        Collider2D[] colliders = Physics2D.OverlapCircleAll(_targetPosition, _explosionRadius);
+        // Tạo sát thương diện rộng (AoE) quanh vị trí viên đạn khi nổ
+        Collider2D[] colliders = Physics2D.OverlapCircleAll(_currentGroundPos, _explosionRadius);
         foreach (Collider2D col in colliders)
         {
             if (col.gameObject.layer == LayerMask.NameToLayer("Enemy"))
@@ -94,7 +104,7 @@ public class CatapultBullet : MonoBehaviour
 
     private void SpawnExplosionEffect()
     {
-        GameObject effect = Instantiate(_explosionEffect, _targetPosition, Quaternion.identity);
+        GameObject effect = Instantiate(_explosionEffect, _currentGroundPos, Quaternion.identity);
 
         // Scale the effect based on the explosion radius (diameter = radius * 2)
         effect.transform.localScale = new Vector3(_explosionRadius * 2f, _explosionRadius * 2f, 1f);
