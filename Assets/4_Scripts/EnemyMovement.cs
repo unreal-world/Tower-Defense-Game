@@ -16,15 +16,31 @@ public class EnemyMovement : MonoBehaviour
     private float _baseSpeed;
     private Vector2 _currentDirection; // THÊM DÒNG NÀY: Để nhớ hướng đi hiện tại
     private Transform _moveTarget; // Mục tiêu để đuổi (từ EnemyManager)
+    private int _assignedPathIndex = 0;
+
+    public void SetPathIndex(int pathIndex)
+    {
+        _assignedPathIndex = pathIndex;
+        SetInitialWaypoint();
+    }
 
     private void Start()
     {
         _baseSpeed = _moveSpeed;
+        SetInitialWaypoint();
+    }
 
-        // Tránh lỗi nếu chưa có đường đi
-        if (LevelManager.Instance != null && LevelManager.Instance.path.Length > 0)
+    private void SetInitialWaypoint()
+    {
+        if (_waypointTarget != null) return;
+
+        if (LevelManager.Instance != null && LevelManager.Instance.paths != null && _assignedPathIndex < LevelManager.Instance.paths.Length)
         {
-            _waypointTarget = LevelManager.Instance.path[_pathIndex];
+            var pathDef = LevelManager.Instance.paths[_assignedPathIndex];
+            if (pathDef != null && pathDef.waypoints != null && _pathIndex < pathDef.waypoints.Length)
+            {
+                _waypointTarget = pathDef.waypoints[_pathIndex];
+            }
         }
     }
 
@@ -40,7 +56,8 @@ public class EnemyMovement : MonoBehaviour
             {
                 _pathIndex++;
 
-                if (_pathIndex >= LevelManager.Instance.path.Length)
+                var pathDef = LevelManager.Instance.paths[_assignedPathIndex];
+                if (pathDef == null || pathDef.waypoints == null || _pathIndex >= pathDef.waypoints.Length)
                 {
                     EnemySpawner.onEnemyDestroy.Invoke();
                     Destroy(gameObject);
@@ -48,7 +65,7 @@ public class EnemyMovement : MonoBehaviour
                 }
                 else
                 {
-                    _waypointTarget = LevelManager.Instance.path[_pathIndex];
+                    _waypointTarget = pathDef.waypoints[_pathIndex];
                 }
             }
         }

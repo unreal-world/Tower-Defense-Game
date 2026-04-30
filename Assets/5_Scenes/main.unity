@@ -3615,23 +3615,41 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _initialCurrency: 1000
-  startPoint: {fileID: 452667572}
-  path:
-  - {fileID: 1422851676}
-  - {fileID: 1763198088}
-  - {fileID: 149389822}
-  - {fileID: 1375435192}
-  - {fileID: 1373838632}
-  - {fileID: 952842941}
-  - {fileID: 75212739}
-  - {fileID: 1965991643}
-  - {fileID: 982149492}
-  - {fileID: 545489393}
-  - {fileID: 293346071}
-  - {fileID: 1077013324}
-  - {fileID: 2053906413}
-  - {fileID: 1689956000}
-  - {fileID: 892865244}
+  paths:
+  - startPoint: {fileID: 452667572}
+    waypoints:
+    - {fileID: 1422851676}
+    - {fileID: 1763198088}
+    - {fileID: 149389822}
+    - {fileID: 1375435192}
+    - {fileID: 1373838632}
+    - {fileID: 952842941}
+    - {fileID: 75212739}
+    - {fileID: 1965991643}
+    - {fileID: 982149492}
+    - {fileID: 545489393}
+    - {fileID: 293346071}
+    - {fileID: 1077013324}
+    - {fileID: 2053906413}
+    - {fileID: 1689956000}
+    - {fileID: 892865244}
+  - startPoint: {fileID: 1022543913}
+    waypoints:
+    - {fileID: 1908391307}
+    - {fileID: 178463124}
+    - {fileID: 41825181}
+    - {fileID: 895421423}
+    - {fileID: 1232491048}
+    - {fileID: 1672314632}
+    - {fileID: 437629026}
+    - {fileID: 142513507}
+    - {fileID: 624027670}
+    - {fileID: 527222186}
+    - {fileID: 215209298}
+    - {fileID: 1329351627}
+    - {fileID: 1714133385}
+    - {fileID: 84071888}
+    - {fileID: 2000065368}
   maxPathWidth: 1.5
 --- !u!4 &1395714768
 Transform:
@@ -3660,12 +3678,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a0bd4f113bf1b3c419b6ea73bf09a92a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _enemyPrefab:
-  - {fileID: 4982745036914121164, guid: c26e93b4fb69b794cbce8d0792dbe07d, type: 3}
-  _baseEnemiesToSpawn: 2
-  _enemiesPerSecond: 0.5
-  _timeBetweenWaves: 1
-  _difficultScalingFactor: 0.75
+  waves:
+  - timeBeforeWave: 3
+    spawnConfigs:
+    - enemyPrefab: {fileID: 4982745036914121164, guid: 9145ebfcb2e41584da524539216fc2e1, type: 3}
+      quantity: 2
+      spawnInterval: 1
+      pathIndex: 0
+  - timeBeforeWave: 5
+    spawnConfigs:
+    - enemyPrefab: {fileID: 4982745036914121164, guid: c26e93b4fb69b794cbce8d0792dbe07d, type: 3}
+      quantity: 3
+      spawnInterval: 0.5
+      pathIndex: 1
 --- !u!114 &1395714770
 MonoBehaviour:
   m_ObjectHideFlags: 0

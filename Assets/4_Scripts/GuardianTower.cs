@@ -175,42 +175,49 @@ public class GuardianTower : BaseTower
 
     private void SetRallyPointToNearestPath()
     {
-        if (LevelManager.Instance == null || LevelManager.Instance.path == null || LevelManager.Instance.path.Length == 0)
+        if (LevelManager.Instance == null || LevelManager.Instance.paths == null || LevelManager.Instance.paths.Length == 0)
             return;
 
         if (_rallyPoint == null)
             return;
 
-        // Liệt kê tất cả các điểm tạo thành đường đi
-        List<Vector2> waypoints = new List<Vector2>();
-        if (LevelManager.Instance.startPoint != null)
-        {
-            waypoints.Add(LevelManager.Instance.startPoint.position);
-        }
-        foreach (var p in LevelManager.Instance.path)
-        {
-            if (p != null) waypoints.Add(p.position);
-        }
-
-        if (waypoints.Count < 2) return;
-
         Vector2 towerPos = transform.position;
         Vector2 closestPoint = Vector2.zero;
         float minDistance = float.MaxValue;
 
-        // Tìm điểm gần nhất trên các đoạn thẳng nối giữa các waypoint
-        for (int i = 0; i < waypoints.Count - 1; i++)
+        foreach (var pathDef in LevelManager.Instance.paths)
         {
-            Vector2 p1 = waypoints[i];
-            Vector2 p2 = waypoints[i + 1];
+            if (pathDef == null) continue;
 
-            Vector2 pointOnSegment = GetClosestPointOnSegment(p1, p2, towerPos);
-            float dist = Vector2.Distance(towerPos, pointOnSegment);
-
-            if (dist < minDistance)
+            List<Vector2> waypoints = new List<Vector2>();
+            if (pathDef.startPoint != null)
             {
-                minDistance = dist;
-                closestPoint = pointOnSegment;
+                waypoints.Add(pathDef.startPoint.position);
+            }
+            if (pathDef.waypoints != null)
+            {
+                foreach (var p in pathDef.waypoints)
+                {
+                    if (p != null) waypoints.Add(p.position);
+                }
+            }
+
+            if (waypoints.Count < 2) continue;
+
+            // Tìm điểm gần nhất trên các đoạn thẳng nối giữa các waypoint
+            for (int i = 0; i < waypoints.Count - 1; i++)
+            {
+                Vector2 p1 = waypoints[i];
+                Vector2 p2 = waypoints[i + 1];
+
+                Vector2 pointOnSegment = GetClosestPointOnSegment(p1, p2, towerPos);
+                float dist = Vector2.Distance(towerPos, pointOnSegment);
+
+                if (dist < minDistance)
+                {
+                    minDistance = dist;
+                    closestPoint = pointOnSegment;
+                }
             }
         }
 

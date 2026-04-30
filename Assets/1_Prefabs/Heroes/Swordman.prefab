@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8578071752561655210}
   - component: {fileID: 6620951427854894851}
   - component: {fileID: 2358053695387665991}
-  m_Layer: 9
+  m_Layer: 8
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -85,7 +85,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1976393874047823891}
   - component: {fileID: 1987296782878204544}
-  m_Layer: 9
+  m_Layer: 8
   m_Name: HealthBar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -176,12 +176,13 @@ GameObject:
   - component: {fileID: 5024458957176490249}
   - component: {fileID: 1096908267765341388}
   - component: {fileID: 1885475362000186891}
+  - component: {fileID: 7044037980566145151}
   - component: {fileID: 3714377355409877968}
   - component: {fileID: 3477268998026174774}
   - component: {fileID: 6614939359087311443}
-  m_Layer: 9
+  m_Layer: 8
   m_Name: Swordman
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -285,6 +286,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _animator: {fileID: 6614939359087311443}
+--- !u!114 &7044037980566145151
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4982745036914121164}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f85d4e0572e6a9e40a13193944cac9b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!50 &3714377355409877968
 Rigidbody2D:
   serializedVersion: 4
@@ -390,7 +403,7 @@ GameObject:
   - component: {fileID: 7612521222252341842}
   - component: {fileID: 2783356739748550183}
   - component: {fileID: 8817892181109701787}
-  m_Layer: 9
+  m_Layer: 8
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -491,7 +504,7 @@ GameObject:
   - component: {fileID: 1226190596652565019}
   - component: {fileID: 4793970728459050627}
   - component: {fileID: 7941528887730363381}
-  m_Layer: 9
+  m_Layer: 8
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -564,7 +577,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 290417003538924479}
-  m_Layer: 9
+  m_Layer: 8
   m_Name: Fill Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}

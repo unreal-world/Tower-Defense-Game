@@ -3,25 +3,33 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
+[System.Serializable]
+public class EnemySpawnConfig
+{
+    public GameObject enemyPrefab;
+    public int quantity = 1;
+    public float spawnInterval = 1f;
+    public int pathIndex = 0;
+}
+
+[System.Serializable]
+public class WaveConfig
+{
+    public float timeBeforeWave = 5f;
+    public EnemySpawnConfig[] spawnConfigs;
+}
+
 public class EnemySpawner : MonoBehaviour
 {
-    [Header("References")]
-    [SerializeField] private GameObject[] _enemyPrefab;
-
-    [Header("Attributes")]
-    [SerializeField] private int _baseEnemiesToSpawn = 8;
-    [SerializeField] private float _enemiesPerSecond = 0.5f;
-    [SerializeField] private float _timeBetweenWaves = 5f;
-    [SerializeField] private float _difficultScalingFactor = 0.75f;
+    [Header("Configuration")]
+    public WaveConfig[] waves;
 
     [Header("Events")]
     public static UnityEvent onEnemyDestroy = new UnityEvent();
 
-    private int _currentWave = 1;
-    private float _timeSinceLastSpawn;
-    private int _enemiesAlive;
-    private int _enemiesLeftToSpawn;
-    private bool _isSpawning = false;
+    private int _currentWaveIndex = 0;
+    private int _enemiesAlive = 0;
+    private bool _isSpawningWave = false;
 
     private void Awake()
     {
@@ -30,58 +38,72 @@ public class EnemySpawner : MonoBehaviour
 
     private void Start()
     {
-        StartCoroutine(StartWave());
+        if (waves != null && waves.Length > 0)
+        {
+            StartCoroutine(StartWaveRoutine());
+        }
     }
 
     private void Update()
     {
-        if (!_isSpawning) 
-            return;
-
-        _timeSinceLastSpawn += Time.deltaTime;
-
-        if (_timeSinceLastSpawn >= (1f/ _enemiesPerSecond) && _enemiesLeftToSpawn > 0)
+        // Chuyển sang wave tiếp theo nếu đã spawn xong và quái trên bản đồ đã chết hết
+        if (!_isSpawningWave && _enemiesAlive == 0 && _currentWaveIndex > 0)
         {
-            SpawnEnemy();
-            _enemiesLeftToSpawn--;
-            _enemiesAlive++;
-            _timeSinceLastSpawn = 0f;
-        }
-
-        if (_enemiesLeftToSpawn == 0 && _enemiesAlive == 0)
-        {
-            EndWave();
+            if (_currentWaveIndex < waves.Length)
+            {
+                StartCoroutine(StartWaveRoutine());
+            }
         }
     }
 
     private void EnemyDestroyed()
     {
         _enemiesAlive--;
+        if (_enemiesAlive < 0) _enemiesAlive = 0;
     }
 
-    private IEnumerator StartWave()
+    private IEnumerator StartWaveRoutine()
     {
-        yield return new WaitForSeconds(_timeBetweenWaves);
-        _isSpawning = true;
-        _enemiesLeftToSpawn = EnemiesPerWave();
+        _isSpawningWave = true;
+        WaveConfig currentWave = waves[_currentWaveIndex];
+        
+        yield return new WaitForSeconds(currentWave.timeBeforeWave);
+
+        if (currentWave.spawnConfigs != null)
+        {
+            foreach (var config in currentWave.spawnConfigs)
+            {
+                if (config.enemyPrefab == null) continue;
+
+                for (int i = 0; i < config.quantity; i++)
+                {
+                    SpawnEnemy(config.enemyPrefab, config.pathIndex);
+                    _enemiesAlive++;
+                    yield return new WaitForSeconds(config.spawnInterval);
+                }
+            }
+        }
+
+        _isSpawningWave = false;
+        _currentWaveIndex++;
     }
 
-    private void EndWave()
+    private void SpawnEnemy(GameObject prefab, int pathIndex)
     {
-        _isSpawning = false;
-        _timeSinceLastSpawn = 0f;
-        _currentWave++;
-        StartCoroutine(StartWave());
-    }
+        if (LevelManager.Instance == null || LevelManager.Instance.paths == null || pathIndex >= LevelManager.Instance.paths.Length)
+        {
+            Debug.LogWarning("Invalid path index or LevelManager paths not setup!");
+            return;
+        }
 
-    private void SpawnEnemy()
-    {
-        GameObject prefabToSpawn = _enemyPrefab[Random.Range(0, _enemyPrefab.Length)];
-        Instantiate(prefabToSpawn, LevelManager.Instance.startPoint.position, Quaternion.identity);
-    }
+        Transform startPt = LevelManager.Instance.paths[pathIndex].startPoint;
+        if (startPt == null) return;
 
-    private int EnemiesPerWave()
-    {
-        return Mathf.RoundToInt(_baseEnemiesToSpawn * Mathf.Pow(_currentWave, _difficultScalingFactor));
+        GameObject enemyObj = Instantiate(prefab, startPt.position, Quaternion.identity);
+        EnemyMovement enemyMovement = enemyObj.GetComponent<EnemyMovement>();
+        if (enemyMovement != null)
+        {
+            enemyMovement.SetPathIndex(pathIndex);
+        }
     }
 }
