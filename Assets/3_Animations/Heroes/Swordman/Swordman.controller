@@ -366,7 +366,7 @@ BlendTree:
     m_DirectBlendParameter: XRun
     m_Mirror: 0
   m_BlendParameter: XRun
-  m_BlendParameterY: XRun
+  m_BlendParameterY: YRun
   m_MinThreshold: 0
   m_MaxThreshold: 1
   m_UseAutomaticThresholds: 1
