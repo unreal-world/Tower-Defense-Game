@@ -30,7 +30,7 @@ public class HeroMovement : MonoBehaviour
 
         if (_animator == null)
         {
-            _animator = GetComponentInChildren<Animator>();
+            _animator = GetComponent<Animator>();
         }
     }
 

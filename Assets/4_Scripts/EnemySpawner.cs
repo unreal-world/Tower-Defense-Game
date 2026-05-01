@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.UI;
 
 [System.Serializable]
 public class EnemySpawnConfig
@@ -10,6 +11,7 @@ public class EnemySpawnConfig
     public int quantity = 1;
     public float spawnInterval = 1f;
     public int pathIndex = 0;
+    public float timeBeforeSpawnNextEnemy = 0f;
 }
 
 [System.Serializable]
@@ -24,35 +26,37 @@ public class EnemySpawner : MonoBehaviour
     [Header("Configuration")]
     public WaveConfig[] waves;
 
+    [Header("UI")]
+    public GameObject nextWaveButtonObj;
+    public Button nextWaveButton;
+
     [Header("Events")]
     public static UnityEvent onEnemyDestroy = new UnityEvent();
 
     private int _currentWaveIndex = 0;
     private int _enemiesAlive = 0;
     private bool _isSpawningWave = false;
+    private Coroutine _waveCountdownCoroutine;
+    private bool _isWaitingForButtonClick = false;
 
     private void Awake()
     {
         onEnemyDestroy.AddListener(EnemyDestroyed);
+        if (nextWaveButton != null)
+        {
+            nextWaveButton.onClick.AddListener(OnNextWaveButtonClicked);
+        }
+        if (nextWaveButtonObj != null)
+        {
+            nextWaveButtonObj.SetActive(false);
+        }
     }
 
     private void Start()
     {
         if (waves != null && waves.Length > 0)
         {
-            StartCoroutine(StartWaveRoutine());
-        }
-    }
-
-    private void Update()
-    {
-        // Chuyển sang wave tiếp theo nếu đã spawn xong và quái trên bản đồ đã chết hết
-        if (!_isSpawningWave && _enemiesAlive == 0 && _currentWaveIndex > 0)
-        {
-            if (_currentWaveIndex < waves.Length)
-            {
-                StartCoroutine(StartWaveRoutine());
-            }
+            StartNextWaveCountdown();
         }
     }
 
@@ -62,18 +66,95 @@ public class EnemySpawner : MonoBehaviour
         if (_enemiesAlive < 0) _enemiesAlive = 0;
     }
 
-    private IEnumerator StartWaveRoutine()
+    private void StartNextWaveCountdown()
+    {
+        if (_currentWaveIndex >= waves.Length) return;
+        _waveCountdownCoroutine = StartCoroutine(WaveCountdownRoutine());
+    }
+
+    private IEnumerator WaveCountdownRoutine()
+    {
+        WaveConfig currentWave = waves[_currentWaveIndex];
+        
+        if (_currentWaveIndex > 0)
+        {
+            // Đếm ngược timeBeforeWave cho các wave sau
+            yield return new WaitForSeconds(currentWave.timeBeforeWave);
+        }
+
+        // Hiện button
+        if (nextWaveButtonObj != null)
+        {
+            nextWaveButtonObj.SetActive(true);
+        }
+
+        _isWaitingForButtonClick = true;
+
+        if (_currentWaveIndex == 0)
+        {
+            // Wave đầu tiên: Chờ người chơi ấn nút, không tự động chuyển
+            while (_isWaitingForButtonClick)
+            {
+                yield return null;
+            }
+        }
+        else
+        {
+            // Các wave sau: Đợi tối đa 2s, nếu không ấn button thì tự động chuyển wave
+            float waitTimer = 2f;
+            while (waitTimer > 0f && _isWaitingForButtonClick)
+            {
+                waitTimer -= Time.deltaTime;
+                yield return null;
+            }
+
+            if (_isWaitingForButtonClick)
+            {
+                StartWave();
+            }
+        }
+    }
+
+    public void OnNextWaveButtonClicked()
+    {
+        if (!_isWaitingForButtonClick) return;
+        
+        StartWave();
+    }
+
+    private void StartWave()
+    {
+        _isWaitingForButtonClick = false;
+
+        if (nextWaveButtonObj != null)
+        {
+            nextWaveButtonObj.SetActive(false);
+        }
+
+        if (_waveCountdownCoroutine != null)
+        {
+            StopCoroutine(_waveCountdownCoroutine);
+        }
+        
+        StartCoroutine(SpawnWaveRoutine());
+    }
+
+    private IEnumerator SpawnWaveRoutine()
     {
         _isSpawningWave = true;
         WaveConfig currentWave = waves[_currentWaveIndex];
-        
-        yield return new WaitForSeconds(currentWave.timeBeforeWave);
 
         if (currentWave.spawnConfigs != null)
         {
             foreach (var config in currentWave.spawnConfigs)
             {
                 if (config.enemyPrefab == null) continue;
+
+                // Đếm ngược timeBeforeSpawnNextEnemy trước khi bắt đầu spawn loại enemy này
+                if (config.timeBeforeSpawnNextEnemy > 0f)
+                {
+                    yield return new WaitForSeconds(config.timeBeforeSpawnNextEnemy);
+                }
 
                 for (int i = 0; i < config.quantity; i++)
                 {
@@ -86,6 +167,9 @@ public class EnemySpawner : MonoBehaviour
 
         _isSpawningWave = false;
         _currentWaveIndex++;
+
+        // Bắt đầu đếm ngược cho wave tiếp theo ngay khi wave hiện tại spawn xong
+        StartNextWaveCountdown();
     }
 
     private void SpawnEnemy(GameObject prefab, int pathIndex)
