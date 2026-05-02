@@ -75,7 +75,7 @@ public class EnemySpawner : MonoBehaviour
     private IEnumerator WaveCountdownRoutine()
     {
         WaveConfig currentWave = waves[_currentWaveIndex];
-        
+
         if (_currentWaveIndex > 0)
         {
             // Đếm ngược timeBeforeWave cho các wave sau
@@ -118,7 +118,7 @@ public class EnemySpawner : MonoBehaviour
     public void OnNextWaveButtonClicked()
     {
         if (!_isWaitingForButtonClick) return;
-        
+
         StartWave();
     }
 
@@ -135,7 +135,7 @@ public class EnemySpawner : MonoBehaviour
         {
             StopCoroutine(_waveCountdownCoroutine);
         }
-        
+
         StartCoroutine(SpawnWaveRoutine());
     }
 
@@ -146,22 +146,20 @@ public class EnemySpawner : MonoBehaviour
 
         if (currentWave.spawnConfigs != null)
         {
+            int activeSpawns = 0;
+
             foreach (var config in currentWave.spawnConfigs)
             {
                 if (config.enemyPrefab == null) continue;
 
-                // Đếm ngược timeBeforeSpawnNextEnemy trước khi bắt đầu spawn loại enemy này
-                if (config.timeBeforeSpawnNextEnemy > 0f)
-                {
-                    yield return new WaitForSeconds(config.timeBeforeSpawnNextEnemy);
-                }
+                activeSpawns++;
+                StartCoroutine(SpawnConfigRoutine(config, () => activeSpawns--));
+            }
 
-                for (int i = 0; i < config.quantity; i++)
-                {
-                    SpawnEnemy(config.enemyPrefab, config.pathIndex);
-                    _enemiesAlive++;
-                    yield return new WaitForSeconds(config.spawnInterval);
-                }
+            // Đợi cho đến khi tất cả các config trong wave spawn xong
+            while (activeSpawns > 0)
+            {
+                yield return null;
             }
         }
 
@@ -170,6 +168,24 @@ public class EnemySpawner : MonoBehaviour
 
         // Bắt đầu đếm ngược cho wave tiếp theo ngay khi wave hiện tại spawn xong
         StartNextWaveCountdown();
+    }
+
+    private IEnumerator SpawnConfigRoutine(EnemySpawnConfig config, System.Action onComplete)
+    {
+        // Đếm ngược timeBeforeSpawnNextEnemy từ đầu wave trước khi bắt đầu spawn loại enemy này
+        if (config.timeBeforeSpawnNextEnemy > 0f)
+        {
+            yield return new WaitForSeconds(config.timeBeforeSpawnNextEnemy);
+        }
+
+        for (int i = 0; i < config.quantity; i++)
+        {
+            SpawnEnemy(config.enemyPrefab, config.pathIndex);
+            _enemiesAlive++;
+            yield return new WaitForSeconds(config.spawnInterval);
+        }
+
+        onComplete?.Invoke();
     }
 
     private void SpawnEnemy(GameObject prefab, int pathIndex)
