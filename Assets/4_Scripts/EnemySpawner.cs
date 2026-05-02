@@ -35,7 +35,6 @@ public class EnemySpawner : MonoBehaviour
 
     private int _currentWaveIndex = 0;
     private int _enemiesAlive = 0;
-    private bool _isSpawningWave = false;
     private Coroutine _waveCountdownCoroutine;
     private bool _isWaitingForButtonClick = false;
 
@@ -141,7 +140,6 @@ public class EnemySpawner : MonoBehaviour
 
     private IEnumerator SpawnWaveRoutine()
     {
-        _isSpawningWave = true;
         WaveConfig currentWave = waves[_currentWaveIndex];
 
         if (currentWave.spawnConfigs != null)
@@ -163,7 +161,6 @@ public class EnemySpawner : MonoBehaviour
             }
         }
 
-        _isSpawningWave = false;
         _currentWaveIndex++;
 
         // Bắt đầu đếm ngược cho wave tiếp theo ngay khi wave hiện tại spawn xong
