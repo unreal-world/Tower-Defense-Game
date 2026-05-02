@@ -1087,6 +1087,7 @@ GameObject:
   - component: {fileID: 6259596092442703723}
   - component: {fileID: 6048151792109015015}
   - component: {fileID: 4969278788563965676}
+  - component: {fileID: 8205381185750029648}
   m_Layer: 0
   m_Name: CatapultTower
   m_TagString: Untagged
@@ -1184,6 +1185,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _nextLevelPrefab: {fileID: 7658481744020454166, guid: b9219516aac4e8f4b990459e4e19d861, type: 3}
+--- !u!114 &8205381185750029648
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7658481744020454166}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3bb5528e718da74cba43d198c036e27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  duration: 0.5
+  startScale: 0
+  appearanceEase: 27
 --- !u!1 &7993116039368255060
 GameObject:
   m_ObjectHideFlags: 0

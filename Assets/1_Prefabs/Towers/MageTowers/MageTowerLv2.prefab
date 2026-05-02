@@ -966,6 +966,7 @@ GameObject:
   - component: {fileID: 6259596092442703723}
   - component: {fileID: 6048151792109015015}
   - component: {fileID: 4969278788563965676}
+  - component: {fileID: 1824838657532547781}
   m_Layer: 0
   m_Name: MageTowerLv2
   m_TagString: Untagged
@@ -1063,6 +1064,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _nextLevelPrefab: {fileID: 7658481744020454166, guid: 217750aa0de48be4f9b57a5f966a0291, type: 3}
+--- !u!114 &1824838657532547781
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7658481744020454166}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3bb5528e718da74cba43d198c036e27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  duration: 0.5
+  startScale: 0
+  appearanceEase: 27
 --- !u!1 &8024758123492903647
 GameObject:
   m_ObjectHideFlags: 0

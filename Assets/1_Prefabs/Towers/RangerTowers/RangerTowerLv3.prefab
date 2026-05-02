@@ -1207,6 +1207,7 @@ GameObject:
   - component: {fileID: 4878412874791970370}
   - component: {fileID: 6259596092442703723}
   - component: {fileID: 6048151792109015015}
+  - component: {fileID: 8663339757525832289}
   m_Layer: 0
   m_Name: RangerTowerLv3
   m_TagString: Untagged
@@ -1291,3 +1292,18 @@ MonoBehaviour:
   _flipPoint: {fileID: 6866322782631488368}
   _firePoint: {fileID: 4537251472180772888}
   _rangerTowerAnimator: {fileID: 3001716400615791408}
+--- !u!114 &8663339757525832289
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7658481744020454166}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3bb5528e718da74cba43d198c036e27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  duration: 0.5
+  startScale: 0
+  appearanceEase: 27
