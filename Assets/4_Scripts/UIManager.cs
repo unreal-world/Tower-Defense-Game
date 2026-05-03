@@ -2,10 +2,15 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public class UIManager : MonoBehaviour
 {
     public static UIManager Instance;
+
+    [Header("EquipmentUI")]
+    [SerializeField] private EquipmentUI _equipmentUI;
+    [SerializeField] private Button _openEquipmentBtn;
 
     private bool _isHoveringUI;
 
@@ -19,6 +24,11 @@ public class UIManager : MonoBehaviour
         {
             Instance = this;
         }
+    }
+
+    private void Start()
+    {
+        _openEquipmentBtn.onClick.AddListener(() => _equipmentUI.Show());
     }
 
     public void SetHoveringState(bool state)
