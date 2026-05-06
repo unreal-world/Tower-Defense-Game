@@ -323,7 +323,7 @@ GameObject:
   m_Component:
   - component: {fileID: 41825181}
   m_Layer: 0
-  m_Name: Point (5)
+  m_Name: Point3_1
   m_TagString: Untagged
   m_Icon: {fileID: -5487077368411116049, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -385,7 +385,7 @@ GameObject:
   m_Component:
   - component: {fileID: 84071888}
   m_Layer: 0
-  m_Name: Point (13)
+  m_Name: Point14_1
   m_TagString: Untagged
   m_Icon: {fileID: -5487077368411116049, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -592,7 +592,7 @@ GameObject:
   m_Component:
   - component: {fileID: 142513507}
   m_Layer: 0
-  m_Name: Point (7)
+  m_Name: Point8_1
   m_TagString: Untagged
   m_Icon: {fileID: -5487077368411116049, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -700,7 +700,7 @@ GameObject:
   m_Component:
   - component: {fileID: 178463124}
   m_Layer: 0
-  m_Name: Point (1)
+  m_Name: Point2_1
   m_TagString: Untagged
   m_Icon: {fileID: -5487077368411116049, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -731,7 +731,7 @@ GameObject:
   m_Component:
   - component: {fileID: 215209298}
   m_Layer: 0
-  m_Name: Point (10)
+  m_Name: Point11_1
   m_TagString: Untagged
   m_Icon: {fileID: -5487077368411116049, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -1349,7 +1349,7 @@ GameObject:
   m_Component:
   - component: {fileID: 437629026}
   m_Layer: 0
-  m_Name: Point (4)
+  m_Name: Point7_1
   m_TagString: Untagged
   m_Icon: {fileID: -5487077368411116049, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -1586,7 +1586,7 @@ GameObject:
   m_Component:
   - component: {fileID: 527222186}
   m_Layer: 0
-  m_Name: Point (9)
+  m_Name: Point10_1
   m_TagString: Untagged
   m_Icon: {fileID: -5487077368411116049, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -1858,7 +1858,7 @@ GameObject:
   m_Component:
   - component: {fileID: 624027670}
   m_Layer: 0
-  m_Name: Point (8)
+  m_Name: Point9_1
   m_TagString: Untagged
   m_Icon: {fileID: -5487077368411116049, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -4580,7 +4580,7 @@ GameObject:
   m_Component:
   - component: {fileID: 895421423}
   m_Layer: 0
-  m_Name: Point (2)
+  m_Name: Point4_1
   m_TagString: Untagged
   m_Icon: {fileID: -5487077368411116049, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -4863,7 +4863,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1022543913}
   m_Layer: 0
-  m_Name: Start Point
+  m_Name: Start Point_1
   m_TagString: Untagged
   m_Icon: {fileID: -5397416234189338067, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -4972,7 +4972,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1132284024}
   m_Layer: 0
-  m_Name: Path (1)
+  m_Name: Path _1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5145,7 +5145,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1232491048}
   m_Layer: 0
-  m_Name: Point (6)
+  m_Name: Point5_1
   m_TagString: Untagged
   m_Icon: {fileID: -5487077368411116049, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -5301,7 +5301,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1329351627}
   m_Layer: 0
-  m_Name: Point (11)
+  m_Name: Point12_1
   m_TagString: Untagged
   m_Icon: {fileID: -5487077368411116049, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -5834,7 +5834,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _initialCurrency: 1000
   paths:
-  - startPoint: {fileID: 452667572}
+  - pathWidth: 1.5
+    startPoint: {fileID: 452667572}
     waypoints:
     - {fileID: 1422851676}
     - {fileID: 1763198088}
@@ -5851,7 +5852,8 @@ MonoBehaviour:
     - {fileID: 2053906413}
     - {fileID: 1689956000}
     - {fileID: 892865244}
-  - startPoint: {fileID: 1022543913}
+  - pathWidth: 0
+    startPoint: {fileID: 1022543913}
     waypoints:
     - {fileID: 1908391307}
     - {fileID: 178463124}
@@ -5868,7 +5870,6 @@ MonoBehaviour:
     - {fileID: 1714133385}
     - {fileID: 84071888}
     - {fileID: 2000065368}
-  maxPathWidth: 1.5
 --- !u!4 &1395714768
 Transform:
   m_ObjectHideFlags: 0
@@ -5907,14 +5908,14 @@ MonoBehaviour:
     - enemyPrefab: {fileID: 4982745036914121164, guid: 9145ebfcb2e41584da524539216fc2e1, type: 3}
       quantity: 2
       spawnInterval: 1
-      pathIndex: 1
+      pathIndex: 0
       timeBeforeSpawnNextEnemy: 1
   - timeBeforeWave: 0
     spawnConfigs:
     - enemyPrefab: {fileID: 4982745036914121164, guid: c26e93b4fb69b794cbce8d0792dbe07d, type: 3}
       quantity: 3
       spawnInterval: 0.5
-      pathIndex: 1
+      pathIndex: 0
       timeBeforeSpawnNextEnemy: 0
   nextWaveButtonObj: {fileID: 982963480}
   nextWaveButton: {fileID: 982963482}
@@ -6790,7 +6791,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1672314632}
   m_Layer: 0
-  m_Name: Point (3)
+  m_Name: Point6_1
   m_TagString: Untagged
   m_Icon: {fileID: -5487077368411116049, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -6954,7 +6955,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1714133385}
   m_Layer: 0
-  m_Name: Point (12)
+  m_Name: Point13_1
   m_TagString: Untagged
   m_Icon: {fileID: -5487077368411116049, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -7480,7 +7481,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1908391307}
   m_Layer: 0
-  m_Name: Point
+  m_Name: Point_1
   m_TagString: Untagged
   m_Icon: {fileID: -5487077368411116049, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -7898,7 +7899,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2000065368}
   m_Layer: 0
-  m_Name: End Point
+  m_Name: End Point_1
   m_TagString: Untagged
   m_Icon: {fileID: 7174288486110832750, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0

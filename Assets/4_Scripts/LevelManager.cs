@@ -5,6 +5,7 @@ using UnityEngine;
 [System.Serializable]
 public class PathDefinition
 {
+    public float pathWidth = 1f;
     public Transform startPoint;
     public Transform[] waypoints;
     public Vector2[] cachedWaypoints { get; private set; }
@@ -30,9 +31,6 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private int _initialCurrency = 1000;
 
     public PathDefinition[] paths;
-
-    [Header("Path Constraints")]
-    public float maxPathWidth = 1f;
 
     public int currency { get; private set; }
 
@@ -122,12 +120,10 @@ public class LevelManager : MonoBehaviour
     {
         if (paths == null || paths.Length == 0) return currentPosition;
 
-        float targetWidth = width >= 0f ? width : maxPathWidth;
-        float targetWidthSqr = targetWidth * targetWidth;
-
         Vector2 pos2D = currentPosition;
         Vector2 closestPoint = Vector2.zero;
         float minDistanceSqr = float.MaxValue;
+        PathDefinition closestPathDef = null;
 
         foreach (var pathDef in paths)
         {
@@ -144,20 +140,29 @@ public class LevelManager : MonoBehaviour
                 {
                     minDistanceSqr = distSqr;
                     closestPoint = pointOnSegment;
+                    closestPathDef = pathDef;
                 }
             }
         }
 
-        // So sánh bằng bình phương khoảng cách để tránh lệnh căn bậc 2 đắt đỏ
-        if (minDistanceSqr <= targetWidthSqr)
+        if (closestPathDef != null)
         {
-            return currentPosition;
+            float targetWidth = width >= 0f ? width : closestPathDef.pathWidth;
+            float targetWidthSqr = targetWidth * targetWidth;
+
+            // So sánh bằng bình phương khoảng cách để tránh lệnh căn bậc 2 đắt đỏ
+            if (minDistanceSqr <= targetWidthSqr)
+            {
+                return currentPosition;
+            }
+
+            Vector2 direction = (pos2D - closestPoint).normalized;
+            Vector2 clampedPos = closestPoint + direction * targetWidth;
+
+            return new Vector3(clampedPos.x, clampedPos.y, currentPosition.z);
         }
 
-        Vector2 direction = (pos2D - closestPoint).normalized;
-        Vector2 clampedPos = closestPoint + direction * targetWidth;
-
-        return new Vector3(clampedPos.x, clampedPos.y, currentPosition.z);
+        return currentPosition;
     }
 
     private Vector2 GetClosestPointOnSegment(Vector2 lineStart, Vector2 lineEnd, Vector2 point)
@@ -197,6 +202,8 @@ public class LevelManager : MonoBehaviour
 
             if (waypoints.Count < 2) continue;
 
+            float currentPathWidth = pathDef.pathWidth;
+
             // Vẽ các khối cầu dọc theo đường nối để tạo hình ảnh "ống trụ" giới hạn đi lại
             for (int i = 0; i < waypoints.Count - 1; i++)
             {
@@ -204,15 +211,15 @@ public class LevelManager : MonoBehaviour
                 Vector2 p2 = waypoints[i + 1];
 
                 float dist = Vector2.Distance(p1, p2);
-                // Cứ mỗi đoạn ngắn bằng maxPathWidth, ta vẽ 1 vòng tròn
-                int stepCount = Mathf.CeilToInt(dist / Mathf.Max(0.1f, maxPathWidth));
+                // Cứ mỗi đoạn ngắn bằng currentPathWidth, ta vẽ 1 vòng tròn
+                int stepCount = Mathf.CeilToInt(dist / Mathf.Max(0.1f, currentPathWidth));
                 stepCount = Mathf.Clamp(stepCount, 1, 100); // Ngăn không bị lag scene
 
                 for (int j = 0; j <= stepCount; j++)
                 {
                     float t = (float)j / stepCount;
                     Vector3 pointOnLine = Vector3.Lerp((Vector3)p1, (Vector3)p2, t);
-                    Gizmos.DrawWireSphere(pointOnLine, maxPathWidth);
+                    Gizmos.DrawWireSphere(pointOnLine, currentPathWidth);
                 }
             }
         }
