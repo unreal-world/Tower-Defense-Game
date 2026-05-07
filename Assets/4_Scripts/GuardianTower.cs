@@ -224,6 +224,13 @@ public class GuardianTower : BaseTower
         // Dời Rally Point ra đúng điểm gần nhất trên đường đi
         if (minDistance < float.MaxValue)
         {
+            // Đảm bảo điểm cắm cờ không vượt quá tầm bắn của tháp
+            if (Vector2.Distance(towerPos, closestPoint) > _towerRange)
+            {
+                Vector2 direction = (closestPoint - towerPos).normalized;
+                closestPoint = towerPos + direction * _towerRange;
+            }
+
             _rallyPoint.position = new Vector3(closestPoint.x, closestPoint.y, _rallyPoint.position.z);
         }
     }

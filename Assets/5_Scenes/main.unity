@@ -5908,7 +5908,7 @@ MonoBehaviour:
     - enemyPrefab: {fileID: 4982745036914121164, guid: 9145ebfcb2e41584da524539216fc2e1, type: 3}
       quantity: 2
       spawnInterval: 1
-      pathIndex: 0
+      pathIndex: 1
       timeBeforeSpawnNextEnemy: 1
   - timeBeforeWave: 0
     spawnConfigs:
@@ -5917,6 +5917,11 @@ MonoBehaviour:
       spawnInterval: 0.5
       pathIndex: 0
       timeBeforeSpawnNextEnemy: 0
+    - enemyPrefab: {fileID: 4982745036914121164, guid: c26e93b4fb69b794cbce8d0792dbe07d, type: 3}
+      quantity: 3
+      spawnInterval: 0.5
+      pathIndex: 1
+      timeBeforeSpawnNextEnemy: 4
   nextWaveButtonObj: {fileID: 982963480}
   nextWaveButton: {fileID: 982963482}
 --- !u!114 &1395714770

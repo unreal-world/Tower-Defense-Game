@@ -116,7 +116,7 @@ public class LevelManager : MonoBehaviour
         _targetAttackers[target] = enemy;
     }
 
-    public Vector3 ClampPositionToPath(Vector3 currentPosition, float width = -1f)
+    public Vector3 ClampPositionToPath(Vector3 currentPosition, float width = -1f, int pathIndex = -1)
     {
         if (paths == null || paths.Length == 0) return currentPosition;
 
@@ -125,8 +125,11 @@ public class LevelManager : MonoBehaviour
         float minDistanceSqr = float.MaxValue;
         PathDefinition closestPathDef = null;
 
-        foreach (var pathDef in paths)
+        for (int pIndex = 0; pIndex < paths.Length; pIndex++)
         {
+            if (pathIndex >= 0 && pIndex != pathIndex) continue;
+
+            var pathDef = paths[pIndex];
             if (pathDef == null || pathDef.cachedWaypoints == null || pathDef.cachedWaypoints.Length < 2) continue;
 
             for (int i = 0; i < pathDef.cachedWaypoints.Length - 1; i++)
