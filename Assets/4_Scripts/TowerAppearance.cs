@@ -1,26 +1,48 @@
 using UnityEngine;
-using DG.Tweening; 
+using DG.Tweening;
 
 public class TowerAppearance : MonoBehaviour
 {
     [Header("Settings")]
     public float duration = 0.5f;
     public float startScale = 0f;
-    public Ease appearanceEase = Ease.OutBack; // Tạo độ nảy ở cuối hành động
+    public Ease appearanceEase = Ease.OutBack;
 
-    void OnEnable() // Chạy mỗi khi trụ được tạo ra hoặc kích hoạt
+    private Vector3 originalScale;
+    private bool isInitialized = false;
+
+    void Awake()
     {
+        // 1. Lưu lại kích thước chuẩn của prefab/object để không bị sai lệch
+        originalScale = transform.localScale;
+        isInitialized = true;
+    }
+
+    void OnEnable()
+    {
+        // Đảm bảo không lỗi nếu OnEnable chạy trước khi Awake kịp gán giá trị
+        if (!isInitialized) return;
+
         PlaySpawnEffect();
+    }
+
+    void OnDisable()
+    {
+        // 2. Tiêu diệt tween khi object bị tắt (về Object Pool) để tránh rò rỉ và báo lỗi
+        transform.DOKill();
     }
 
     public void PlaySpawnEffect()
     {
-        // 1. Reset scale về giá trị ban đầu (thường là 0)
-        transform.localScale = Vector3.one * startScale;
+        // 3. Xóa các hiệu ứng scale cũ đang chạy trên object này (nếu có)
+        transform.DOKill();
 
-        // 2. Thực hiện Tween phóng to lên 1
-        transform.DOScale(1f, duration)
+        // 4. Bắt đầu từ startScale nhưng giữ đúng tỷ lệ của originalScale
+        transform.localScale = originalScale * startScale;
+
+        // 5. Phóng to về kích thước gốc thay vì hardcode 1f
+        transform.DOScale(originalScale, duration)
                  .SetEase(appearanceEase)
-                 .SetUpdate(true); // Đảm bảo hoạt động ngay cả khi game đang pause (nếu cần)
+                 .SetUpdate(true);
     }
 }

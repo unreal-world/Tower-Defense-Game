@@ -87,6 +87,7 @@ GameObject:
   - component: {fileID: 1053400680593887537}
   - component: {fileID: 5553805656090948322}
   - component: {fileID: 1921313900614625611}
+  - component: {fileID: 3043318493711972213}
   m_Layer: 0
   m_Name: TowerBase
   m_TagString: Untagged
@@ -182,6 +183,21 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &3043318493711972213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 808198368410456073}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3bb5528e718da74cba43d198c036e27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  duration: 0.5
+  startScale: 0
+  appearanceEase: 27
 --- !u!1 &1258769922496605674
 GameObject:
   m_ObjectHideFlags: 0
@@ -1319,7 +1335,6 @@ GameObject:
   - component: {fileID: 6748620196256487268}
   - component: {fileID: 6259596092442703723}
   - component: {fileID: 5522714231852813546}
-  - component: {fileID: 2804208737593840242}
   m_Layer: 0
   m_Name: GuardianTowerLv3
   m_TagString: Untagged
@@ -1399,21 +1414,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _animator: {fileID: 1921313900614625611}
---- !u!114 &2804208737593840242
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7658481744020454166}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d3bb5528e718da74cba43d198c036e27, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  duration: 0.5
-  startScale: 0
-  appearanceEase: 27
 --- !u!1 &9072546083054709762
 GameObject:
   m_ObjectHideFlags: 0
