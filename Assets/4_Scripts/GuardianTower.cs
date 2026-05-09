@@ -21,6 +21,7 @@ public class GuardianTower : BaseTower
     private int _spawningCount = 0;
     private bool _isInitializing = false;
     private bool _hasUpgradedTroops = false;
+    private Pathway _assignedPathway;
 
     protected override void Start()
     {
@@ -105,6 +106,7 @@ public class GuardianTower : BaseTower
         TroopManager troopManager = troop.GetComponent<TroopManager>();
         if (troopManager != null)
         {
+            troopManager.SetPathway(_assignedPathway);
             Vector3 rallyPos = _rallyPoint.position + (Vector3)Random.insideUnitCircle * 0.5f;
             AssignRallyPointToTroop(troopManager, troop.transform.position, rallyPos);
         }
@@ -129,10 +131,11 @@ public class GuardianTower : BaseTower
         _spawnedTroops.Clear();
     }
 
-    public void ReceiveAndUpgradeTroops(List<GameObject> oldTroops, Vector3 inheritedRallyPoint, float inheritedCooldown)
+    public void ReceiveAndUpgradeTroops(List<GameObject> oldTroops, Vector3 inheritedRallyPoint, float inheritedCooldown, Pathway assignedPathway)
     {
         _hasUpgradedTroops = true; // prevent initial spawning
         _respawnCooldown = inheritedCooldown; // Kế thừa cooldown
+        _assignedPathway = assignedPathway;
 
         if (_rallyPoint != null)
         {
@@ -154,6 +157,7 @@ public class GuardianTower : BaseTower
                 TroopManager troopManager = upgradedTroop.GetComponent<TroopManager>();
                 if (troopManager != null && _rallyPoint != null)
                 {
+                    troopManager.SetPathway(_assignedPathway);
                     Vector3 rallyPos = _rallyPoint.position + (Vector3)UnityEngine.Random.insideUnitCircle * 0.5f;
                     AssignRallyPointToTroop(troopManager, upgradedTroop.transform.position, rallyPos);
                 }
@@ -168,7 +172,7 @@ public class GuardianTower : BaseTower
         if (newTower is GuardianTower newGuardianTower)
         {
             Vector3 currentRallyPos = _rallyPoint != null ? _rallyPoint.position : transform.position;
-            newGuardianTower.ReceiveAndUpgradeTroops(_spawnedTroops, currentRallyPos, _respawnCooldown);
+            newGuardianTower.ReceiveAndUpgradeTroops(_spawnedTroops, currentRallyPos, _respawnCooldown, _assignedPathway);
             _spawnedTroops.Clear(); // Ngăn tháp cũ huỷ quân khi Destroy
         }
     }
@@ -185,78 +189,39 @@ public class GuardianTower : BaseTower
         Vector2 closestPoint = Vector2.zero;
         float minDistance = float.MaxValue;
 
-        foreach (var pathDef in LevelManager.Instance.paths)
+        foreach (var pathway in LevelManager.Instance.paths)
         {
-            if (pathDef == null) continue;
+            if (pathway == null) continue;
 
-            List<Vector2> waypoints = new List<Vector2>();
-            if (pathDef.startPoint != null)
+            Vector3 pointOnSegment = pathway.ClampPosition(towerPos);
+            float dist = Vector2.Distance(towerPos, pointOnSegment);
+
+            if (dist < minDistance)
             {
-                waypoints.Add(pathDef.startPoint.position);
-            }
-            if (pathDef.waypoints != null)
-            {
-                foreach (var p in pathDef.waypoints)
-                {
-                    if (p != null) waypoints.Add(p.position);
-                }
-            }
-
-            if (waypoints.Count < 2) continue;
-
-            // Tìm điểm gần nhất trên các đoạn thẳng nối giữa các waypoint
-            for (int i = 0; i < waypoints.Count - 1; i++)
-            {
-                Vector2 p1 = waypoints[i];
-                Vector2 p2 = waypoints[i + 1];
-
-                Vector2 pointOnSegment = GetClosestPointOnSegment(p1, p2, towerPos);
-                float dist = Vector2.Distance(towerPos, pointOnSegment);
-
-                if (dist < minDistance)
-                {
-                    minDistance = dist;
-                    closestPoint = pointOnSegment;
-                }
+                minDistance = dist;
+                closestPoint = pointOnSegment;
+                _assignedPathway = pathway;
             }
         }
 
         // Dời Rally Point ra đúng điểm gần nhất trên đường đi
         if (minDistance < float.MaxValue)
         {
+            // Đẩy Rally Point sâu vào trong đường đi một chút (tránh nằm ngay mép rìa sát tháp)
+            Vector2 pushDirection = (closestPoint - towerPos).normalized;
+            Vector2 deeperPoint = closestPoint + pushDirection * 1.5f; // Đẩy vào 1.5 unit
+            closestPoint = _assignedPathway.ClampPosition(deeperPoint);
+
             // Đảm bảo điểm cắm cờ không vượt quá tầm bắn của tháp
             if (Vector2.Distance(towerPos, closestPoint) > _towerRange)
             {
                 Vector2 direction = (closestPoint - towerPos).normalized;
                 closestPoint = towerPos + direction * _towerRange;
+                // Clamp lại lần cuối để chắc chắn vẫn nằm trên đường
+                closestPoint = _assignedPathway.ClampPosition(closestPoint);
             }
 
             _rallyPoint.position = new Vector3(closestPoint.x, closestPoint.y, _rallyPoint.position.z);
-        }
-    }
-
-    private Vector2 GetClosestPointOnSegment(Vector2 lineStart, Vector2 lineEnd, Vector2 point)
-    {
-        Vector2 lineDirection = lineEnd - lineStart;
-        float segmentLength = lineDirection.magnitude;
-        if (segmentLength <= 0f) return lineStart;
-
-        lineDirection.Normalize();
-
-        Vector2 pointVector = point - lineStart;
-        float dotProduct = Vector2.Dot(pointVector, lineDirection);
-
-        if (dotProduct <= 0)
-        {
-            return lineStart; // Điểm gần nhất là điểm đầu
-        }
-        else if (dotProduct >= segmentLength)
-        {
-            return lineEnd; // Điểm gần nhất là điểm cuối
-        }
-        else
-        {
-            return lineStart + lineDirection * dotProduct; // Nằm trên đoạn thẳng
         }
     }
 
@@ -273,21 +238,17 @@ public class GuardianTower : BaseTower
     // Hàm này được BuildManager gọi ngay khi người chơi bấm click xuống màn hình MÀ KHÔNG PHẢI VÀO UI
     public bool UpdateRallyPoint(Vector2 newPosition)
     {
-        Vector3 newPos3D = new Vector3(newPosition.x, newPosition.y, transform.position.z);
-
         if (Vector2.Distance(transform.position, newPosition) > _towerRange)
         {
             return false;
         }
 
-        if (LevelManager.Instance != null)
+        if (_assignedPathway != null && !_assignedPathway.IsPointOnPath(newPosition))
         {
-            Vector3 clampedPos = LevelManager.Instance.ClampPositionToPath(newPos3D);
-            if (clampedPos != newPos3D)
-            {
-                return false;
-            }
+            return false;
         }
+
+        Vector3 newPos3D = new Vector3(newPosition.x, newPosition.y, transform.position.z);
 
         if (_rallyPoint != null)
         {
@@ -312,20 +273,14 @@ public class GuardianTower : BaseTower
 
     public bool IsValidRallyPoint(Vector2 position)
     {
-        Vector3 newPos3D = new Vector3(position.x, position.y, transform.position.z);
-
         if (Vector2.Distance(transform.position, position) > _towerRange)
         {
             return false;
         }
 
-        if (LevelManager.Instance != null)
+        if (_assignedPathway != null && !_assignedPathway.IsPointOnPath(position))
         {
-            Vector3 clampedPos = LevelManager.Instance.ClampPositionToPath(newPos3D);
-            if (clampedPos != newPos3D)
-            {
-                return false;
-            }
+            return false;
         }
 
         return true;

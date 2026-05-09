@@ -16,11 +16,11 @@ public class EnemyMovement : MonoBehaviour
     private float _baseSpeed;
     private Vector2 _currentDirection; // THÊM DÒNG NÀY: Để nhớ hướng đi hiện tại
     private Transform _moveTarget; // Mục tiêu để đuổi (từ EnemyManager)
-    private int _assignedPathIndex = 0;
+    private Pathway _assignedPathway;
 
-    public void SetPathIndex(int pathIndex)
+    public void SetPathway(Pathway pathway)
     {
-        _assignedPathIndex = pathIndex;
+        _assignedPathway = pathway;
         SetInitialWaypoint();
     }
 
@@ -34,13 +34,9 @@ public class EnemyMovement : MonoBehaviour
     {
         if (_waypointTarget != null) return;
 
-        if (LevelManager.Instance != null && LevelManager.Instance.paths != null && _assignedPathIndex < LevelManager.Instance.paths.Length)
+        if (_assignedPathway != null && _assignedPathway.waypoints != null && _pathIndex < _assignedPathway.waypoints.Length)
         {
-            var pathDef = LevelManager.Instance.paths[_assignedPathIndex];
-            if (pathDef != null && pathDef.waypoints != null && _pathIndex < pathDef.waypoints.Length)
-            {
-                _waypointTarget = pathDef.waypoints[_pathIndex];
-            }
+            _waypointTarget = _assignedPathway.waypoints[_pathIndex];
         }
     }
 
@@ -52,12 +48,11 @@ public class EnemyMovement : MonoBehaviour
         // Nếu KHÔNG có lính -> Đi theo đường tuần tra bình thường
         if (_waypointTarget != null)
         {
-            if (Vector2.Distance(_waypointTarget.position, transform.position) < 0.1f)
+            if (Vector2.Distance(_waypointTarget.position, transform.position) < 0.15f)
             {
                 _pathIndex++;
 
-                var pathDef = LevelManager.Instance.paths[_assignedPathIndex];
-                if (pathDef == null || pathDef.waypoints == null || _pathIndex >= pathDef.waypoints.Length)
+                if (_assignedPathway == null || _assignedPathway.waypoints == null || _pathIndex >= _assignedPathway.waypoints.Length)
                 {
                     EnemySpawner.onEnemyDestroy.Invoke();
                     Destroy(gameObject);
@@ -65,7 +60,7 @@ public class EnemyMovement : MonoBehaviour
                 }
                 else
                 {
-                    _waypointTarget = pathDef.waypoints[_pathIndex];
+                    _waypointTarget = _assignedPathway.waypoints[_pathIndex];
                 }
             }
         }
@@ -98,10 +93,10 @@ public class EnemyMovement : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (LevelManager.Instance != null)
+        if (_assignedPathway != null)
         {
             // Trói chặt vị trí của Enemy không cho lọt ra khỏi đường đi
-            transform.position = LevelManager.Instance.ClampPositionToPath(transform.position);
+            transform.position = _assignedPathway.ClampPosition(transform.position);
         }
     }
 

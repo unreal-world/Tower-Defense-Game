@@ -4893,6 +4893,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1029706321}
+  - component: {fileID: 1029706323}
+  - component: {fileID: 1029706324}
   m_Layer: 0
   m_Name: Path
   m_TagString: Untagged
@@ -4931,6 +4933,94 @@ Transform:
   - {fileID: 892865244}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1029706323
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1029706320}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3739c969f1ef9c74bb0f56b9f6767506, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  startPoint: {fileID: 452667572}
+  waypoints:
+  - {fileID: 1422851676}
+  - {fileID: 1763198088}
+  - {fileID: 149389822}
+  - {fileID: 1375435192}
+  - {fileID: 1373838632}
+  - {fileID: 952842941}
+  - {fileID: 75212739}
+  - {fileID: 1965991643}
+  - {fileID: 982149492}
+  - {fileID: 545489393}
+  - {fileID: 293346071}
+  - {fileID: 1077013324}
+  - {fileID: 2053906413}
+  - {fileID: 1689956000}
+  - {fileID: 892865244}
+--- !u!60 &1029706324
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1029706320}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: -4.0935173, y: 1.9032536}
+      - {x: -4.06209, y: 7.0692673}
+      - {x: 9.062969, y: 7.1422744}
+      - {x: 9.103005, y: 2.062659}
+      - {x: 25.123863, y: 2.1142275}
+      - {x: 25.120611, y: 4.959935}
+      - {x: 11.9212475, y: 4.883384}
+      - {x: 11.959858, y: 9.893398}
+      - {x: -6.9750204, y: 9.879548}
+      - {x: -6.9301863, y: -0.9445561}
+      - {x: -0.9263225, y: -0.8717401}
+      - {x: -0.9078273, y: -9.003777}
+      - {x: 1.878234, y: -8.965273}
+      - {x: 1.9077904, y: 1.8284683}
+  m_UseDelaunayMesh: 0
 --- !u!1 &1077013323
 GameObject:
   m_ObjectHideFlags: 0
@@ -4977,7 +5067,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1132284024
 Transform:
   m_ObjectHideFlags: 0
@@ -5834,42 +5924,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _initialCurrency: 1000
   paths:
-  - pathWidth: 1.5
-    startPoint: {fileID: 452667572}
-    waypoints:
-    - {fileID: 1422851676}
-    - {fileID: 1763198088}
-    - {fileID: 149389822}
-    - {fileID: 1375435192}
-    - {fileID: 1373838632}
-    - {fileID: 952842941}
-    - {fileID: 75212739}
-    - {fileID: 1965991643}
-    - {fileID: 982149492}
-    - {fileID: 545489393}
-    - {fileID: 293346071}
-    - {fileID: 1077013324}
-    - {fileID: 2053906413}
-    - {fileID: 1689956000}
-    - {fileID: 892865244}
-  - pathWidth: 0
-    startPoint: {fileID: 1022543913}
-    waypoints:
-    - {fileID: 1908391307}
-    - {fileID: 178463124}
-    - {fileID: 41825181}
-    - {fileID: 895421423}
-    - {fileID: 1232491048}
-    - {fileID: 1672314632}
-    - {fileID: 437629026}
-    - {fileID: 142513507}
-    - {fileID: 624027670}
-    - {fileID: 527222186}
-    - {fileID: 215209298}
-    - {fileID: 1329351627}
-    - {fileID: 1714133385}
-    - {fileID: 84071888}
-    - {fileID: 2000065368}
+  - {fileID: 1029706323}
 --- !u!4 &1395714768
 Transform:
   m_ObjectHideFlags: 0
@@ -5908,7 +5963,7 @@ MonoBehaviour:
     - enemyPrefab: {fileID: 4982745036914121164, guid: 9145ebfcb2e41584da524539216fc2e1, type: 3}
       quantity: 2
       spawnInterval: 1
-      pathIndex: 1
+      pathIndex: 0
       timeBeforeSpawnNextEnemy: 1
   - timeBeforeWave: 0
     spawnConfigs:
@@ -5920,7 +5975,7 @@ MonoBehaviour:
     - enemyPrefab: {fileID: 4982745036914121164, guid: c26e93b4fb69b794cbce8d0792dbe07d, type: 3}
       quantity: 3
       spawnInterval: 0.5
-      pathIndex: 1
+      pathIndex: 0
       timeBeforeSpawnNextEnemy: 4
   nextWaveButtonObj: {fileID: 982963480}
   nextWaveButton: {fileID: 982963482}

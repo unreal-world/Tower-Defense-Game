@@ -193,14 +193,17 @@ public class EnemySpawner : MonoBehaviour
             return;
         }
 
-        Transform startPt = LevelManager.Instance.paths[pathIndex].startPoint;
+        Pathway pathway = LevelManager.Instance.paths[pathIndex];
+        if (pathway == null) return;
+
+        Transform startPt = pathway.startPoint;
         if (startPt == null) return;
 
         GameObject enemyObj = Instantiate(prefab, startPt.position, Quaternion.identity);
         EnemyMovement enemyMovement = enemyObj.GetComponent<EnemyMovement>();
         if (enemyMovement != null)
         {
-            enemyMovement.SetPathIndex(pathIndex);
+            enemyMovement.SetPathway(pathway);
         }
     }
 }

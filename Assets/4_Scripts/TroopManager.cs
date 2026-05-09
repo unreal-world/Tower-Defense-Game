@@ -27,8 +27,14 @@ public class TroopManager : MonoBehaviour
     private bool _hasReachedFirstRallyPoint = false;
     private float _idleTimer = 0f;
     private bool _isHealthInitialized = false;
+    private Pathway _assignedPathway;
 
     public bool IsDead { get; private set; } = false;
+
+    public void SetPathway(Pathway pathway)
+    {
+        _assignedPathway = pathway;
+    }
 
 
     private void Start()
@@ -42,7 +48,7 @@ public class TroopManager : MonoBehaviour
                 _healthBarSlider.gameObject.SetActive(false);
             }
         }
-        
+
         _attackCooldown = 1f / _attackSpeed;
         _troopCollider = GetComponent<Collider2D>();
     }
@@ -53,7 +59,7 @@ public class TroopManager : MonoBehaviour
     {
         _currentHealth = _maxHealth * percentage;
         _isHealthInitialized = true;
-        
+
         if (_healthBarSlider != null)
         {
             _healthBarSlider.value = percentage;
@@ -270,16 +276,16 @@ public class TroopManager : MonoBehaviour
 
     public void MoveToRallyPoint(Vector3 rallyPoint, Vector3? detourPoint = null)
     {
-        if (LevelManager.Instance != null)
+        if (_assignedPathway != null)
         {
-            rallyPoint = LevelManager.Instance.ClampPositionToPath(rallyPoint);
+            rallyPoint = _assignedPathway.ClampPosition(rallyPoint);
         }
 
         _rallyPoint = rallyPoint;
         _detourPoint = detourPoint;
         _originalRallyPoint = rallyPoint;
         _idleTimer = 0f;
-        
+
         // Tạm thời bỏ trói lính vào path để lính có thể đi detour vòng qua tháp
         _hasReachedFirstRallyPoint = false;
     }
@@ -324,12 +330,12 @@ public class TroopManager : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (IsDead || LevelManager.Instance == null) return;
+        if (IsDead || _assignedPathway == null) return;
 
         // Chỉ trói lính vào đường đi sau khi nó đã chạy từ cửa tháp ra đến điểm tập kết (trên đường)
         if (_hasReachedFirstRallyPoint)
         {
-            transform.position = LevelManager.Instance.ClampPositionToPath(transform.position);
+            transform.position = _assignedPathway.ClampPosition(transform.position);
         }
     }
 }
