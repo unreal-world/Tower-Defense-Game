@@ -272,7 +272,7 @@ MonoBehaviour:
   _attackRange: 0.5
   _attackSpeed: 1
   _attackDamage: 1
-  _detectionRange: 3
+  _detectionRange: 1
   _healthBarSlider: {fileID: 1987296782878204544}
   _enemyAnim: {fileID: 1712720263078991750}
   _enemyMovement: {fileID: 2498504028780032936}
@@ -293,7 +293,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _rb: {fileID: 3714377355409877968}
   _enemyManager: {fileID: 0}
-  _moveSpeed: 1
+  _moveSpeed: 1.5
 --- !u!114 &1712720263078991750
 MonoBehaviour:
   m_ObjectHideFlags: 0

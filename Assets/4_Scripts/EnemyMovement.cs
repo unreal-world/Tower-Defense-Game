@@ -93,10 +93,10 @@ public class EnemyMovement : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (_assignedPathway != null)
+        if (LevelManager.Instance != null)
         {
             // Trói chặt vị trí của Enemy không cho lọt ra khỏi đường đi
-            transform.position = _assignedPathway.ClampPosition(transform.position);
+            transform.position = LevelManager.Instance.ClampPositionToPath(transform.position);
         }
     }
 

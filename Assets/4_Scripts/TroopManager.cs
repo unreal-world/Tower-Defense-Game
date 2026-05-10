@@ -27,14 +27,8 @@ public class TroopManager : MonoBehaviour
     private bool _hasReachedFirstRallyPoint = false;
     private float _idleTimer = 0f;
     private bool _isHealthInitialized = false;
-    private Pathway _assignedPathway;
-
     public bool IsDead { get; private set; } = false;
-
-    public void SetPathway(Pathway pathway)
-    {
-        _assignedPathway = pathway;
-    }
+    public bool IsReadyForCombat => _hasReachedFirstRallyPoint;
 
 
     private void Start()
@@ -70,6 +64,16 @@ public class TroopManager : MonoBehaviour
     private void Update()
     {
         _attackCooldown -= Time.deltaTime;
+
+        // Nếu chưa ra tới đường (chưa sẵn sàng chiến đấu), lính chỉ tập trung chạy ra đường
+        if (!IsReadyForCombat)
+        {
+            if (_rallyPoint.HasValue)
+            {
+                MoveTowardsRallyPoint();
+            }
+            return;
+        }
 
         if (!TryGetLockedEnemy(out EnemyManager enemy))
         {
@@ -276,9 +280,9 @@ public class TroopManager : MonoBehaviour
 
     public void MoveToRallyPoint(Vector3 rallyPoint, Vector3? detourPoint = null)
     {
-        if (_assignedPathway != null)
+        if (LevelManager.Instance != null)
         {
-            rallyPoint = _assignedPathway.ClampPosition(rallyPoint);
+            rallyPoint = LevelManager.Instance.ClampPositionToPath(rallyPoint);
         }
 
         _rallyPoint = rallyPoint;
@@ -330,12 +334,12 @@ public class TroopManager : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (IsDead || _assignedPathway == null) return;
+        if (IsDead || LevelManager.Instance == null) return;
 
         // Chỉ trói lính vào đường đi sau khi nó đã chạy từ cửa tháp ra đến điểm tập kết (trên đường)
         if (_hasReachedFirstRallyPoint)
         {
-            transform.position = _assignedPathway.ClampPosition(transform.position);
+            transform.position = LevelManager.Instance.ClampPositionToPath(transform.position);
         }
     }
 }

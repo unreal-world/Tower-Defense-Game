@@ -91,7 +91,18 @@ public class EnemyManager : MonoBehaviour
             return; // Return để frame sau nó tự động quay lại bước 3 (Đi tìm)
         }
 
-        // 5. Kiểm tra tầm đánh (Attack Range)
+        // 5. Nếu mục tiêu là Lính (Troop) nhưng lính chưa ra tới đường -> Đứng đợi
+        TroopManager troop = _playerTarget.GetComponent<TroopManager>();
+        if (troop != null && !troop.IsReadyForCombat)
+        {
+            _isSearching = false;
+            _isAttacking = false;
+            _enemyMovement.UpdateSpeed(0f); // Dừng lại
+            _enemyAnim.PlayIdleAnimation(); // Đứng chờ
+            return;
+        }
+
+        // 6. Kiểm tra tầm đánh (Attack Range)
         if (CheckTargetIsInAttackRange())
         {
             // Kiểm tra xem có quyền tấn công target này không

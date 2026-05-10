@@ -10,6 +10,7 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private int _initialCurrency = 1000;
 
     public Pathway[] paths;
+    public Collider2D walkableAreaCollider;
 
     public int currency { get; private set; }
 
@@ -84,40 +85,21 @@ public class LevelManager : MonoBehaviour
 
     public Vector3 ClampPositionToPath(Vector3 currentPosition)
     {
-        if (paths == null || paths.Length == 0) return currentPosition;
+        if (walkableAreaCollider == null) return currentPosition;
 
-        Vector3 closestPos = currentPosition;
-        float minDistanceSqr = float.MaxValue;
-
-        foreach (var pathway in paths)
+        Vector2 pos2D = currentPosition;
+        if (walkableAreaCollider.OverlapPoint(pos2D))
         {
-            if (pathway == null) continue;
-
-            Vector3 clampedPos = pathway.ClampPosition(currentPosition);
-            float distSqr = (currentPosition - clampedPos).sqrMagnitude;
-
-            if (distSqr < minDistanceSqr)
-            {
-                minDistanceSqr = distSqr;
-                closestPos = clampedPos;
-            }
+            return currentPosition; // Đã nằm trong vùng thì không cần bẻ lại
         }
 
-        return closestPos;
+        Vector2 closest = walkableAreaCollider.ClosestPoint(currentPosition);
+        return new Vector3(closest.x, closest.y, currentPosition.z);
     }
 
     public bool IsPointOnPath(Vector2 pos2D)
     {
-        if (paths == null || paths.Length == 0) return false;
-
-        foreach (var pathway in paths)
-        {
-            if (pathway != null && pathway.IsPointOnPath(pos2D))
-            {
-                return true;
-            }
-        }
-
-        return false;
+        if (walkableAreaCollider == null) return false;
+        return walkableAreaCollider.OverlapPoint(pos2D);
     }
 }
