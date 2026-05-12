@@ -209,9 +209,17 @@ public class EnemyManager : MonoBehaviour
     }
 
     //DealDamage được call từ animation event trong Attack animation clip
+    private void DealDamage()
+    {
+        if (_playerTarget != null)
+        {
+            _playerTarget.GetComponent<TroopManager>()?.TakeDamage(_attackDamage);
+        }
+    }
+
     private void DealDamge()
     {
-        _playerTarget.GetComponent<TroopManager>()?.TakeDamage(_attackDamage);
+        DealDamage();
     }
 
     private void Attack()

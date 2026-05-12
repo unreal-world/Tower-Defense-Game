@@ -28,7 +28,7 @@ public class TroopManager : MonoBehaviour
     private float _idleTimer = 0f;
     private bool _isHealthInitialized = false;
     public bool IsDead { get; private set; } = false;
-    public bool IsReadyForCombat => _hasReachedFirstRallyPoint;
+    public bool IsReadyForCombat => _hasReachedFirstRallyPoint || !_rallyPoint.HasValue;
 
 
     private void Start()
