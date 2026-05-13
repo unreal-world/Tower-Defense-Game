@@ -266,23 +266,62 @@ public class GuardianTower : BaseTower
     {
         if (troopManager == null) return;
 
-        Vector3 towerPos = transform.position;
-        Vector3? detourPoint = null;
-
-        // Nếu lính phải di chuyển từ dưới lên trên (đi ngang qua thân tháp)
-        if (rallyPos.y > towerPos.y + 0.1f && startPos.y < towerPos.y + 0.1f)
-        {
-            float sign = (rallyPos.x >= towerPos.x) ? 1f : -1f;
-            detourPoint = towerPos + new Vector3(sign * 1.8f, -0.2f, 0f);
-        }
-        // Nếu lính phải di chuyển từ trên xuống dưới
-        else if (rallyPos.y < towerPos.y + 0.1f && startPos.y > towerPos.y + 0.1f)
-        {
-            float sign = (rallyPos.x >= towerPos.x) ? 1f : -1f;
-            detourPoint = towerPos + new Vector3(sign * 0.8f, 0.4f, 0f);
-        }
-
+        Vector3? detourPoint = FindDetourAroundPlaceForTower(startPos, rallyPos);
         troopManager.MoveToRallyPoint(rallyPos, detourPoint);
+    }
+
+    /// <summary>
+    /// Dùng Physics2D.Linecast kiểm tra xem đường thẳng từ startPos đến endPos
+    /// có thực sự cắt qua collider của PlaceForTower nào không.
+    /// Nếu có, tính 1 điểm detour né vòng qua obstacle đó.
+    /// </summary>
+    private Vector3? FindDetourAroundPlaceForTower(Vector3 startPos, Vector3 endPos)
+    {
+        Vector2 start2D = startPos;
+        Vector2 end2D = endPos;
+
+        RaycastHit2D[] hits = Physics2D.LinecastAll(start2D, end2D);
+
+        // Tìm PlaceForTower collider đầu tiên chắn đường (gần startPos nhất)
+        Collider2D blockingCollider = null;
+        float closestDist = float.MaxValue;
+
+        foreach (var hit in hits)
+        {
+            if (hit.collider == null) continue;
+            PlaceForTower place = hit.collider.GetComponent<PlaceForTower>();
+            if (place == null) place = hit.collider.GetComponentInParent<PlaceForTower>();
+            if (place == null) continue;
+
+            float dist = Vector2.Distance(start2D, hit.point);
+            if (dist < closestDist)
+            {
+                closestDist = dist;
+                blockingCollider = hit.collider;
+            }
+        }
+
+        // Không có PlaceForTower nào chắn đường → đi thẳng
+        if (blockingCollider == null) return null;
+
+        // Tính detour point né vòng qua obstacle
+        Vector2 obstacleCenter = blockingCollider.bounds.center;
+        float halfW = blockingCollider.bounds.extents.x;
+        float margin = 0.4f; // Khoảng cách đệm để lính không sát mép
+
+        // Chọn bên trái hoặc bên phải obstacle (bên nào gần rallyPos hơn)
+        float leftX = obstacleCenter.x - halfW - margin;
+        float rightX = obstacleCenter.x + halfW + margin;
+
+        float distLeftToEnd = Mathf.Abs(leftX - end2D.x);
+        float distRightToEnd = Mathf.Abs(rightX - end2D.x);
+
+        float detourX = distLeftToEnd <= distRightToEnd ? leftX : rightX;
+
+        // Y của detour point: lấy Y gần vị trí bắt đầu để lính rẽ sang bên trước rồi tiếp tục đi lên/xuống
+        float detourY = startPos.y;
+
+        return new Vector3(detourX, detourY, startPos.z);
     }
 
 #if UNITY_EDITOR
