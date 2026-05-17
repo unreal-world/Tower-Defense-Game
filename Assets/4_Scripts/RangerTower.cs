@@ -14,9 +14,11 @@ public class RangerTower : BaseTower
     [SerializeField] protected RangerTowerAnim _rangerTowerAnim;
 
     [Header("Attributes")]
-    [SerializeField] protected float _attackSpeed = 1f;
     [SerializeField] protected float _minDamage = 1f;
     [SerializeField] protected float _maxDamage = 1f;
+    [SerializeField] protected float _attackSpeed = 1f;
+    [SerializeField] protected float _critRate = 0.05f; // 5% critical hit chance
+    [SerializeField] protected float _critDamageMultiplier = 1.5f; // Critical hits
 
     protected Transform _target;
     protected float _fireCooldown = 0f; // Start ready to fire
@@ -139,7 +141,7 @@ public class RangerTower : BaseTower
 
     public float CalculateDamage()
     {
-        return Random.Range(_minDamage, _maxDamage);
+        return Random.Range(_minDamage, _maxDamage) * (_critRate > 0f && Random.value < _critRate ? _critDamageMultiplier : 1f);
     }
 
 #if UNITY_EDITOR

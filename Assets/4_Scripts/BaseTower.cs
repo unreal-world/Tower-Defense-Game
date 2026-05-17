@@ -4,9 +4,10 @@ using UnityEngine.UI;
 public abstract class BaseTower : MonoBehaviour
 {
     [Header("Base Attributes")]
-    [SerializeField] protected int _baseUpgradeCost = 100;
+    [SerializeField] protected int _nextLvUpgradeCost = 100;
     [SerializeField] protected int _towerCostWhenSelling = 100; // Giá trị của tháp khi bán
     [SerializeField] protected float _towerRange = 3f;
+    [SerializeField] protected DamageType _damageType;
 
     [Header("Base References")]
     [SerializeField] protected GameObject _rangeIndicator;
@@ -109,11 +110,11 @@ public abstract class BaseTower : MonoBehaviour
             return;
         }
 
-        if (LevelManager.Instance != null && LevelManager.Instance.currency < _baseUpgradeCost)
+        if (LevelManager.Instance != null && LevelManager.Instance.currency < _nextLvUpgradeCost)
             return;
 
         if (LevelManager.Instance != null)
-            LevelManager.Instance.SpendCurrency(_baseUpgradeCost);
+            LevelManager.Instance.SpendCurrency(_nextLvUpgradeCost);
 
         CloseUpgradeUI();
         _upgradeTowerManager.UpgradeTower();

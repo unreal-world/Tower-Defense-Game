@@ -4,10 +4,16 @@ using UnityEngine.UI;
 public class TroopManager : MonoBehaviour
 {
     [Header("Attributes")]
-    [SerializeField] private float _maxHealth = 2f;
+    [SerializeField] private float _minDamage = 1f;
+    [SerializeField] private float _maxDamage = 1f;
     [SerializeField] private float _attackSpeed = 1f;
-    [SerializeField] private float _attackDamage = 1f;
+    [SerializeField] private float _physicalResistance = 0f;
+    [SerializeField] private float _magicResistance = 0f;
+    [SerializeField] private float _maxHealth = 2f;
+    [SerializeField] private float _critRate = 0.05f;
+    [SerializeField] private float _critDamageMultiplier = 1.5f;
     [SerializeField] private float _moveSpeed = 2f;
+    [SerializeField] private DamageType _damageType;
 
     [Header("References")]
     [SerializeField] private Slider _healthBarSlider;
@@ -171,9 +177,13 @@ public class TroopManager : MonoBehaviour
         if (!TryGetLockedEnemy(out EnemyManager enemy))
             return;
 
-        enemy.TakeDamage(_attackDamage);
+        enemy.TakeDamage(CalculateDamage());
     }
 
+    private float CalculateDamage()
+    {
+        return Random.Range(_minDamage, _maxDamage) * (_critRate > 0f && Random.value < _critRate ? _critDamageMultiplier : 1f);
+    }
     public void LockByEnemy(Transform enemyTarget)
     {
         if (enemyTarget == null)
