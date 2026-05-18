@@ -6383,16 +6383,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _towerPrefabs:
   - name: Ranger Tower
-    cost: 100
+    cost: 70
     prefab: {fileID: 7658481744020454166, guid: 5acf725ca42d4b6459d985cb6cd0f1f1, type: 3}
   - name: Mage Tower
-    cost: 100
+    cost: 80
     prefab: {fileID: 7658481744020454166, guid: 3639d67320f9eb6459da36615d62dd58, type: 3}
   - name: Guardian Tower
-    cost: 100
+    cost: 80
     prefab: {fileID: 7658481744020454166, guid: 8467302a75ca4d146ba04cb8cce30608, type: 3}
   - name: Catapult
-    cost: 100
+    cost: 120
     prefab: {fileID: 7658481744020454166, guid: 16a5c8dfe98276b4f94c8b7fb3b2266d, type: 3}
   _validRallySprite: {fileID: 21300000, guid: cc9c0a27d5a9d4b43af56675ef6ed506, type: 3}
   _invalidRallySprite: {fileID: 21300000, guid: 209e4a0e91cec1743b0f797afeb4b1ce, type: 3}

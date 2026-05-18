@@ -254,7 +254,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &6886186789350079949
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1113,9 +1113,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b36765f90868a746b0c0c76087bca9d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _baseUpgradeCost: 100
-  _towerCostWhenSelling: 100
-  _towerRange: 5
+  _nextLvUpgradeCost: 0
+  _towerCostWhenSelling: 420
+  _towerRange: 3.5
+  _damageType: 0
   _rangeIndicator: {fileID: 26796777689293475}
   _upgradeBtn: {fileID: 6440626264449340598}
   _sellBtn: {fileID: 7174399950893944831}
@@ -1127,9 +1128,11 @@ MonoBehaviour:
   _bulltetPrefab: {fileID: 6391462522386653761, guid: 85b14050b1c31db4f9a2553ad7f5153f, type: 3}
   _firePoint: {fileID: 4537251472180772888}
   _rangerTowerAnim: {fileID: 6048151792109015015}
+  _minDamage: 20
+  _maxDamage: 24
   _attackSpeed: 1
-  _minDamage: 1
-  _maxDamage: 1
+  _critRate: 0.05
+  _critDamageMultiplier: 1.5
 --- !u!114 &6259596092442703723
 MonoBehaviour:
   m_ObjectHideFlags: 0

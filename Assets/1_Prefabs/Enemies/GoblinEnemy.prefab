@@ -354,7 +354,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _enemyType: 0
   _currencyReward: 20
-  _maxHealth: 125
+  _maxHealth: 180
   _minDamage: 25
   _maxDamage: 40
   _attackSpeed: 1
