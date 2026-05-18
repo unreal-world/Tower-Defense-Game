@@ -490,11 +490,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c254eb47808366244b74591218f444a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _maxHealth: 5
-  _currencyReward: 50
+  _enemyType: 0
+  _currencyReward: 30
+  _maxHealth: 175
+  _minDamage: 30
+  _maxDamage: 50
+  _attackSpeed: 1.2
+  _physicalResistance: 0.1
+  _magicResistance: 0
   _attackRange: 1
-  _attackSpeed: 1
-  _attackDamage: 1
   _detectionRange: 2
   _healthBarSlider: {fileID: 3427713640999077908}
   _enemyAnim: {fileID: 1712720263078991750}
@@ -516,7 +520,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _rb: {fileID: 3714377355409877968}
   _enemyManager: {fileID: 6307545021766814746}
-  _moveSpeed: 2
+  _moveSpeed: 1.5
 --- !u!114 &1712720263078991750
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -6,11 +6,17 @@ using UnityEngine.UI;
 public class EnemyManager : MonoBehaviour
 {
     [Header("Attributes")]
-    [SerializeField] private float _maxHealth = 2f;
+    [SerializeField] private EnemyType _enemyType;
     [SerializeField] private int _currencyReward = 50;
-    [SerializeField] private float _attackRange = 1f;
+    [SerializeField] private float _maxHealth = 2f;
+    [SerializeField] private float _minDamage = 1f;
+    [SerializeField] private float _maxDamage = 2f;
     [SerializeField] private float _attackSpeed = 1f;
-    [SerializeField] private float _attackDamage = 1f;
+    [SerializeField] private float _physicalResistance = 0f; // Tỉ lệ giảm sát thương vật lý (0-1)
+    [SerializeField] private float _magicResistance = 0f; // Tỉ lệ giảm sát thương phép (0-1)
+    
+    [Header("Ranges")]
+    [SerializeField] private float _attackRange = 1f;
     [SerializeField] private float _detectionRange = 5f;
 
     [Header("References")]
@@ -213,13 +219,18 @@ public class EnemyManager : MonoBehaviour
     {
         if (_playerTarget != null)
         {
-            _playerTarget.GetComponent<TroopManager>()?.TakeDamage(_attackDamage);
+            _playerTarget.GetComponent<TroopManager>()?.TakeDamage(CalculateDamage());
         }
     }
 
     private void DealDamge()
     {
         DealDamage();
+    }
+
+    private float CalculateDamage()
+    {
+        return Random.Range(_minDamage, _maxDamage);
     }
 
     private void Attack()
