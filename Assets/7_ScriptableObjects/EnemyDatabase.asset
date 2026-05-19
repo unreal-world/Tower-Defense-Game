@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 24016414df30f434988d71d7984a7e68, type: 3}
-  m_Name: EnemyDatabaseAsset
+  m_Name: EnemyDatabase
   m_EditorClassIdentifier: 
   sheetUrl: https://docs.google.com/spreadsheets/d/e/2PACX-1vRNV8IqqNLM5UOTdVH22B6YAEt7Qq8YkVwi-b1e_pimXCxZesX4QgRjB4v0OC3E7WlgpKPkZ3DCAdiA/pub?gid=588498742&single=true&output=csv
   enemyList:
