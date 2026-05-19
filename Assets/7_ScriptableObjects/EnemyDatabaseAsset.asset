@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24016414df30f434988d71d7984a7e68, type: 3}
+  m_Name: EnemyDatabaseAsset
+  m_EditorClassIdentifier: 
+  sheetUrl: https://docs.google.com/spreadsheets/d/e/2PACX-1vRNV8IqqNLM5UOTdVH22B6YAEt7Qq8YkVwi-b1e_pimXCxZesX4QgRjB4v0OC3E7WlgpKPkZ3DCAdiA/pub?gid=588498742&single=true&output=csv
+  enemyList:
+  - enemyName: Goblin
+    currencyReward: 20
+    enemyType: 0
+    maxHealth: 180
+    minDamage: 25
+    maxDamage: 40
+    attackSpeed: 1
+    physicalResistance: 0
+    magicResistance: 0.1
+  - enemyName: Horseman
+    currencyReward: 30
+    enemyType: 0
+    maxHealth: 280
+    minDamage: 30
+    maxDamage: 50
+    attackSpeed: 1.2
+    physicalResistance: 0.1
+    magicResistance: 0

@@ -5,15 +5,9 @@ using UnityEngine.UI;
 
 public class EnemyManager : MonoBehaviour
 {
-    [Header("Attributes")]
-    [SerializeField] private EnemyType _enemyType;
-    [SerializeField] private int _currencyReward = 50;
-    [SerializeField] private float _maxHealth = 2f;
-    [SerializeField] private float _minDamage = 1f;
-    [SerializeField] private float _maxDamage = 2f;
-    [SerializeField] private float _attackSpeed = 1f;
-    [SerializeField] private float _physicalResistance = 0f; // Tỉ lệ giảm sát thương vật lý (0-1)
-    [SerializeField] private float _magicResistance = 0f; // Tỉ lệ giảm sát thương phép (0-1)
+    [Header("Enemy Database")]
+    [SerializeField] private EnemyDatabase _enemyDatabase;
+    [SerializeField] private int _enemyIndex = 0; // Index để lấy dữ liệu từ EnemyDatabase
     
     [Header("Ranges")]
     [SerializeField] private float _attackRange = 1f;
@@ -37,9 +31,9 @@ public class EnemyManager : MonoBehaviour
 
     private void Start()
     {
-        _currentHealth = _maxHealth;
+        _currentHealth = _enemyDatabase.enemyList[_enemyIndex].maxHealth;
         _healthBarSlider.value = 1f;
-        _attackCooldown = 1f / _attackSpeed;
+        _attackCooldown = 1f / _enemyDatabase.enemyList[_enemyIndex].attackSpeed;
 
         _healthBarSlider.gameObject.SetActive(false);
     }
@@ -161,7 +155,7 @@ public class EnemyManager : MonoBehaviour
         _healthBarSlider.gameObject.SetActive(true);
 
         _currentHealth -= damage;
-        _healthBarSlider.value = _currentHealth / _maxHealth;
+        _healthBarSlider.value = _currentHealth / _enemyDatabase.enemyList[_enemyIndex].maxHealth;
         if (_currentHealth <= 0f && !IsEnemyDead)
         {
             _playerTarget?.GetComponent<TroopManager>()?.UnlockByEnemy(transform);
@@ -169,7 +163,7 @@ public class EnemyManager : MonoBehaviour
             _enemyMovement.UpdateSpeed(0f);
             this.gameObject.GetComponent<Collider2D>().enabled = false;  // Vô hiệu hóa collider để tránh va chạm thêm
             EnemySpawner.onEnemyDestroy.Invoke();
-            LevelManager.Instance.IncreaseCurrency(_currencyReward);
+            LevelManager.Instance.IncreaseCurrency(_enemyDatabase.enemyList[_enemyIndex].currencyReward);
             IsEnemyDead = true;
             _healthBarSlider.gameObject.SetActive(false);
             _enemyAnim.PlayDeathAnimation();
@@ -230,13 +224,13 @@ public class EnemyManager : MonoBehaviour
 
     private float CalculateDamage()
     {
-        return Random.Range(_minDamage, _maxDamage);
+        return Random.Range(_enemyDatabase.enemyList[_enemyIndex].minDamage, _enemyDatabase.enemyList[_enemyIndex].maxDamage);
     }
 
     private void Attack()
     {
         _enemyAnim.PlayAttackAnimation();
-        _attackCooldown = 1f / _attackSpeed;
+        _attackCooldown = 1f / _enemyDatabase.enemyList[_enemyIndex].attackSpeed;
     }
 
     private bool CheckTargetIsInDetectionRange()
