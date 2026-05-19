@@ -1200,8 +1200,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b13cf14a1f594fc48b0eaa9116dc266e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _nextLvUpgradeCost: 160
-  _towerCostWhenSelling: 160
+  _nextLvUpgradeCost: 180
+  _towerCostWhenSelling: 184
   _towerRange: 3.5
   _damageType: 0
   _rangeIndicator: {fileID: 7682894896529725683}

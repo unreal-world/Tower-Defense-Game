@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 
@@ -7,7 +8,10 @@ using UnityEngine;
 public class LevelManager : MonoBehaviour
 {
     public static LevelManager Instance;
+
+    [Header("Level Settings")]
     [SerializeField] private int _initialCurrency = 1000;
+    [SerializeField] private TextMeshProUGUI _currencyText;
 
     public Pathway[] paths;
     public Collider2D walkableAreaCollider;
@@ -31,11 +35,13 @@ public class LevelManager : MonoBehaviour
     private void Start()
     {
         currency = _initialCurrency;
+        UpdateCurrencyText();
     }
 
     public void IncreaseCurrency(int amount)
     {
         currency += amount;
+        UpdateCurrencyText();
     }
 
     public bool SpendCurrency(int amount)
@@ -43,12 +49,21 @@ public class LevelManager : MonoBehaviour
         if (currency >= amount)
         {
             currency -= amount;
+            UpdateCurrencyText();
             return true;
         }
         else
         {
             Debug.Log("Not enough currency!");
             return false;
+        }
+    }
+
+    private void UpdateCurrencyText()
+    {
+        if (_currencyText != null)
+        {
+            _currencyText.text = $"Currency: {currency}";
         }
     }
 

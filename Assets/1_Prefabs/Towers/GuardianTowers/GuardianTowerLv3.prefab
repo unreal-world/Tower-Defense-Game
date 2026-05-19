@@ -1375,7 +1375,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _nextLvUpgradeCost: 0
-  _towerCostWhenSelling: 288
+  _towerCostWhenSelling: 324
   _towerRange: 4
   _damageType: 0
   _rangeIndicator: {fileID: 2381775212077991467}
