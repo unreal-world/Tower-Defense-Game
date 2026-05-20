@@ -5,7 +5,7 @@ public class CatapultTower : RangerTower
     public override void SpawnBullet()
     {
         _isShooting = false;
-        _fireCooldown = 1f / _attackSpeed;
+        _fireCooldown = 1f / _towerDatabase.towerList[_towerIndex].attackSpeed;
 
         if (_target == null) return;
 

@@ -1014,6 +1014,8 @@ MonoBehaviour:
   _upgradeBtn: {fileID: 4509080205371607980}
   _sellBtn: {fileID: 7920020148786163304}
   _towerCanvas: {fileID: 7364708428095965978}
+  _towerDatabase: {fileID: 11400000, guid: a2db79d482d799744a2d4e38c5a633eb, type: 2}
+  _towerIndex: 4
   _flipPoint: {fileID: 6866322782631488368}
   _enemyMask:
     serializedVersion: 2
@@ -1021,11 +1023,6 @@ MonoBehaviour:
   _bulltetPrefab: {fileID: 6391462522386653761, guid: 3012f094e6dc98241ab2a43d436daf4a, type: 3}
   _firePoint: {fileID: 4537251472180772888}
   _rangerTowerAnim: {fileID: 6048151792109015015}
-  _minDamage: 24
-  _maxDamage: 29
-  _attackSpeed: 1.3
-  _critRate: 0.05
-  _critDamageMultiplier: 1.5
 --- !u!114 &6259596092442703723
 MonoBehaviour:
   m_ObjectHideFlags: 0

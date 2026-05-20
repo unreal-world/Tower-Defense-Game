@@ -44,11 +44,9 @@ public abstract class BaseTower : MonoBehaviour
 
     public virtual void SellTower()
     {
-        // Nhận lại 80% giá trị
-        int refundAmount = Mathf.FloorToInt(_towerCostWhenSelling * 0.8f);
         if (LevelManager.Instance != null)
         {
-            LevelManager.Instance.IncreaseCurrency(refundAmount);
+            LevelManager.Instance.IncreaseCurrency(_towerCostWhenSelling);
         }
 
         CloseUpgradeUI();

@@ -4,8 +4,7 @@ using UnityEngine;
 
 [Serializable]
 public class EnemyInfo
-{
-    //public int id;                     
+{                    
     public string enemyName;           
     public int currencyReward;        
     public EnemyType enemyType;        

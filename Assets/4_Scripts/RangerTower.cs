@@ -6,6 +6,10 @@ using UnityEngine.UI;
 
 public class RangerTower : BaseTower
 {
+    [Header("Tower Database")]
+    [SerializeField] protected TowerDatabase _towerDatabase;
+    [SerializeField] protected int _towerIndex = 0; // Index để lấy dữ liệu từ TowerDatabase
+    
     [Header("References")]
     [SerializeField] protected GameObject _flipPoint;
     [SerializeField] protected LayerMask _enemyMask;
@@ -13,12 +17,6 @@ public class RangerTower : BaseTower
     [SerializeField] protected Transform _firePoint;
     [SerializeField] protected RangerTowerAnim _rangerTowerAnim;
 
-    [Header("Attributes")]
-    [SerializeField] protected float _minDamage = 1f;
-    [SerializeField] protected float _maxDamage = 1f;
-    [SerializeField] protected float _attackSpeed = 1f;
-    [SerializeField] protected float _critRate = 0.05f; // 5% critical hit chance
-    [SerializeField] protected float _critDamageMultiplier = 1.5f; // Critical hits
 
     protected Transform _target;
     protected float _fireCooldown = 0f; // Start ready to fire
@@ -78,7 +76,7 @@ public class RangerTower : BaseTower
     public virtual void SpawnBullet()
     {
         _isShooting = false;
-        _fireCooldown = 1f / _attackSpeed;
+        _fireCooldown = 1f / _towerDatabase.towerList[_towerIndex].attackSpeed;
 
         if (_target == null) return;
 
@@ -141,7 +139,8 @@ public class RangerTower : BaseTower
 
     public float CalculateDamage()
     {
-        return Random.Range(_minDamage, _maxDamage) * (_critRate > 0f && Random.value < _critRate ? _critDamageMultiplier : 1f);
+        return Random.Range(_towerDatabase.towerList[_towerIndex].minDamage, _towerDatabase.towerList[_towerIndex].maxDamage)
+                * (_towerDatabase.towerList[_towerIndex].critRate > 0f && Random.value < _towerDatabase.towerList[_towerIndex].critRate ? _towerDatabase.towerList[_towerIndex].critDamage : 1f);
     }
 
 #if UNITY_EDITOR
