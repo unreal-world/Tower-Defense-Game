@@ -6,17 +6,12 @@ using UnityEngine.UI;
 
 public class RangerTower : BaseTower
 {
-    [Header("Tower Database")]
-    [SerializeField] protected TowerDatabase _towerDatabase;
-    [SerializeField] protected int _towerIndex = 0; // Index để lấy dữ liệu từ TowerDatabase
-    
     [Header("References")]
     [SerializeField] protected GameObject _flipPoint;
     [SerializeField] protected LayerMask _enemyMask;
     [SerializeField] protected GameObject _bulltetPrefab;
     [SerializeField] protected Transform _firePoint;
     [SerializeField] protected RangerTowerAnim _rangerTowerAnim;
-
 
     protected Transform _target;
     protected float _fireCooldown = 0f; // Start ready to fire
@@ -60,7 +55,7 @@ public class RangerTower : BaseTower
 
     private void FindTarget()
     {
-        RaycastHit2D[] hits = Physics2D.CircleCastAll(transform.position, _towerRange, (Vector2)transform.position, 0f, _enemyMask);
+        RaycastHit2D[] hits = Physics2D.CircleCastAll(transform.position, _towerDatabase.towerList[_towerIndex].attackRange, (Vector2)transform.position, 0f, _enemyMask);
 
         if (hits.Length > 0)
         {
@@ -92,7 +87,7 @@ public class RangerTower : BaseTower
 
     private bool CheckTargetIsInRange()
     {
-        return Vector2.Distance(transform.position, _target.position) <= _towerRange;
+        return Vector2.Distance(transform.position, _target.position) <= _towerDatabase.towerList[_towerIndex].attackRange;
     }
 
     private bool CheckTargetIsAlive()
@@ -147,7 +142,7 @@ public class RangerTower : BaseTower
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, _towerRange);
+        Gizmos.DrawWireSphere(transform.position, _towerDatabase.towerList[_towerIndex].attackRange);
     }
 #endif
 }

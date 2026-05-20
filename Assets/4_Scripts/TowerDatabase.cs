@@ -6,7 +6,11 @@ using UnityEngine;
 [Serializable]
 public class TowerInfo
 {                  
-    public string towerName;           
+    public string towerName;   
+    public int nextLvUpgradeCost;     
+    public int costWhenSelling; 
+    public float attackRange;        
+    public DamageType damageType;
     public float minDamage;     
     public float maxDamage;                
     public float attackSpeed;          
