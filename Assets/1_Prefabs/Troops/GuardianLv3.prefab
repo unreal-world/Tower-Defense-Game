@@ -267,16 +267,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d7a3733d8b591f42b1ad0761bb71df6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _minDamage: 12
-  _maxDamage: 20
-  _attackSpeed: 1.2
-  _physicalResistance: 0.1
-  _magicResistance: 0.1
-  _maxHealth: 400
-  _critRate: 0.05
-  _critDamageMultiplier: 1.5
-  _moveSpeed: 2
-  _damageType: 0
+  _troopDatabase: {fileID: 11400000, guid: e15eed3e86dfb574899afa75e412ce39, type: 2}
+  _troopIndex: 2
   _healthBarSlider: {fileID: 1987296782878204544}
   _troopAnim: {fileID: 360420502921125024}
 --- !u!114 &360420502921125024

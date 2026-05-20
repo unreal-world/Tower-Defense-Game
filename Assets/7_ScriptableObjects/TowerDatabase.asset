@@ -48,7 +48,7 @@ MonoBehaviour:
     nextLvUpgradeCost: 120
     costWhenSelling: 64
     attackRange: 3
-    damageType: 0
+    damageType: 1
     minDamage: 18
     maxDamage: 23
     attackSpeed: 1.2
@@ -58,7 +58,7 @@ MonoBehaviour:
     nextLvUpgradeCost: 160
     costWhenSelling: 160
     attackRange: 3.5
-    damageType: 0
+    damageType: 1
     minDamage: 24
     maxDamage: 29
     attackSpeed: 1.3
@@ -68,7 +68,7 @@ MonoBehaviour:
     nextLvUpgradeCost: 0
     costWhenSelling: 288
     attackRange: 4
-    damageType: 0
+    damageType: 1
     minDamage: 32
     maxDamage: 37
     attackSpeed: 1.4

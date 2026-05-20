@@ -4,8 +4,8 @@ using UnityEngine;
 
 public enum DamageType
 {
-    PhysicalDamage,
-    MagicDamage
+    Physical,
+    Magic
 }
 
 
