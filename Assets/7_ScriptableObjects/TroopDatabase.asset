@@ -29,8 +29,8 @@ MonoBehaviour:
     minDamage: 9
     maxDamage: 15
     attackSpeed: 1.1
-    physicalResistance: 0.05
-    magicResistance: 0.05
+    physicalResistance: 5
+    magicResistance: 5
     maxHealth: 280
     critRate: 0.05
     critDamage: 1.5
@@ -40,8 +40,8 @@ MonoBehaviour:
     minDamage: 12
     maxDamage: 20
     attackSpeed: 1.2
-    physicalResistance: 0.1
-    magicResistance: 0.1
+    physicalResistance: 10
+    magicResistance: 10
     maxHealth: 400
     critRate: 0.05
     critDamage: 1.5

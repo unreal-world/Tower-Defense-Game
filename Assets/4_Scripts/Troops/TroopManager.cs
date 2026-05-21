@@ -123,10 +123,23 @@ public class TroopManager : MonoBehaviour
         }
     }
 
-    public void TakeDamage(float damage)
+    public void TakeDamage(float damage, DamageType damageType)
     {
         if (IsDead)
             return;
+
+        float resistance = 0f;
+        if (damageType == DamageType.Physical)
+        {
+            resistance = _troopDatabase.troopList[_troopIndex].physicalResistance;
+        }
+        else if (damageType == DamageType.Magic)
+        {
+            resistance = _troopDatabase.troopList[_troopIndex].magicResistance;
+        }
+
+        damage = damage * (1f - (resistance / 100f));
+        if (damage < 0f) damage = 0f;
 
         _healthBarSlider.gameObject.SetActive(true);
 
@@ -169,7 +182,7 @@ public class TroopManager : MonoBehaviour
         if (!TryGetLockedEnemy(out EnemyManager enemy))
             return;
 
-        enemy.TakeDamage(CalculateDamage());
+        enemy.TakeDamage(CalculateDamage(), _troopDatabase.troopList[_troopIndex].damageType);
     }
 
     private float CalculateDamage()

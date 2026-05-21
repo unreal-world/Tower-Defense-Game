@@ -138,6 +138,11 @@ public class RangerTower : BaseTower
                 * (_towerDatabase.towerList[_towerIndex].critRate > 0f && Random.value < _towerDatabase.towerList[_towerIndex].critRate ? _towerDatabase.towerList[_towerIndex].critDamage : 1f);
     }
 
+    public DamageType GetDamageType()
+    {
+        return _towerDatabase.towerList[_towerIndex].damageType;
+    }
+
 #if UNITY_EDITOR
     private void OnDrawGizmosSelected()
     {

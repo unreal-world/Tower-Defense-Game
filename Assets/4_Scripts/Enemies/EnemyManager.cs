@@ -8,7 +8,7 @@ public class EnemyManager : MonoBehaviour
     [Header("Enemy Database")]
     [SerializeField] private EnemyDatabase _enemyDatabase;
     [SerializeField] private int _enemyIndex = 0; // Index để lấy dữ liệu từ EnemyDatabase
-    
+
     [Header("Ranges")]
     [SerializeField] private float _attackRange = 1f;
     [SerializeField] private float _detectionRange = 5f;
@@ -54,7 +54,7 @@ public class EnemyManager : MonoBehaviour
                 _playerTarget.GetComponent<TroopManager>()?.UnlockByEnemy(transform);
                 ClearAttackerFromTarget();
                 _playerTarget = null;
-                
+
                 _enemyMovement.ClearMoveTarget();
             }
         }
@@ -147,10 +147,23 @@ public class EnemyManager : MonoBehaviour
         }
     }
 
-    public void TakeDamage(float damage)
+    public void TakeDamage(float damage, DamageType damageType)
     {
         if (IsEnemyDead)
             return;
+
+        float resistance = 0f;
+        if (damageType == DamageType.Physical)
+        {
+            resistance = _enemyDatabase.enemyList[_enemyIndex].physicalResistance;
+        }
+        else if (damageType == DamageType.Magic)
+        {
+            resistance = _enemyDatabase.enemyList[_enemyIndex].magicResistance;
+        }
+
+        damage = damage * (1f - (resistance / 100f));
+        if (damage < 0f) damage = 0f;
 
         _healthBarSlider.gameObject.SetActive(true);
 
@@ -203,7 +216,7 @@ public class EnemyManager : MonoBehaviour
     }
 
     //Được call từ animation event trong Death animation clip
-     private void DestroyGameObject()
+    private void DestroyGameObject()
     {
         Destroy(gameObject);
     }
@@ -213,13 +226,8 @@ public class EnemyManager : MonoBehaviour
     {
         if (_playerTarget != null)
         {
-            _playerTarget.GetComponent<TroopManager>()?.TakeDamage(CalculateDamage());
+            _playerTarget.GetComponent<TroopManager>()?.TakeDamage(CalculateDamage(), _enemyDatabase.enemyList[_enemyIndex].damageType);
         }
-    }
-
-    private void DealDamge()
-    {
-        DealDamage();
     }
 
     private float CalculateDamage()

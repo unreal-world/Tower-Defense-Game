@@ -18,6 +18,7 @@ public class Bullet : MonoBehaviour
     private float _destroyTimer = 0f;  // Timer đợi trước khi destroy
     private bool _isDealingDamage = false;
     private float _bulletDamage = 1f;
+    private DamageType _damageType;
 
     public void SetTarget(Transform target)
     {
@@ -67,7 +68,7 @@ public class Bullet : MonoBehaviour
                 EnemyManager enemy = _target.GetComponent<EnemyManager>();
                 if (enemy != null && !enemy.IsEnemyDead)
                 {
-                    enemy.TakeDamage(_bulletDamage);
+                    enemy.TakeDamage(_bulletDamage, _damageType);
                 }
             }
 
@@ -96,7 +97,7 @@ public class Bullet : MonoBehaviour
             EnemyManager enemy = collision.gameObject.GetComponent<EnemyManager>();
             if (enemy != null)
             {
-                enemy.TakeDamage(_bulletDamage);
+                enemy.TakeDamage(_bulletDamage, _damageType);
             }
 
             // 5. Xóa đạn
@@ -107,6 +108,7 @@ public class Bullet : MonoBehaviour
     public void GetDamageFromTower(RangerTower tower)
     {
         _bulletDamage = tower.CalculateDamage();
+        _damageType = tower.GetDamageType();
     }
 }
 

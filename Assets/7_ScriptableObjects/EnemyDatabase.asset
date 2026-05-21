@@ -17,18 +17,20 @@ MonoBehaviour:
   - enemyName: Goblin
     currencyReward: 20
     enemyType: 0
+    damageType: 0
     maxHealth: 180
     minDamage: 25
     maxDamage: 40
     attackSpeed: 1
     physicalResistance: 0
-    magicResistance: 0.1
+    magicResistance: 10
   - enemyName: Horseman
     currencyReward: 30
     enemyType: 0
+    damageType: 0
     maxHealth: 280
     minDamage: 30
     maxDamage: 50
     attackSpeed: 1.2
-    physicalResistance: 0.1
+    physicalResistance: 10
     magicResistance: 0

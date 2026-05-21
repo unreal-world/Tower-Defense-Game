@@ -21,6 +21,7 @@ public class CatapultBullet : MonoBehaviour
     private float _initialDistance = 0f;
     private float _actualArcHeight = 0f;
     private bool _hasReachedTarget = false;
+    private DamageType _damageType;
 
     public void SetTarget(Transform target)
     {
@@ -94,7 +95,7 @@ public class CatapultBullet : MonoBehaviour
                 EnemyManager enemy = col.GetComponent<EnemyManager>();
                 if (enemy != null && !enemy.IsEnemyDead)
                 {
-                    enemy.TakeDamage(_bulletDamage);
+                    enemy.TakeDamage(_bulletDamage, _damageType);
                 }
             }
         }
@@ -153,6 +154,7 @@ public class CatapultBullet : MonoBehaviour
     public void GetDamageFromTower(RangerTower tower)
     {
         _bulletDamage = tower.CalculateDamage();
+        _damageType = tower.GetDamageType();
     }
 
     private void OnDrawGizmosSelected()
