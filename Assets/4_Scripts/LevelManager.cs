@@ -21,6 +21,7 @@ public class LevelManager : MonoBehaviour
     public Collider2D walkableAreaCollider;
 
     public int currency { get; private set; }
+    public bool HasWaveStarted { get; set; } = false;
 
     // --- Quản lý Enemy tấn công bất kỳ target nào (Troop, Player, v.v.) ---
     private Dictionary<Transform, EnemyManager> _targetAttackers = new Dictionary<Transform, EnemyManager>();
@@ -44,6 +45,7 @@ public class LevelManager : MonoBehaviour
             _gameOverPanel.SetActive(false);
         }
         currency = _initialCurrency;
+        HasWaveStarted = false;
         UpdateCurrencyText();
         UpdateLevelHealthText();
     }

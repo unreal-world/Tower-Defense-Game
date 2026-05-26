@@ -115,6 +115,10 @@ public class EnemySpawner : MonoBehaviour
 
     private void StartWave()
     {
+        if (LevelManager.Instance != null)
+        {
+            LevelManager.Instance.HasWaveStarted = true;
+        }
         _isWaitingForButtonClick = false;
 
         if (nextWaveButtonObj != null)

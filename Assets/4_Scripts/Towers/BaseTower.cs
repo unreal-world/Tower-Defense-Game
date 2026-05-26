@@ -45,7 +45,12 @@ public abstract class BaseTower : MonoBehaviour
     {
         if (LevelManager.Instance != null)
         {
-            LevelManager.Instance.IncreaseCurrency(_towerDatabase.towerList[_towerIndex].costWhenSelling);
+            int refundCurrency = _towerDatabase.towerList[_towerIndex].costWhenSelling;
+            if (!LevelManager.Instance.HasWaveStarted)
+            {
+                refundCurrency = refundCurrency * 100 / 80;
+            }
+            LevelManager.Instance.IncreaseCurrency(refundCurrency);
         }
 
         CloseUpgradeUI();
