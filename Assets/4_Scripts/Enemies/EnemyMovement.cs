@@ -1,9 +1,11 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class EnemyMovement : MonoBehaviour
 {
+    public static event Action<int> OnEnemyReachedEndPoint;
     [Header("References")]
     [SerializeField] private Rigidbody2D _rb;
     [SerializeField] private EnemyManager _enemyManager;
@@ -54,10 +56,7 @@ public class EnemyMovement : MonoBehaviour
 
                 if (_assignedPathway == null || _assignedPathway.waypoints == null || _pathIndex >= _assignedPathway.waypoints.Length)
                 {
-                    if (LevelManager.Instance != null)
-                    {
-                        LevelManager.Instance.DecreaseLevelHealth(1);   //Khi enemy đến điểm endPoint sẽ trừ 1 máu của level
-                    }
+                    OnEnemyReachedEndPoint?.Invoke(1); //Gọi event khi enemy đi tới endPoint
                     EnemySpawner.onEnemyDestroy.Invoke();
                     Destroy(gameObject);
                     return;

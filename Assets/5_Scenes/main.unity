@@ -6451,7 +6451,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _initialCurrency: 1000
-  _levelHealth: 20
+  _levelHealth: 1
   _currencyText: {fileID: 1978141772}
   _levelHealthText: {fileID: 1644846576}
   _gameOverPanel: {fileID: 1975942592}

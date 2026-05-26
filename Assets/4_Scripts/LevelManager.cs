@@ -37,6 +37,16 @@ public class LevelManager : MonoBehaviour
         Instance = this;
     }
 
+    private void OnEnable()
+    {
+        EnemyMovement.OnEnemyReachedEndPoint += DecreaseLevelHealth;
+    }
+
+    private void OnDisable()
+    {
+        EnemyMovement.OnEnemyReachedEndPoint -= DecreaseLevelHealth;
+    }
+
     private void Start()
     {
         Time.timeScale = 1f;
