@@ -34,13 +34,11 @@ public class EnemySpawner : MonoBehaviour
     public static UnityEvent onEnemyDestroy = new UnityEvent();
 
     private int _currentWaveIndex = 0;
-    private int _enemiesAlive = 0;
     private Coroutine _waveCountdownCoroutine;
     private bool _isWaitingForButtonClick = false;
 
     private void Awake()
     {
-        onEnemyDestroy.AddListener(EnemyDestroyed);
         if (nextWaveButton != null)
         {
             nextWaveButton.onClick.AddListener(OnNextWaveButtonClicked);
@@ -57,12 +55,6 @@ public class EnemySpawner : MonoBehaviour
         {
             StartNextWaveCountdown();
         }
-    }
-
-    private void EnemyDestroyed()
-    {
-        _enemiesAlive--;
-        if (_enemiesAlive < 0) _enemiesAlive = 0;
     }
 
     private void StartNextWaveCountdown()
@@ -178,7 +170,6 @@ public class EnemySpawner : MonoBehaviour
         for (int i = 0; i < config.quantity; i++)
         {
             SpawnEnemy(config.enemyPrefab, config.pathIndex);
-            _enemiesAlive++;
             yield return new WaitForSeconds(config.spawnInterval);
         }
 

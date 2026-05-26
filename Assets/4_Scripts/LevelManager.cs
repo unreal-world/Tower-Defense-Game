@@ -4,14 +4,18 @@ using TMPro;
 using UnityEngine;
 
 
-
 public class LevelManager : MonoBehaviour
 {
     public static LevelManager Instance;
 
     [Header("Level Settings")]
     [SerializeField] private int _initialCurrency = 1000;
+    [SerializeField] private int _levelHealth = 20;
+
+    [Header("UI")]
     [SerializeField] private TextMeshProUGUI _currencyText;
+    [SerializeField] private TextMeshProUGUI _levelHealthText;
+    [SerializeField] private GameObject _gameOverPanel;
 
     public Pathway[] paths;
     public Collider2D walkableAreaCollider;
@@ -34,8 +38,14 @@ public class LevelManager : MonoBehaviour
 
     private void Start()
     {
+        Time.timeScale = 1f;
+        if (_gameOverPanel != null)
+        {
+            _gameOverPanel.SetActive(false);
+        }
         currency = _initialCurrency;
         UpdateCurrencyText();
+        UpdateLevelHealthText();
     }
 
     public void IncreaseCurrency(int amount)
@@ -65,6 +75,37 @@ public class LevelManager : MonoBehaviour
         {
             _currencyText.text = $"Currency: {currency}";
         }
+    }
+
+    private void UpdateLevelHealthText()
+    {
+        if (_levelHealthText != null)
+        {
+            _levelHealthText.text = $"Level Health: {_levelHealth}";
+        }
+    }
+
+    public void DecreaseLevelHealth(int amount)
+    {
+        _levelHealth -= amount;
+        if (_levelHealth < 0) _levelHealth = 0;
+
+        UpdateLevelHealthText();
+
+        if (_levelHealth <= 0)
+        {
+            GameOver();
+        }
+    }
+
+    private void GameOver()
+    {
+        Time.timeScale = 0f;
+        if (_gameOverPanel != null)
+        {
+            _gameOverPanel.SetActive(true);
+        }
+        Debug.Log("Game Over!");
     }
 
     /// Hủy đăng ký Enemy đang tấn công target

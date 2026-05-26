@@ -54,6 +54,10 @@ public class EnemyMovement : MonoBehaviour
 
                 if (_assignedPathway == null || _assignedPathway.waypoints == null || _pathIndex >= _assignedPathway.waypoints.Length)
                 {
+                    if (LevelManager.Instance != null)
+                    {
+                        LevelManager.Instance.DecreaseLevelHealth(1);   //Khi enemy đến điểm endPoint sẽ trừ 1 máu của level
+                    }
                     EnemySpawner.onEnemyDestroy.Invoke();
                     Destroy(gameObject);
                     return;
