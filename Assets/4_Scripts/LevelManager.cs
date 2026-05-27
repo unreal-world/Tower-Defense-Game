@@ -1,21 +1,20 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
-
 
 public class LevelManager : MonoBehaviour
 {
     public static LevelManager Instance;
 
+    // Events for UI observers
+    public static event Action<int> OnCurrencyChanged;
+    public static event Action<int> OnHealthChanged;
+    public static event Action OnGameOver;
+
     [Header("Level Settings")]
     [SerializeField] private int _initialCurrency = 1000;
     [SerializeField] private int _levelHealth = 20;
-
-    [Header("UI")]
-    [SerializeField] private TextMeshProUGUI _currencyText;
-    [SerializeField] private TextMeshProUGUI _levelHealthText;
-    [SerializeField] private GameObject _gameOverPanel;
 
     public Pathway[] paths;
     public Collider2D walkableAreaCollider;
@@ -50,20 +49,17 @@ public class LevelManager : MonoBehaviour
     private void Start()
     {
         Time.timeScale = 1f;
-        if (_gameOverPanel != null)
-        {
-            _gameOverPanel.SetActive(false);
-        }
         currency = _initialCurrency;
         HasWaveStarted = false;
-        UpdateCurrencyText();
-        UpdateLevelHealthText();
+        
+        OnCurrencyChanged?.Invoke(currency);
+        OnHealthChanged?.Invoke(_levelHealth);
     }
 
     public void IncreaseCurrency(int amount)
     {
         currency += amount;
-        UpdateCurrencyText();
+        OnCurrencyChanged?.Invoke(currency);
     }
 
     public bool SpendCurrency(int amount)
@@ -71,7 +67,7 @@ public class LevelManager : MonoBehaviour
         if (currency >= amount)
         {
             currency -= amount;
-            UpdateCurrencyText();
+            OnCurrencyChanged?.Invoke(currency);
             return true;
         }
         else
@@ -81,28 +77,12 @@ public class LevelManager : MonoBehaviour
         }
     }
 
-    private void UpdateCurrencyText()
-    {
-        if (_currencyText != null)
-        {
-            _currencyText.text = $"Currency: {currency}";
-        }
-    }
-
-    private void UpdateLevelHealthText()
-    {
-        if (_levelHealthText != null)
-        {
-            _levelHealthText.text = $"Level Health: {_levelHealth}";
-        }
-    }
-
     public void DecreaseLevelHealth(int amount)
     {
         _levelHealth -= amount;
         if (_levelHealth < 0) _levelHealth = 0;
 
-        UpdateLevelHealthText();
+        OnHealthChanged?.Invoke(_levelHealth);
 
         if (_levelHealth <= 0)
         {
@@ -113,10 +93,7 @@ public class LevelManager : MonoBehaviour
     private void GameOver()
     {
         Time.timeScale = 0f;
-        if (_gameOverPanel != null)
-        {
-            _gameOverPanel.SetActive(true);
-        }
+        OnGameOver?.Invoke();
         Debug.Log("Game Over!");
     }
 
