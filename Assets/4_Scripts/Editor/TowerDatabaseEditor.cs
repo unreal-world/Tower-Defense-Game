@@ -8,5 +8,5 @@ public class TowerDatabaseEditor : GoogleSheetDatabaseEditor<TowerDatabase, Towe
     protected override void ClearList(TowerDatabase db) => db.towerList.Clear();
     protected override void AddItem(TowerDatabase db, TowerInfo item) => db.towerList.Add(item);
     protected override int GetListCount(TowerDatabase db) => db.towerList.Count;
-    protected override string GetDataTypeName() => "tháp";
+    protected override string GetDataTypeName() => "tower";
 }

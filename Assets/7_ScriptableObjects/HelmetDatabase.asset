@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab8ceaa167f49fb488f6a286c770b29a, type: 3}
+  m_Name: HelmetDatabase
+  m_EditorClassIdentifier: 
+  sheetUrl: https://docs.google.com/spreadsheets/d/e/2PACX-1vRNV8IqqNLM5UOTdVH22B6YAEt7Qq8YkVwi-b1e_pimXCxZesX4QgRjB4v0OC3E7WlgpKPkZ3DCAdiA/pub?gid=387882364&single=true&output=csv
+  helmetList:
+  - id: helmet01
+    itemName: IronHelmet
+    itemType: 1
+    description: test
+    maxHealth: 10
+  - id: helmet02
+    itemName: SilverHelmet
+    itemType: 1
+    description: test
+    maxHealth: 20

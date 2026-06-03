@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0debfc973ab49347a21de32fa139941, type: 3}
+  m_Name: WeaponDatabase
+  m_EditorClassIdentifier: 
+  sheetUrl: https://docs.google.com/spreadsheets/d/e/2PACX-1vRNV8IqqNLM5UOTdVH22B6YAEt7Qq8YkVwi-b1e_pimXCxZesX4QgRjB4v0OC3E7WlgpKPkZ3DCAdiA/pub?gid=715963646&single=true&output=csv
+  weaponList:
+  - id: weapon01
+    itemName: IronSword
+    itemType: 0
+    description: test
+    minDamage: 5
+    maxDamage: 10
+    attackSpeed: 0.1
+  - id: weapon02
+    itemName: SilverSword
+    itemType: 0
+    description: test
+    minDamage: 5
+    maxDamage: 10
+    attackSpeed: 0.1

@@ -8,5 +8,5 @@ public class TroopDatabaseEditor : GoogleSheetDatabaseEditor<TroopDatabase, Troo
     protected override void ClearList(TroopDatabase db) => db.troopList.Clear();
     protected override void AddItem(TroopDatabase db, TroopInfo item) => db.troopList.Add(item);
     protected override int GetListCount(TroopDatabase db) => db.troopList.Count;
-    protected override string GetDataTypeName() => "lính";
+    protected override string GetDataTypeName() => "troop";
 }

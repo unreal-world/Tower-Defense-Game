@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0506f53dce4c56429fde269c71a0120, type: 3}
+  m_Name: AmuletDatabase
+  m_EditorClassIdentifier: 
+  sheetUrl: https://docs.google.com/spreadsheets/d/e/2PACX-1vRNV8IqqNLM5UOTdVH22B6YAEt7Qq8YkVwi-b1e_pimXCxZesX4QgRjB4v0OC3E7WlgpKPkZ3DCAdiA/pub?gid=324776061&single=true&output=csv
+  amuletList:
+  - id: amulet01
+    itemName: IronAmulet
+    itemType: 6
+    description: test
+    critDamage: 10
+  - id: amulet02
+    itemName: SilverAmulet
+    itemType: 6
+    description: test
+    critDamage: 10

@@ -8,5 +8,5 @@ public class EnemyDatabaseEditor : GoogleSheetDatabaseEditor<EnemyDatabase, Enem
     protected override void ClearList(EnemyDatabase db) => db.enemyList.Clear();
     protected override void AddItem(EnemyDatabase db, EnemyInfo item) => db.enemyList.Add(item);
     protected override int GetListCount(EnemyDatabase db) => db.enemyList.Count;
-    protected override string GetDataTypeName() => "quái vật";
+    protected override string GetDataTypeName() => "enemy";
 }
