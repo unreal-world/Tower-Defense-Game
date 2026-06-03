@@ -25,6 +25,7 @@ public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
     public void OnEndDrag(PointerEventData eventData)
     {
         transform.SetParent(originalParent);
+        transform.localPosition = Vector3.zero; // Snap về tâm của slot mới/cũ
         image.raycastTarget = true;
     }
 

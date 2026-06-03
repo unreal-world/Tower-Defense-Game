@@ -12,20 +12,19 @@ public class InventorySlot : MonoBehaviour, IDropHandler
 
         if (draggableItem != null)
         {
-            if (transform.childCount > 0)
-            {
-                // Swap: Move the current item in the slot to the dragged item's original parent
-                Transform currentItem = transform.GetChild(0);
-                DraggableItem currentDraggable = currentItem.GetComponent<DraggableItem>();
+            // Tìm item có khả năng kéo thả đang tồn tại trong slot này (bỏ qua placeholder Image)
+            DraggableItem currentDraggable = GetComponentInChildren<DraggableItem>();
 
-                if (currentDraggable != null)
-                {
-                    currentItem.SetParent(draggableItem.originalParent);
-                    currentDraggable.originalParent = draggableItem.originalParent;
-                }
+            if (currentDraggable != null)
+            {
+                // Swap: Di chuyển item hiện tại sang parent cũ của item đang được kéo
+                Transform currentItem = currentDraggable.transform;
+                currentItem.SetParent(draggableItem.originalParent);
+                currentDraggable.originalParent = draggableItem.originalParent;
+                currentItem.localPosition = Vector3.zero; // Snap item bị swap về tâm slot mới
             }
 
-            // Set the dragged item's original parent to this slot
+            // Set parent gốc của item đang kéo về slot này
             draggableItem.originalParent = transform;
         }
     }
