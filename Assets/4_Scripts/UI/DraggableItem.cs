@@ -6,7 +6,13 @@ using UnityEngine.EventSystems;
 
 public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
-    public Image image;
+    [SerializeField] private ItemType itemType;
+    [SerializeField] private Image image;
+
+    public ItemType ItemType => itemType;
+
+    public static event System.Action<ItemType> OnItemDragStart;
+    public static event System.Action OnItemDragEnd;
 
     [HideInInspector] public Transform originalParent;
     public void OnBeginDrag(PointerEventData eventData)
@@ -15,6 +21,7 @@ public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
         transform.SetParent(transform.root);
         transform.SetAsLastSibling();
         image.raycastTarget = false;
+        OnItemDragStart?.Invoke(itemType);
     }
 
     public void OnDrag(PointerEventData eventData)
@@ -27,6 +34,7 @@ public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
         transform.SetParent(originalParent);
         transform.localPosition = Vector3.zero; // Snap về tâm của slot mới/cũ
         image.raycastTarget = true;
+        OnItemDragEnd?.Invoke();
     }
 
 }
