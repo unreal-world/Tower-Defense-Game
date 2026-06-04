@@ -1908,7 +1908,7 @@ GameObject:
   - component: {fileID: 421862637}
   - component: {fileID: 421862636}
   m_Layer: 5
-  m_Name: TestBtn
+  m_Name: TestSpawnItemBtn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1931,8 +1931,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 100, y: -122}
-  m_SizeDelta: {x: 160, y: 30}
+  m_AnchoredPosition: {x: 100, y: -131.56482}
+  m_SizeDelta: {x: 160, y: 75}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &421862636
 MonoBehaviour:
@@ -5888,7 +5888,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Test
+  m_text: Test Spawn Item
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -7007,11 +7007,6 @@ MonoBehaviour:
   _panelType: 1
   _currencyText: {fileID: 1978141772}
   _levelHealthText: {fileID: 1644846576}
-  _testBtn: {fileID: 421862636}
-  _itemZone: {fileID: 575278609}
-  _itemPrefabs:
-  - {fileID: 6531690687944016175, guid: 19ad11f2cfa0eb34787e4be9b2b94364, type: 3}
-  - {fileID: 6531690687944016175, guid: 774d16f14e5774a4dab3d87161eff202, type: 3}
 --- !u!114 &1067104728
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8020,6 +8015,7 @@ GameObject:
   - component: {fileID: 1395714769}
   - component: {fileID: 1395714770}
   - component: {fileID: 1395714771}
+  - component: {fileID: 1395714772}
   m_Layer: 0
   m_Name: ===GameManager===
   m_TagString: Untagged
@@ -8137,6 +8133,23 @@ MonoBehaviour:
   - {fileID: 1841542928}
   - {fileID: 1975942596}
   _openEquipmentBtn: {fileID: 714810075}
+--- !u!114 &1395714772
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1395714766}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb9410e2dfbd19e4cbd30adb905f18fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _testBtn: {fileID: 421862636}
+  _itemZone: {fileID: 575278609}
+  _itemPrefabs:
+  - {fileID: 6531690687944016175, guid: 19ad11f2cfa0eb34787e4be9b2b94364, type: 3}
+  - {fileID: 6531690687944016175, guid: 774d16f14e5774a4dab3d87161eff202, type: 3}
 --- !u!1001 &1411853120
 PrefabInstance:
   m_ObjectHideFlags: 0
