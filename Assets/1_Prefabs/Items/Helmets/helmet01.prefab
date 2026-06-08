@@ -90,4 +90,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemType: 1
   image: {fileID: 6621577829617453286}
+  _database: {fileID: 11400000, guid: dadcb09473284f646a2a5d6f59105e25, type: 2}
+  _itemIndex: 0
   originalParent: {fileID: 0}

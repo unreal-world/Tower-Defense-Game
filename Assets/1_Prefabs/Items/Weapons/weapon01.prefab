@@ -88,5 +88,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2f7155c18c6f524d8a0989f5ebcfcf5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  itemType: 0
   image: {fileID: 6621577829617453286}
+  _database: {fileID: 11400000, guid: e8c89cb437c475c4db387d3ce1f56230, type: 2}
+  _itemIndex: 0
   originalParent: {fileID: 0}
