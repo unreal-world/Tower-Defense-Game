@@ -9,6 +9,16 @@ public class EnemyManager : MonoBehaviour
     [SerializeField] private EnemyDatabase _enemyDatabase;
     [SerializeField] private int _enemyIndex = 0; // Index để lấy dữ liệu từ EnemyDatabase
 
+    protected virtual EnemyInfo Stats
+    {
+        get
+        {
+            if (_enemyDatabase == null || _enemyIndex < 0 || _enemyIndex >= _enemyDatabase.enemyList.Count)
+                return null;
+            return _enemyDatabase.enemyList[_enemyIndex];
+        }
+    }
+
     [Header("Ranges")]
     [SerializeField] private float _attackRange = 1f;
     [SerializeField] private float _detectionRange = 5f;
@@ -31,9 +41,9 @@ public class EnemyManager : MonoBehaviour
 
     private void Start()
     {
-        _currentHealth = _enemyDatabase.enemyList[_enemyIndex].maxHealth;
+        _currentHealth = Stats.maxHealth;
         _healthBarSlider.value = 1f;
-        _attackCooldown = 1f / _enemyDatabase.enemyList[_enemyIndex].attackSpeed;
+        _attackCooldown = 1f / Stats.attackSpeed;
 
         _healthBarSlider.gameObject.SetActive(false);
     }
@@ -155,11 +165,11 @@ public class EnemyManager : MonoBehaviour
         float resistance = 0f;
         if (damageType == DamageType.Physical)
         {
-            resistance = _enemyDatabase.enemyList[_enemyIndex].physicalResistance;
+            resistance = Stats.physicalResistance;
         }
         else if (damageType == DamageType.Magic)
         {
-            resistance = _enemyDatabase.enemyList[_enemyIndex].magicResistance;
+            resistance = Stats.magicResistance;
         }
 
         damage = damage * (1f - (resistance / 100f));
@@ -168,7 +178,7 @@ public class EnemyManager : MonoBehaviour
         _healthBarSlider.gameObject.SetActive(true);
 
         _currentHealth -= damage;
-        _healthBarSlider.value = _currentHealth / _enemyDatabase.enemyList[_enemyIndex].maxHealth;
+        _healthBarSlider.value = _currentHealth / Stats.maxHealth;
         if (_currentHealth <= 0f && !IsEnemyDead)
         {
             _playerTarget?.GetComponent<TroopManager>()?.UnlockByEnemy(transform);
@@ -176,7 +186,7 @@ public class EnemyManager : MonoBehaviour
             _enemyMovement.UpdateSpeed(0f);
             this.gameObject.GetComponent<Collider2D>().enabled = false;  // Vô hiệu hóa collider để tránh va chạm thêm
             EnemySpawner.onEnemyDestroy.Invoke();
-            LevelManager.Instance.IncreaseCurrency(_enemyDatabase.enemyList[_enemyIndex].currencyReward);
+            LevelManager.Instance.IncreaseCurrency(Stats.currencyReward);
             IsEnemyDead = true;
             _healthBarSlider.gameObject.SetActive(false);
             _enemyAnim.PlayDeathAnimation();
@@ -226,19 +236,19 @@ public class EnemyManager : MonoBehaviour
     {
         if (_playerTarget != null)
         {
-            _playerTarget.GetComponent<TroopManager>()?.TakeDamage(CalculateDamage(), _enemyDatabase.enemyList[_enemyIndex].damageType);
+            _playerTarget.GetComponent<TroopManager>()?.TakeDamage(CalculateDamage(), Stats.damageType);
         }
     }
 
     private float CalculateDamage()
     {
-        return Random.Range(_enemyDatabase.enemyList[_enemyIndex].minDamage, _enemyDatabase.enemyList[_enemyIndex].maxDamage);
+        return Random.Range(Stats.minDamage, Stats.maxDamage);
     }
 
     private void Attack()
     {
         _enemyAnim.PlayAttackAnimation();
-        _attackCooldown = 1f / _enemyDatabase.enemyList[_enemyIndex].attackSpeed;
+        _attackCooldown = 1f / Stats.attackSpeed;
     }
 
     private bool CheckTargetIsInDetectionRange()
