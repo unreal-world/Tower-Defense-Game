@@ -7,6 +7,16 @@ public class TroopManager : MonoBehaviour
     [SerializeField] private TroopDatabase _troopDatabase;
     [SerializeField] private int _troopIndex = 0; // Chỉ số để xác định loại lính nào trong database này
 
+    protected virtual TroopInfo Stats
+    {
+        get
+        {
+            if (_troopDatabase == null || _troopIndex < 0 || _troopIndex >= _troopDatabase.troopList.Count)
+                return null;
+            return _troopDatabase.troopList[_troopIndex];
+        }
+    }
+
     [Header("References")]
     [SerializeField] private Slider _healthBarSlider;
     [SerializeField] private TroopAnim _troopAnim;
@@ -33,7 +43,7 @@ public class TroopManager : MonoBehaviour
     {
         if (!_isHealthInitialized)
         {
-            _currentHealth = _troopDatabase.troopList[_troopIndex].maxHealth;
+            _currentHealth = Stats.maxHealth;
             if (_healthBarSlider != null)
             {
                 _healthBarSlider.value = 1f;
@@ -41,21 +51,21 @@ public class TroopManager : MonoBehaviour
             }
         }
 
-        _attackCooldown = 1f / _troopDatabase.troopList[_troopIndex].attackSpeed;
+        _attackCooldown = 1f / Stats.attackSpeed;
         _troopCollider = GetComponent<Collider2D>();
     }
 
-    public float HealthPercentage => _troopDatabase.troopList[_troopIndex].maxHealth > 0 ? _currentHealth / _troopDatabase.troopList[_troopIndex].maxHealth : 1f;
+    public float HealthPercentage => Stats.maxHealth > 0 ? _currentHealth / Stats.maxHealth : 1f;
 
     public void SetHealthPercentage(float percentage)
     {
-        _currentHealth = _troopDatabase.troopList[_troopIndex].maxHealth * percentage;
+        _currentHealth = Stats.maxHealth * percentage;
         _isHealthInitialized = true;
 
         if (_healthBarSlider != null)
         {
             _healthBarSlider.value = percentage;
-            _healthBarSlider.gameObject.SetActive(_currentHealth < _troopDatabase.troopList[_troopIndex].maxHealth);
+            _healthBarSlider.gameObject.SetActive(_currentHealth < Stats.maxHealth);
         }
     }
 
@@ -131,11 +141,11 @@ public class TroopManager : MonoBehaviour
         float resistance = 0f;
         if (damageType == DamageType.Physical)
         {
-            resistance = _troopDatabase.troopList[_troopIndex].physicalResistance;
+            resistance = Stats.physicalResistance;
         }
         else if (damageType == DamageType.Magic)
         {
-            resistance = _troopDatabase.troopList[_troopIndex].magicResistance;
+            resistance = Stats.magicResistance;
         }
 
         damage = damage * (1f - (resistance / 100f));
@@ -144,7 +154,7 @@ public class TroopManager : MonoBehaviour
         _healthBarSlider.gameObject.SetActive(true);
 
         _currentHealth -= damage;
-        _healthBarSlider.value = _currentHealth / _troopDatabase.troopList[_troopIndex].maxHealth;
+        _healthBarSlider.value = _currentHealth / Stats.maxHealth;
         if (_currentHealth <= 0f)
         {
             this.gameObject.GetComponent<Collider2D>().enabled = false;  // Vô hiệu hóa collider để tránh va chạm thêm
@@ -166,7 +176,7 @@ public class TroopManager : MonoBehaviour
             return;
 
         _troopAnim.PlayAttackAnimation();
-        _attackCooldown = 1f / _troopDatabase.troopList[_troopIndex].attackSpeed;
+        _attackCooldown = 1f / Stats.attackSpeed;
     }
 
     //Được call từ animation event trong Death animation clip
@@ -182,13 +192,13 @@ public class TroopManager : MonoBehaviour
         if (!TryGetLockedEnemy(out EnemyManager enemy))
             return;
 
-        enemy.TakeDamage(CalculateDamage(), _troopDatabase.troopList[_troopIndex].damageType);
+        enemy.TakeDamage(CalculateDamage(), Stats.damageType);
     }
 
     private float CalculateDamage()
     {
-        return Random.Range(_troopDatabase.troopList[_troopIndex].minDamage, _troopDatabase.troopList[_troopIndex].maxDamage) 
-        * (_troopDatabase.troopList[_troopIndex].critRate > 0f && Random.value < _troopDatabase.troopList[_troopIndex].critRate ? _troopDatabase.troopList[_troopIndex].critDamage : 1f);
+        return Random.Range(Stats.minDamage, Stats.maxDamage)
+        * (Stats.critRate > 0f && Random.value < Stats.critRate ? Stats.critDamage : 1f);
     }
     public void LockByEnemy(Transform enemyTarget)
     {
@@ -275,7 +285,7 @@ public class TroopManager : MonoBehaviour
 
         Vector3 targetPosition = _enemyTarget.position;
         targetPosition.z = transform.position.z;
-        transform.position = Vector3.MoveTowards(transform.position, targetPosition, _troopDatabase.troopList[_troopIndex].moveSpeed * Time.deltaTime);
+        transform.position = Vector3.MoveTowards(transform.position, targetPosition, Stats.moveSpeed * Time.deltaTime);
     }
 
     private void SetMovementAnimationState(bool isMoving)
@@ -329,7 +339,7 @@ public class TroopManager : MonoBehaviour
                 _troopAnim.UpdateAnimationDirection(direction);
             }
 
-            transform.position = Vector3.MoveTowards(transform.position, currentTarget, _troopDatabase.troopList[_troopIndex].moveSpeed * Time.deltaTime);
+            transform.position = Vector3.MoveTowards(transform.position, currentTarget, Stats.moveSpeed * Time.deltaTime);
         }
         else
         {
