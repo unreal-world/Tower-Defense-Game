@@ -38,6 +38,8 @@ public class TroopManager : MonoBehaviour
     public bool IsDead { get; private set; } = false;
     public bool IsReadyForCombat => _hasReachedFirstRallyPoint || !_rallyPoint.HasValue;
 
+    public TroopInfo ActiveStats => Stats;
+
 
     private void Start()
     {
