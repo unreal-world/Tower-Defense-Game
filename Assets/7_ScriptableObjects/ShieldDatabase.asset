@@ -24,3 +24,13 @@ MonoBehaviour:
     itemType: 3
     description: test
     physicalResistance: 5
+  - id: shield03
+    itemName: GoldenShield
+    itemType: 3
+    description: test
+    physicalResistance: 5
+  - id: shield04
+    itemName: PlatinumShield
+    itemType: 3
+    description: test
+    physicalResistance: 5

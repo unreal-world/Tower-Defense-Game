@@ -24,3 +24,13 @@ MonoBehaviour:
     itemType: 6
     description: test
     critDamage: 10
+  - id: amulet03
+    itemName: GoldenAmulet
+    itemType: 6
+    description: test
+    critDamage: 10
+  - id: amulet04
+    itemName: PlatinumAmulet
+    itemType: 6
+    description: test
+    critDamage: 10

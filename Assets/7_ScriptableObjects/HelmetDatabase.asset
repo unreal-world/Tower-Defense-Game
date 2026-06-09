@@ -24,3 +24,13 @@ MonoBehaviour:
     itemType: 1
     description: test
     maxHealth: 20
+  - id: helmet03
+    itemName: GoldenHelmet
+    itemType: 1
+    description: test
+    maxHealth: 30
+  - id: helmet04
+    itemName: PlatinumHelmet
+    itemType: 1
+    description: test
+    maxHealth: 40

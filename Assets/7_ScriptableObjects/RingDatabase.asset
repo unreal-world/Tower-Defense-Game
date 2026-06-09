@@ -24,3 +24,13 @@ MonoBehaviour:
     itemType: 5
     description: test
     critRate: 5
+  - id: ring03
+    itemName: GoldenRing
+    itemType: 5
+    description: test
+    critRate: 5
+  - id: ring04
+    itemName: PlatinumRing
+    itemType: 5
+    description: test
+    critRate: 5

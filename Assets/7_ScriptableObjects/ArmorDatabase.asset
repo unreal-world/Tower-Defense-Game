@@ -24,3 +24,13 @@ MonoBehaviour:
     itemType: 2
     description: test
     magicResistance: 5
+  - id: armor03
+    itemName: GoldenArmor
+    itemType: 2
+    description: test
+    magicResistance: 5
+  - id: armor04
+    itemName: PlatinumArmor
+    itemType: 2
+    description: test
+    magicResistance: 5

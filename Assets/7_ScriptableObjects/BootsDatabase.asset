@@ -24,3 +24,13 @@ MonoBehaviour:
     itemType: 4
     description: test
     moveSpeed: 0.1
+  - id: boots03
+    itemName: GoldenBoots
+    itemType: 4
+    description: test
+    moveSpeed: 0.1
+  - id: boots04
+    itemName: PlatinumBoots
+    itemType: 4
+    description: test
+    moveSpeed: 0.1

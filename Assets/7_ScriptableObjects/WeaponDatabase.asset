@@ -15,14 +15,28 @@ MonoBehaviour:
   sheetUrl: https://docs.google.com/spreadsheets/d/e/2PACX-1vRNV8IqqNLM5UOTdVH22B6YAEt7Qq8YkVwi-b1e_pimXCxZesX4QgRjB4v0OC3E7WlgpKPkZ3DCAdiA/pub?gid=715963646&single=true&output=csv
   weaponList:
   - id: weapon01
-    itemName: IronSword
+    itemName: IronWeapon
     itemType: 0
     description: test
     minDamage: 5
     maxDamage: 10
     attackSpeed: 0.1
   - id: weapon02
-    itemName: SilverSword
+    itemName: SilverWeapon
+    itemType: 0
+    description: test
+    minDamage: 5
+    maxDamage: 10
+    attackSpeed: 0.1
+  - id: weapon03
+    itemName: GoldenWeapon
+    itemType: 0
+    description: test
+    minDamage: 5
+    maxDamage: 10
+    attackSpeed: 0.1
+  - id: weapon04
+    itemName: PlatinumWeapon
     itemType: 0
     description: test
     minDamage: 5
