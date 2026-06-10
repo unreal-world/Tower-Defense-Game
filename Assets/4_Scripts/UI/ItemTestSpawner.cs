@@ -22,24 +22,22 @@ public class ItemTestSpawner : MonoBehaviour
     {
         if (_itemZone == null)
         {
-            Debug.LogError("ItemZone Transform is not assigned!");
             return;
         }
 
         if (_itemPrefabs == null || _itemPrefabs.Count == 0)
         {
-            Debug.LogError("No item prefabs configured!");
             return;
         }
 
-        // Tìm tất cả các InventorySlot con của ItemZone
-        InventorySlot[] slots = _itemZone.GetComponentsInChildren<InventorySlot>();
-        
+        // Tìm tất cả các InventorySlot con của ItemZone (kể cả khi slot đang bị deactive)
+        InventorySlot[] slots = _itemZone.GetComponentsInChildren<InventorySlot>(true);
+
         InventorySlot emptySlot = null;
         foreach (var slot in slots)
         {
-            // Kiểm tra xem slot này đã chứa DraggableItem nào chưa
-            if (slot.GetComponentInChildren<DraggableItem>() == null)
+            // Kiểm tra xem slot này đã chứa DraggableItem nào chưa (tìm cả các item đang deactive)
+            if (slot.GetComponentInChildren<DraggableItem>(true) == null)
             {
                 emptySlot = slot;
                 break;
@@ -54,8 +52,9 @@ public class ItemTestSpawner : MonoBehaviour
 
             if (randomPrefab != null)
             {
-                GameObject spawnedItem = Instantiate(randomPrefab, emptySlot.transform);
-                
+                // Sử dụng overload Instantiate(prefab, parent, instantiateInWorldSpace: false) để giữ UI scale/anchors chuẩn xác
+                GameObject spawnedItem = Instantiate(randomPrefab, emptySlot.transform, false);
+
                 // Cấu hình để item tự động co giãn vừa khít với kích thước của slot
                 RectTransform rectTransform = spawnedItem.GetComponent<RectTransform>();
                 if (rectTransform != null)
@@ -65,10 +64,10 @@ public class ItemTestSpawner : MonoBehaviour
                     rectTransform.sizeDelta = Vector2.zero;
                     rectTransform.anchoredPosition = Vector2.zero;
                 }
-                
+
                 spawnedItem.transform.localPosition = Vector3.zero;
                 spawnedItem.transform.localScale = Vector3.one;
-                
+
                 // Đảm bảo originalParent của item kéo thả được gán đúng về slot mới tạo
                 DraggableItem draggable = spawnedItem.GetComponent<DraggableItem>();
                 if (draggable != null)
@@ -76,10 +75,6 @@ public class ItemTestSpawner : MonoBehaviour
                     draggable.originalParent = emptySlot.transform;
                 }
             }
-        }
-        else
-        {
-            Debug.LogWarning("Không còn slot trống nào trong ItemZone!");
         }
     }
 }

@@ -21,7 +21,7 @@ MonoBehaviour:
     physicalResistance: 15
     magicResistance: 5
     maxHealth: 1200
-    critRate: 0.05
-    critDamage: 1.5
+    critRate: 5
+    critDamage: 150
     moveSpeed: 1.25
     damageType: 0

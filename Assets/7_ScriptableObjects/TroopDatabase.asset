@@ -21,8 +21,8 @@ MonoBehaviour:
     physicalResistance: 0
     magicResistance: 0
     maxHealth: 200
-    critRate: 0.05
-    critDamage: 1.5
+    critRate: 5
+    critDamage: 150
     moveSpeed: 2
     damageType: 0
   - troopName: GuardianLv2
@@ -32,8 +32,8 @@ MonoBehaviour:
     physicalResistance: 5
     magicResistance: 5
     maxHealth: 280
-    critRate: 0.05
-    critDamage: 1.5
+    critRate: 5
+    critDamage: 150
     moveSpeed: 2
     damageType: 0
   - troopName: GuardianLv3
@@ -43,7 +43,7 @@ MonoBehaviour:
     physicalResistance: 10
     magicResistance: 10
     maxHealth: 400
-    critRate: 0.05
-    critDamage: 1.5
+    critRate: 5
+    critDamage: 150
     moveSpeed: 2
     damageType: 0

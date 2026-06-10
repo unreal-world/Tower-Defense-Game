@@ -37,8 +37,8 @@ public class HeroStatsUI : MonoBehaviour
             if (_moveSpeedText != null) _moveSpeedText.text = $"Move Speed: {stats.moveSpeed}";
             if (_physicalResistanceText != null) _physicalResistanceText.text = $"Physical Resistance: {stats.physicalResistance}%";
             if (_magicResistanceText != null) _magicResistanceText.text = $"Magic Resistance: {stats.magicResistance}%";
-            if (_critRateText != null) _critRateText.text = $"Crit Rate: {stats.critRate * 100f:F0}%";
-            if (_critDamageText != null) _critDamageText.text = $"Crit Damage: {stats.critDamage * 100:F0}%";
+            if (_critRateText != null) _critRateText.text = $"Crit Rate: {stats.critRate:F0}%";
+            if (_critDamageText != null) _critDamageText.text = $"Crit Damage: {stats.critDamage:F0}%";
         }
     }
 }

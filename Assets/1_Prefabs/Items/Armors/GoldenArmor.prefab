@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6249693861222597813}
   - component: {fileID: 6621577829617453286}
   - component: {fileID: 2179730344628564781}
+  - component: {fileID: 8669719633081322659}
   m_Layer: 5
   m_Name: GoldenArmor
   m_TagString: Untagged
@@ -93,3 +94,19 @@ MonoBehaviour:
   _database: {fileID: 11400000, guid: e143a150f7b3ef2428f6e3f26427d9f3, type: 2}
   _itemIndex: 2
   originalParent: {fileID: 0}
+--- !u!114 &8669719633081322659
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6531690687944016175}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bc29123d9f56ca4895df86bab992b17, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemNameText: {fileID: 0}
+  itemDescriptionText: {fileID: 0}
+  itemStatsText: {fileID: 0}
+  rectTransform: {fileID: 0}

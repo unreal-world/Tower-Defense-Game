@@ -199,8 +199,9 @@ public class TroopManager : MonoBehaviour
 
     private float CalculateDamage()
     {
+        if (Stats == null) return 0f;
         return Random.Range(Stats.minDamage, Stats.maxDamage)
-        * (Stats.critRate > 0f && Random.value < Stats.critRate ? Stats.critDamage : 1f);
+        * (Stats.critRate > 0f && Random.value < Stats.critRate / 100f ? Stats.critDamage / 100f : 1f);
     }
     public void LockByEnemy(Transform enemyTarget)
     {

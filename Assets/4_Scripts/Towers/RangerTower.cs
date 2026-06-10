@@ -55,7 +55,8 @@ public class RangerTower : BaseTower
 
     private void FindTarget()
     {
-        RaycastHit2D[] hits = Physics2D.CircleCastAll(transform.position, _towerDatabase.towerList[_towerIndex].attackRange, (Vector2)transform.position, 0f, _enemyMask);
+        if (Stats == null) return;
+        RaycastHit2D[] hits = Physics2D.CircleCastAll(transform.position, Stats.attackRange, (Vector2)transform.position, 0f, _enemyMask);
 
         if (hits.Length > 0)
         {
@@ -71,7 +72,7 @@ public class RangerTower : BaseTower
     public virtual void SpawnBullet()
     {
         _isShooting = false;
-        _fireCooldown = 1f / _towerDatabase.towerList[_towerIndex].attackSpeed;
+        _fireCooldown = 1f / (Stats != null ? Stats.attackSpeed : 1f);
 
         if (_target == null) return;
 
@@ -87,7 +88,7 @@ public class RangerTower : BaseTower
 
     private bool CheckTargetIsInRange()
     {
-        return Vector2.Distance(transform.position, _target.position) <= _towerDatabase.towerList[_towerIndex].attackRange;
+        return Stats != null && Vector2.Distance(transform.position, _target.position) <= Stats.attackRange;
     }
 
     private bool CheckTargetIsAlive()
@@ -134,20 +135,24 @@ public class RangerTower : BaseTower
 
     public float CalculateDamage()
     {
-        return Random.Range(_towerDatabase.towerList[_towerIndex].minDamage, _towerDatabase.towerList[_towerIndex].maxDamage)
-                * (_towerDatabase.towerList[_towerIndex].critRate > 0f && Random.value < _towerDatabase.towerList[_towerIndex].critRate ? _towerDatabase.towerList[_towerIndex].critDamage : 1f);
+        if (Stats == null) return 0f;
+        return Random.Range(Stats.minDamage, Stats.maxDamage)
+                * (Stats.critRate > 0f && Random.value < Stats.critRate / 100f ? Stats.critDamage / 100f : 1f);
     }
 
     public DamageType GetDamageType()
     {
-        return _towerDatabase.towerList[_towerIndex].damageType;
+        return Stats != null ? Stats.damageType : DamageType.Physical;
     }
 
 #if UNITY_EDITOR
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, _towerDatabase.towerList[_towerIndex].attackRange);
+        if (Stats != null)
+        {
+            Gizmos.DrawWireSphere(transform.position, Stats.attackRange);
+        }
     }
 #endif
 }

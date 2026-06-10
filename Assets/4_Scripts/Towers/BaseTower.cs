@@ -7,6 +7,18 @@ public abstract class BaseTower : MonoBehaviour
     [SerializeField] protected TowerDatabase _towerDatabase;
     [SerializeField] protected int _towerIndex = 0; // Index để lấy dữ liệu từ TowerDatabase
 
+    protected virtual TowerInfo Stats
+    {
+        get
+        {
+            if (_towerDatabase == null || _towerIndex < 0 || _towerIndex >= _towerDatabase.towerList.Count)
+                return null;
+            return _towerDatabase.towerList[_towerIndex];
+        }
+    }
+
+    public TowerInfo ActiveStats => Stats;
+
     [Header("Base References")]
     [SerializeField] protected GameObject _rangeIndicator;
     [SerializeField] protected Button _upgradeBtn;
@@ -25,9 +37,9 @@ public abstract class BaseTower : MonoBehaviour
     {
         _upgradeTowerManager = GetComponent<UpgradeTowerManager>();
 
-        if (_rangeIndicator != null)
+        if (_rangeIndicator != null && Stats != null)
         {
-            _rangeIndicator.transform.localScale = new Vector3(_towerDatabase.towerList[_towerIndex].attackRange * 2, _towerDatabase.towerList[_towerIndex].attackRange * 2, 1);
+            _rangeIndicator.transform.localScale = new Vector3(Stats.attackRange * 2, Stats.attackRange * 2, 1);
         }
 
         if (_upgradeBtn != null)
@@ -43,9 +55,9 @@ public abstract class BaseTower : MonoBehaviour
 
     public virtual void SellTower()
     {
-        if (LevelManager.Instance != null)
+        if (LevelManager.Instance != null && Stats != null)
         {
-            int refundCurrency = _towerDatabase.towerList[_towerIndex].costWhenSelling;
+            int refundCurrency = Stats.costWhenSelling;
             if (!LevelManager.Instance.HasWaveStarted)
             {
                 refundCurrency = refundCurrency * 100 / 80;
@@ -112,11 +124,13 @@ public abstract class BaseTower : MonoBehaviour
             return;
         }
 
-        if (LevelManager.Instance != null && LevelManager.Instance.currency < _towerDatabase.towerList[_towerIndex].nextLvUpgradeCost)
+        if (Stats == null) return;
+
+        if (LevelManager.Instance != null && LevelManager.Instance.currency < Stats.nextLvUpgradeCost)
             return;
 
         if (LevelManager.Instance != null)
-            LevelManager.Instance.SpendCurrency(_towerDatabase.towerList[_towerIndex].nextLvUpgradeCost);
+            LevelManager.Instance.SpendCurrency(Stats.nextLvUpgradeCost);
 
         CloseUpgradeUI();
         _upgradeTowerManager.UpgradeTower();

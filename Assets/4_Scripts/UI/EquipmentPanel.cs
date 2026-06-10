@@ -50,25 +50,15 @@ public class EquipmentPanel : BaseUIPanel
 
     private void UpdateHeroStatsFromEquipment()
     {
-        Debug.Log("[EquipmentPanel] Đang cập nhật chỉ số Hero từ trang bị...");
         HeroManager hero = FindObjectOfType<HeroManager>(true);
         if (hero != null)
         {
             hero.UpdateEquipmentStats();
         }
-        else
-        {
-            Debug.LogWarning("[EquipmentPanel] Không tìm thấy HeroManager trong Scene!");
-        }
 
         if (_heroStatsUI != null)
         {
             _heroStatsUI.UpdateStats();
-            Debug.Log("[EquipmentPanel] UI chỉ số đã được yêu cầu cập nhật.");
-        }
-        else
-        {
-            Debug.LogWarning("[EquipmentPanel] _heroStatsUI chưa được gán trong Inspector!");
         }
     }
 }

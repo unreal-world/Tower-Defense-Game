@@ -21,7 +21,7 @@ public class ItemTooltip : MonoBehaviour
         }
         else
         {
-            Destroy(gameObject);
+            Destroy(this);
             return;
         }
 

@@ -560,7 +560,7 @@ GameObject:
   - component: {fileID: 112459848}
   - component: {fileID: 112459847}
   m_Layer: 5
-  m_Name: ItemTooltip
+  m_Name: ItemTooltipBoard
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

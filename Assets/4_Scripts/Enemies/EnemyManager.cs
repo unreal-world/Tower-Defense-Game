@@ -220,7 +220,6 @@ public class EnemyManager : MonoBehaviour
                 _playerTarget = closestTarget;
                 LevelManager.Instance.LockTarget(_playerTarget, this);
                 _playerTarget.GetComponent<TroopManager>()?.LockByEnemy(transform);
-                Debug.Log("Player found: " + _playerTarget.name);
             }
         }
     }

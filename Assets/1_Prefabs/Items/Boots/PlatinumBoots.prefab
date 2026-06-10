@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6249693861222597813}
   - component: {fileID: 6621577829617453286}
   - component: {fileID: 2179730344628564781}
+  - component: {fileID: 3304195051418742430}
   m_Layer: 5
   m_Name: PlatinumBoots
   m_TagString: Untagged
@@ -93,3 +94,15 @@ MonoBehaviour:
   _database: {fileID: 11400000, guid: 316ae842fb256864da48ff0a532c1147, type: 2}
   _itemIndex: 3
   originalParent: {fileID: 0}
+--- !u!114 &3304195051418742430
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6531690687944016175}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bc29123d9f56ca4895df86bab992b17, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

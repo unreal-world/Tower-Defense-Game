@@ -22,8 +22,8 @@ MonoBehaviour:
     minDamage: 12
     maxDamage: 20
     attackSpeed: 1.35
-    critRate: 0.05
-    critDamage: 1.5
+    critRate: 5
+    critDamage: 150
   - towerName: RangerTowerLv2
     nextLvUpgradeCost: 150
     costWhenSelling: 144
@@ -32,8 +32,8 @@ MonoBehaviour:
     minDamage: 16
     maxDamage: 24
     attackSpeed: 1.5
-    critRate: 0.05
-    critDamage: 1.5
+    critRate: 5
+    critDamage: 150
   - towerName: RangerTowerLv3
     nextLvUpgradeCost: 0
     costWhenSelling: 264
@@ -42,8 +42,8 @@ MonoBehaviour:
     minDamage: 22
     maxDamage: 30
     attackSpeed: 1.7
-    critRate: 0.05
-    critDamage: 1.5
+    critRate: 5
+    critDamage: 150
   - towerName: MageTowerLv1
     nextLvUpgradeCost: 120
     costWhenSelling: 64
@@ -52,8 +52,8 @@ MonoBehaviour:
     minDamage: 18
     maxDamage: 23
     attackSpeed: 1.2
-    critRate: 0.05
-    critDamage: 1.5
+    critRate: 5
+    critDamage: 150
   - towerName: MageTowerLv2
     nextLvUpgradeCost: 160
     costWhenSelling: 160
@@ -62,8 +62,8 @@ MonoBehaviour:
     minDamage: 24
     maxDamage: 29
     attackSpeed: 1.3
-    critRate: 0.05
-    critDamage: 1.5
+    critRate: 5
+    critDamage: 150
   - towerName: MageTowerLv3
     nextLvUpgradeCost: 0
     costWhenSelling: 288
@@ -72,8 +72,8 @@ MonoBehaviour:
     minDamage: 32
     maxDamage: 37
     attackSpeed: 1.4
-    critRate: 0.05
-    critDamage: 1.5
+    critRate: 5
+    critDamage: 150
   - towerName: CatapultTowerLv1
     nextLvUpgradeCost: 175
     costWhenSelling: 96
@@ -82,8 +82,8 @@ MonoBehaviour:
     minDamage: 14
     maxDamage: 18
     attackSpeed: 0.8
-    critRate: 0.05
-    critDamage: 1.5
+    critRate: 5
+    critDamage: 150
   - towerName: CatapultTowerLv2
     nextLvUpgradeCost: 230
     costWhenSelling: 236
@@ -92,8 +92,8 @@ MonoBehaviour:
     minDamage: 16
     maxDamage: 20
     attackSpeed: 0.9
-    critRate: 0.05
-    critDamage: 1.5
+    critRate: 5
+    critDamage: 150
   - towerName: CatapultTowerLv3
     nextLvUpgradeCost: 0
     costWhenSelling: 420
@@ -102,8 +102,8 @@ MonoBehaviour:
     minDamage: 20
     maxDamage: 24
     attackSpeed: 1
-    critRate: 0.05
-    critDamage: 1.5
+    critRate: 5
+    critDamage: 150
   - towerName: GuardianTowerLv1
     nextLvUpgradeCost: 130
     costWhenSelling: 80

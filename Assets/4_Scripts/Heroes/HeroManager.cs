@@ -50,7 +50,6 @@ public class HeroManager : TroopManager
 
         // Tìm tất cả các EquipSlot trong Scene (bao gồm cả các slot bị ẩn)
         EquipSlot[] equipSlots = FindObjectsOfType<EquipSlot>(true);
-        Debug.Log($"[HeroManager] Tìm thấy {equipSlots.Length} EquipSlot trong Scene.");
 
         foreach (var slot in equipSlots)
         {
@@ -58,20 +57,9 @@ public class HeroManager : TroopManager
             DraggableItem item = slot.GetComponentInChildren<DraggableItem>();
             if (item != null)
             {
-                Debug.Log($"[HeroManager] Phát hiện item '{item.gameObject.name}' (Loại: {item.ItemType}) nằm trong slot '{slot.gameObject.name}'");
-                if (item.ItemInfo != null)
-                {
-                    Debug.Log($"[HeroManager] Dữ liệu ItemInfo tải thành công: Tên = {item.ItemInfo.itemName}");
-                }
-                else
-                {
-                    Debug.LogWarning($"[HeroManager] LỖI: ItemInfo của '{item.gameObject.name}' bị NULL! Kiểm tra xem đã gán Database và Index trên Prefab chưa.");
-                }
                 AddEquipmentBonus(item);
             }
         }
-
-        Debug.Log($"[HeroManager] Đã cập nhật xong bonus chỉ số trang bị: Máu +{_bonusMaxHealth}, Sát thương +[{_bonusMinDamage} - {_bonusMaxDamage}]");
     }
 
     private void ResetEquipmentBonuses()

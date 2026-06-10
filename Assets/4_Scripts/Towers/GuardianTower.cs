@@ -190,10 +190,10 @@ public class GuardianTower : BaseTower
         closestPoint = LevelManager.Instance.ClampPositionToPath(deeperPoint);
 
         // Đảm bảo điểm cắm cờ không vượt quá tầm bắn của tháp
-        if (Vector2.Distance(towerPos, closestPoint) > _towerDatabase.towerList[_towerIndex].attackRange)
+        if (Stats != null && Vector2.Distance(towerPos, closestPoint) > Stats.attackRange)
         {
             Vector2 direction = (closestPoint - towerPos).normalized;
-            closestPoint = towerPos + direction * _towerDatabase.towerList[_towerIndex].attackRange;
+            closestPoint = towerPos + direction * Stats.attackRange;
             // Clamp lại lần cuối để chắc chắn vẫn nằm trên đường
             closestPoint = LevelManager.Instance.ClampPositionToPath(closestPoint);
         }
@@ -214,7 +214,9 @@ public class GuardianTower : BaseTower
     // Hàm này được BuildManager gọi ngay khi người chơi bấm click xuống màn hình MÀ KHÔNG PHẢI VÀO UI
     public bool UpdateRallyPoint(Vector2 newPosition)
     {
-        if (Vector2.Distance(transform.position, newPosition) > _towerDatabase.towerList[_towerIndex].attackRange)
+        if (Stats == null) return false;
+
+        if (Vector2.Distance(transform.position, newPosition) > Stats.attackRange)
         {
             return false;
         }
@@ -249,7 +251,9 @@ public class GuardianTower : BaseTower
 
     public bool IsValidRallyPoint(Vector2 position)
     {
-        if (Vector2.Distance(transform.position, position) > _towerDatabase.towerList[_towerIndex].attackRange)
+        if (Stats == null) return false;
+
+        if (Vector2.Distance(transform.position, position) > Stats.attackRange)
         {
             return false;
         }
@@ -328,7 +332,10 @@ public class GuardianTower : BaseTower
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, _towerDatabase.towerList[_towerIndex].attackRange);
+        if (Stats != null)
+        {
+            Gizmos.DrawWireSphere(transform.position, Stats.attackRange);
+        }
     }
 #endif
 }
