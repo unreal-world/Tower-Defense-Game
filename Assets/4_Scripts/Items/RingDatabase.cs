@@ -2,12 +2,17 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "NewRingDatabase", menuName = "Database/Ring Database")]
-public class RingDatabase : ScriptableObject
+public class RingDatabase : ItemDatabase
 {
-    [Header("Cấu hình kết nối Google Sheet")]
-    [Tooltip("Dán link CSV xuất bản từ Google Sheets của bạn vào đây")]
-    public string sheetUrl;
-
     [Header("Ring Data List")]
     public List<RingInfo> ringList = new List<RingInfo>();
+
+    public override ItemInfo GetItemInfo(int index)
+    {
+        if (index >= 0 && index < ringList.Count)
+            return ringList[index];
+        return null;
+    }
+
+    public override int GetItemCount() => ringList.Count;
 }

@@ -2,12 +2,17 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "NewShieldDatabase", menuName = "Database/Shield Database")]
-public class ShieldDatabase : ScriptableObject
+public class ShieldDatabase : ItemDatabase
 {
-    [Header("Cấu hình kết nối Google Sheet")]
-    [Tooltip("Dán link CSV xuất bản từ Google Sheets của bạn vào đây")]
-    public string sheetUrl;
-
     [Header("Shield Data List")]
     public List<ShieldInfo> shieldList = new List<ShieldInfo>();
+
+    public override ItemInfo GetItemInfo(int index)
+    {
+        if (index >= 0 && index < shieldList.Count)
+            return shieldList[index];
+        return null;
+    }
+
+    public override int GetItemCount() => shieldList.Count;
 }

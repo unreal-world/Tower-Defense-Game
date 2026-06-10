@@ -2,12 +2,17 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "NewAmuletDatabase", menuName = "Database/Amulet Database")]
-public class AmuletDatabase : ScriptableObject
+public class AmuletDatabase : ItemDatabase
 {
-    [Header("Cấu hình kết nối Google Sheet")]
-    [Tooltip("Dán link CSV xuất bản từ Google Sheets của bạn vào đây")]
-    public string sheetUrl;
-
     [Header("Amulet Data List")]
     public List<AmuletInfo> amuletList = new List<AmuletInfo>();
+
+    public override ItemInfo GetItemInfo(int index)
+    {
+        if (index >= 0 && index < amuletList.Count)
+            return amuletList[index];
+        return null;
+    }
+
+    public override int GetItemCount() => amuletList.Count;
 }

@@ -90,38 +90,16 @@ public class HeroManager : TroopManager
     private void AddEquipmentBonus(DraggableItem item)
     {
         if (item == null || item.ItemInfo == null) return;
-
-        ItemInfo info = item.ItemInfo;
-
-        if (info is WeaponInfo weapon)
-        {
-            _bonusMinDamage += weapon.minDamage;
-            _bonusMaxDamage += weapon.maxDamage;
-            _bonusAttackSpeed += weapon.attackSpeed;
-        }
-        else if (info is HelmetInfo helmet)
-        {
-            _bonusMaxHealth += helmet.maxHealth;
-        }
-        else if (info is ArmorInfo armor)
-        {
-            _bonusMagicResistance += armor.magicResistance;
-        }
-        else if (info is ShieldInfo shield)
-        {
-            _bonusPhysicalResistance += shield.physicalResistance;
-        }
-        else if (info is BootsInfo boots)
-        {
-            _bonusMoveSpeed += boots.moveSpeed;
-        }
-        else if (info is RingInfo ring)
-        {
-            _bonusCritRate += ring.critRate;
-        }
-        else if (info is AmuletInfo amulet)
-        {
-            _bonusCritDamage += amulet.critDamage;
-        }
+        item.ItemInfo.ApplyBonus(this);
     }
+
+    public void AddMinDamageBonus(float value) => _bonusMinDamage += value;
+    public void AddMaxDamageBonus(float value) => _bonusMaxDamage += value;
+    public void AddAttackSpeedBonus(float value) => _bonusAttackSpeed += value;
+    public void AddPhysicalResistanceBonus(float value) => _bonusPhysicalResistance += value;
+    public void AddMagicResistanceBonus(float value) => _bonusMagicResistance += value;
+    public void AddMaxHealthBonus(float value) => _bonusMaxHealth += value;
+    public void AddMoveSpeedBonus(float value) => _bonusMoveSpeed += value;
+    public void AddCritRateBonus(float value) => _bonusCritRate += value;
+    public void AddCritDamageBonus(float value) => _bonusCritDamage += value;
 }
