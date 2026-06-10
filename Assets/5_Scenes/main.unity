@@ -18756,7 +18756,7 @@ GameObject:
   - component: {fileID: 7049406578903812565}
   - component: {fileID: 7218912643631607538}
   m_Layer: 5
-  m_Name: Image
+  m_Name: IconImg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19212,6 +19212,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotType: 0
   highlightColor: {r: 0, g: 1, b: 0, a: 0.47058824}
+  _iconImageObject: {fileID: 1155761641021341954}
 --- !u!224 &3514918254177739160
 RectTransform:
   m_ObjectHideFlags: 0
@@ -19338,7 +19339,7 @@ GameObject:
   - component: {fileID: 5024799436277195884}
   - component: {fileID: 4630143883349803851}
   m_Layer: 5
-  m_Name: Image
+  m_Name: IconImg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19356,7 +19357,7 @@ GameObject:
   - component: {fileID: 5024799435645123521}
   - component: {fileID: 4630143884084911334}
   m_Layer: 5
-  m_Name: Image
+  m_Name: IconImg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19374,7 +19375,7 @@ GameObject:
   - component: {fileID: 5024799435111783099}
   - component: {fileID: 4630143884616940956}
   m_Layer: 5
-  m_Name: Image
+  m_Name: IconImg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19392,7 +19393,7 @@ GameObject:
   - component: {fileID: 5024799434257782488}
   - component: {fileID: 4630143884832616959}
   m_Layer: 5
-  m_Name: Image
+  m_Name: IconImg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19410,7 +19411,7 @@ GameObject:
   - component: {fileID: 5024799434659493452}
   - component: {fileID: 4630143884970135915}
   m_Layer: 5
-  m_Name: Image
+  m_Name: IconImg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19428,7 +19429,7 @@ GameObject:
   - component: {fileID: 5024799434501421003}
   - component: {fileID: 4630143885093081324}
   m_Layer: 5
-  m_Name: Image
+  m_Name: IconImg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19576,6 +19577,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotType: 1
   highlightColor: {r: 0, g: 1, b: 0, a: 0.47058824}
+  _iconImageObject: {fileID: 3775492648479162011}
 --- !u!222 &4577766250308317513
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -19598,6 +19600,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotType: 5
   highlightColor: {r: 0, g: 1, b: 0, a: 0.47058824}
+  _iconImageObject: {fileID: 3775492648665546524}
 --- !u!222 &4577766250568519770
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -19620,6 +19623,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotType: 6
   highlightColor: {r: 0, g: 1, b: 0, a: 0.47058824}
+  _iconImageObject: {fileID: 3775492648337432079}
 --- !u!222 &4577766250771881017
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -19642,6 +19646,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotType: 4
   highlightColor: {r: 0, g: 1, b: 0, a: 0.47058824}
+  _iconImageObject: {fileID: 3775492648059490924}
 --- !u!222 &4577766251314134339
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -19664,6 +19669,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotType: 3
   highlightColor: {r: 0, g: 1, b: 0, a: 0.47058824}
+  _iconImageObject: {fileID: 3775492647526953750}
 --- !u!222 &4577766251770602222
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -19686,6 +19692,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotType: 2
   highlightColor: {r: 0, g: 1, b: 0, a: 0.47058824}
+  _iconImageObject: {fileID: 3775492646859320507}
 --- !u!114 &4630143883349803851
 MonoBehaviour:
   m_ObjectHideFlags: 0

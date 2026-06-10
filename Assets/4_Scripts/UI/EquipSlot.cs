@@ -8,19 +8,40 @@ public class EquipSlot : MonoBehaviour, IDropHandler
 {
     [SerializeField] private ItemType slotType;
     [SerializeField] private Color highlightColor = Color.green;
-    
+    [SerializeField] private GameObject _iconImageObject;
+
     public ItemType SlotType => slotType;
 
-    private Image slotImage;
-    private Color originalColor;
+    private Image _slotImage;
+    private Color _originalColor;
+
 
     private void Awake()
     {
-        slotImage = GetComponent<Image>();
-        if (slotImage != null)
+        _slotImage = GetComponent<Image>();
+        if (_slotImage != null)
         {
-            originalColor = slotImage.color;
+            _originalColor = _slotImage.color;
         }
+    }
+
+    private void Start()
+    {
+        UpdateIconVisibility();
+    }
+
+    private void Update()
+    {
+        UpdateIconVisibility();
+    }
+
+    private void UpdateIconVisibility()
+    {
+        if (_iconImageObject == null) return;
+
+        // Show the icon placeholder if there is no item equipped, hide it if an item is present
+        DraggableItem item = GetComponentInChildren<DraggableItem>();
+        _iconImageObject.SetActive(item == null);
     }
 
     private void OnEnable()
@@ -34,25 +55,25 @@ public class EquipSlot : MonoBehaviour, IDropHandler
         DraggableItem.OnItemDragStart -= HandleItemDragStart;
         DraggableItem.OnItemDragEnd -= HandleItemDragEnd;
         // Khôi phục màu gốc khi bị disable để tránh lỗi giữ màu highlight
-        if (slotImage != null)
+        if (_slotImage != null)
         {
-            slotImage.color = originalColor;
+            _slotImage.color = _originalColor;
         }
     }
 
     private void HandleItemDragStart(ItemType draggedItemType)
     {
-        if (draggedItemType == slotType && slotImage != null)
+        if (draggedItemType == slotType && _slotImage != null)
         {
-            slotImage.color = highlightColor;
+            _slotImage.color = highlightColor;
         }
     }
 
     private void HandleItemDragEnd()
     {
-        if (slotImage != null)
+        if (_slotImage != null)
         {
-            slotImage.color = originalColor;
+            _slotImage.color = _originalColor;
         }
     }
 
