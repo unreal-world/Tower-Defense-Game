@@ -7,6 +7,7 @@ public class ItemTooltip : MonoBehaviour
     public static ItemTooltip Instance { get; private set; }
 
     [SerializeField] private TextMeshProUGUI itemNameText;
+    [SerializeField] private TextMeshProUGUI itemTypeText;
     [SerializeField] private TextMeshProUGUI itemDescriptionText;
     [SerializeField] private TextMeshProUGUI itemStatsText;
     [SerializeField] private RectTransform rectTransform;
@@ -54,6 +55,7 @@ public class ItemTooltip : MonoBehaviour
 
         gameObject.SetActive(true);
         itemNameText.text = itemInfo.itemName;
+        itemTypeText.text = itemInfo.itemType.ToString();
         itemDescriptionText.text = itemInfo.description;
 
         // Tự động tạo dòng thông số stats
