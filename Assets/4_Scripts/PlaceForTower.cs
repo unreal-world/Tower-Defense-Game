@@ -61,6 +61,10 @@ public class PlaceForTower : MonoBehaviour
             if (baseTower != null)
             {
                 BuildManager.Instance.ToggleUpgradeUI(baseTower);
+                if (SelectionManager.Instance != null)
+                {
+                    SelectionManager.Instance.Select(baseTower);
+                }
             }
             return;
         }

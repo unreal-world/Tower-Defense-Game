@@ -10,6 +10,7 @@ public class HUDPanel : BaseUIPanel
     [Header("In-Game HUD References")]
     [SerializeField] private TextMeshProUGUI _currencyText;
     [SerializeField] private TextMeshProUGUI _levelHealthText;
+    [SerializeField] private UnitStatsBoard _unitStatsBoard;
 
 
 

@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class TroopManager : MonoBehaviour
+public class TroopManager : MonoBehaviour, IStatsProvider
 {
     [Header("Troop Database")]
     [SerializeField] private TroopDatabase _troopDatabase;
@@ -371,4 +371,20 @@ public class TroopManager : MonoBehaviour
             transform.position = LevelManager.Instance.ClampPositionToPath(transform.position);
         }
     }
+
+    // IStatsProvider Implementation
+    public virtual string GetName() => Stats != null ? Stats.troopName : "Troop";
+    public virtual bool HasHP() => true;
+    public virtual float GetCurrentHP() => _currentHealth;
+    public virtual float GetMaxHP() => Stats != null ? Stats.maxHealth : 0f;
+    public virtual float GetMinDamage() => Stats != null ? Stats.minDamage : 0f;
+    public virtual float GetMaxDamage() => Stats != null ? Stats.maxDamage : 0f;
+    public virtual float GetAttackSpeed() => Stats != null ? Stats.attackSpeed : 0f;
+    public virtual float GetAttackRange() => 0f; // Troops/Heroes are melee/implied range
+    public virtual DamageType GetDamageType() => Stats != null ? Stats.damageType : DamageType.Physical;
+    public virtual float GetPhysicalResistance() => Stats != null ? Stats.physicalResistance : 0f;
+    public virtual float GetMagicResistance() => Stats != null ? Stats.magicResistance : 0f;
+    public virtual float GetCritRate() => Stats != null ? Stats.critRate : 0f;
+    public virtual float GetCritDamage() => Stats != null ? Stats.critDamage : 0f;
+    public virtual bool IsActive() => this != null && !IsDead && gameObject.activeInHierarchy;
 }

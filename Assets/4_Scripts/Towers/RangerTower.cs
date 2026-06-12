@@ -140,7 +140,7 @@ public class RangerTower : BaseTower
                 * (Stats.critRate > 0f && Random.value < Stats.critRate / 100f ? Stats.critDamage / 100f : 1f);
     }
 
-    public DamageType GetDamageType()
+    public override DamageType GetDamageType()
     {
         return Stats != null ? Stats.damageType : DamageType.Physical;
     }

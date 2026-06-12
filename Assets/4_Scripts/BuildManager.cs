@@ -22,6 +22,8 @@ public class BuildManager : MonoBehaviour
     private GuardianTower _towerSettingRallyPoint;
     private int _rallyModeStartFrame;
 
+    public bool IsPlacingOrRallying => _pendingPlaceForTower != null || _towerSettingRallyPoint != null;
+
     private void Awake()
     {
         if (Instance != null)
