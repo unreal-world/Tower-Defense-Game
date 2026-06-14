@@ -1254,6 +1254,7 @@ MonoBehaviour:
   _upgradeBtn: {fileID: 1713928356127121106}
   _sellBtn: {fileID: 9116037209485848312}
   _towerCanvas: {fileID: 6515570178025859387}
+  _towerAvatar: {fileID: 21300000, guid: 87547cecbc859ec4eb62694ef84596b5, type: 3}
   _flipPoint: {fileID: 6866322782631488368}
   _enemyMask:
     serializedVersion: 2

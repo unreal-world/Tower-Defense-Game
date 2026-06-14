@@ -3,6 +3,7 @@ using UnityEngine;
 public interface IStatsProvider
 {
     string GetName();
+    Sprite GetAvatar();
     bool HasHP();
     float GetCurrentHP();
     float GetMaxHP();

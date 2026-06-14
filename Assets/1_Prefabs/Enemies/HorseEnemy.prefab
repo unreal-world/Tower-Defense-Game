@@ -500,6 +500,7 @@ MonoBehaviour:
   _playerMask:
     serializedVersion: 2
     m_Bits: 768
+  _enemyAvatar: {fileID: 21300000, guid: 9adb11ad9b5bb5a4bb2beb007b3d67e3, type: 3}
 --- !u!114 &2498504028780032936
 MonoBehaviour:
   m_ObjectHideFlags: 0

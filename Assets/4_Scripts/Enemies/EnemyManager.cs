@@ -28,6 +28,7 @@ public class EnemyManager : MonoBehaviour, IStatsProvider
     [SerializeField] private EnemyAnim _enemyAnim;
     [SerializeField] private EnemyMovement _enemyMovement;
     [SerializeField] private LayerMask _playerMask;
+    [SerializeField] private Sprite _enemyAvatar;
 
     private float _currentHealth;
     private float _attackCooldown;
@@ -284,6 +285,7 @@ public class EnemyManager : MonoBehaviour, IStatsProvider
 
     // IStatsProvider Implementation
     public string GetName() => Stats != null ? Stats.enemyName : "Enemy";
+    public Sprite GetAvatar() => _enemyAvatar;
     public bool HasHP() => true;
     public float GetCurrentHP() => _currentHealth;
     public float GetMaxHP() => Stats != null ? Stats.maxHealth : 0f;

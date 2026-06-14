@@ -1127,16 +1127,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b36765f90868a746b0c0c76087bca9d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _nextLvUpgradeCost: 175
-  _towerCostWhenSelling: 96
-  _towerRange: 2.5
-  _damageType: 0
+  _towerDatabase: {fileID: 11400000, guid: a2db79d482d799744a2d4e38c5a633eb, type: 2}
+  _towerIndex: 6
   _rangeIndicator: {fileID: 26796777689293475}
   _upgradeBtn: {fileID: 123323712621792682}
   _sellBtn: {fileID: 6032794953536607726}
   _towerCanvas: {fileID: 1832730143389152063}
-  _towerDatabase: {fileID: 11400000, guid: a2db79d482d799744a2d4e38c5a633eb, type: 2}
-  _towerIndex: 6
+  _towerAvatar: {fileID: 21300000, guid: d716d93020e61f24a844e7f6b6b3178f, type: 3}
   _flipPoint: {fileID: 6866322782631488368}
   _enemyMask:
     serializedVersion: 2

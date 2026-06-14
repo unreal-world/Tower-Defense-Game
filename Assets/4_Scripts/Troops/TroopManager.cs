@@ -20,6 +20,7 @@ public class TroopManager : MonoBehaviour, IStatsProvider
     [Header("References")]
     [SerializeField] private Slider _healthBarSlider;
     [SerializeField] private TroopAnim _troopAnim;
+    [SerializeField] private Sprite _troopAvatar;
 
     private float _currentHealth;
     private float _attackCooldown;
@@ -374,6 +375,7 @@ public class TroopManager : MonoBehaviour, IStatsProvider
 
     // IStatsProvider Implementation
     public virtual string GetName() => Stats != null ? Stats.troopName : "Troop";
+    public virtual Sprite GetAvatar() => _troopAvatar;
     public virtual bool HasHP() => true;
     public virtual float GetCurrentHP() => _currentHealth;
     public virtual float GetMaxHP() => Stats != null ? Stats.maxHealth : 0f;

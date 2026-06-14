@@ -24,7 +24,8 @@ public abstract class BaseTower : MonoBehaviour, IStatsProvider
     [SerializeField] protected Button _upgradeBtn;
     [SerializeField] protected Button _sellBtn;
     [SerializeField] protected GameObject _towerCanvas;
-    
+    [SerializeField] protected Sprite _towerAvatar;
+
     protected UpgradeTowerManager _upgradeTowerManager;
     protected PlaceForTower _placeForTower;
 
@@ -144,6 +145,7 @@ public abstract class BaseTower : MonoBehaviour, IStatsProvider
 
     // IStatsProvider Implementation
     public string GetName() => Stats != null ? Stats.towerName : "Tower";
+    public Sprite GetAvatar() => _towerAvatar;
     public bool HasHP() => false;
     public float GetCurrentHP() => 0f;
     public float GetMaxHP() => 0f;

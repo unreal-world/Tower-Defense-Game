@@ -1273,6 +1273,7 @@ MonoBehaviour:
   _upgradeBtn: {fileID: 3807808670952126977}
   _sellBtn: {fileID: 8634426391057278480}
   _towerCanvas: {fileID: 3393983030105146776}
+  _towerAvatar: {fileID: 21300000, guid: d52215d86c150eb4e8bd90218bba1fd9, type: 3}
   _troopPrefab: {fileID: 4982745036914121164, guid: 4b4075f2ff1d02848b1a979dbeaae4c5, type: 3}
   _rallyBtn: {fileID: 8643118245800101538}
   _rallyPoint: {fileID: 4537251472180772888}

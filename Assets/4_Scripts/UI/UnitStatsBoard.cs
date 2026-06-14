@@ -6,6 +6,7 @@ public class UnitStatsBoard : MonoBehaviour
 {
     [Header("Visual Container")]
     [SerializeField] private GameObject _boardContainer;
+    [SerializeField] private Image _unitAvatarImage;
 
     [Header("General Stats Texts")]
     [SerializeField] private TextMeshProUGUI _unitNameText;
@@ -92,6 +93,21 @@ public class UnitStatsBoard : MonoBehaviour
         if (_unitNameText != null)
         {
             _unitNameText.text = _currentUnit.GetName();
+        }
+
+        // Avatar
+        if (_unitAvatarImage != null)
+        {
+            Sprite avatar = _currentUnit.GetAvatar();
+            if (avatar != null)
+            {
+                _unitAvatarImage.gameObject.SetActive(true);
+                _unitAvatarImage.sprite = avatar;
+            }
+            else
+            {
+                _unitAvatarImage.gameObject.SetActive(false);
+            }
         }
 
         // HP Initial Setup
