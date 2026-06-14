@@ -22,10 +22,6 @@ public class GuardianTower : BaseTower
     private bool _isInitializing = false;
     private bool _hasUpgradedTroops = false;
 
-
-    private TroopManager _cachedTroopManager;
-
-
     protected override void Start()
     {
         base.Start();
@@ -331,36 +327,6 @@ public class GuardianTower : BaseTower
 
         return new Vector3(detourX, detourY, startPos.z);
     }
-
-
-    private TroopManager TroopPrefabManager
-    {
-        get
-        {
-            if (_cachedTroopManager == null && _troopPrefab != null)
-            {
-                _cachedTroopManager = _troopPrefab.GetComponent<TroopManager>();
-            }
-            return _cachedTroopManager;
-        }
-    }
-
-    // Override IStatsProvider to return Troop stats instead of Tower stats
-    public override string GetName() => TroopPrefabManager != null ? TroopPrefabManager.GetName() : base.GetName();
-    public override string GetUnitType() => TroopPrefabManager != null ? TroopPrefabManager.GetUnitType() : base.GetUnitType();
-    public override Sprite GetAvatar() => TroopPrefabManager != null ? TroopPrefabManager.GetAvatar() : base.GetAvatar();
-    public override bool HasHP() => TroopPrefabManager != null ? TroopPrefabManager.HasHP() : base.HasHP();
-    public override float GetCurrentHP() => TroopPrefabManager != null ? TroopPrefabManager.GetMaxHP() : base.GetCurrentHP();
-    public override float GetMaxHP() => TroopPrefabManager != null ? TroopPrefabManager.GetMaxHP() : base.GetMaxHP();
-    public override float GetMinDamage() => TroopPrefabManager != null ? TroopPrefabManager.GetMinDamage() : base.GetMinDamage();
-    public override float GetMaxDamage() => TroopPrefabManager != null ? TroopPrefabManager.GetMaxDamage() : base.GetMaxDamage();
-    public override float GetAttackSpeed() => TroopPrefabManager != null ? TroopPrefabManager.GetAttackSpeed() : base.GetAttackSpeed();
-    public override float GetAttackRange() => 0f; // Hide the range from the stats board
-    public override DamageType GetDamageType() => TroopPrefabManager != null ? TroopPrefabManager.GetDamageType() : base.GetDamageType();
-    public override float GetPhysicalResistance() => TroopPrefabManager != null ? TroopPrefabManager.GetPhysicalResistance() : base.GetPhysicalResistance();
-    public override float GetMagicResistance() => TroopPrefabManager != null ? TroopPrefabManager.GetMagicResistance() : base.GetMagicResistance();
-    public override float GetCritRate() => TroopPrefabManager != null ? TroopPrefabManager.GetCritRate() : base.GetCritRate();
-    public override float GetCritDamage() => TroopPrefabManager != null ? TroopPrefabManager.GetCritDamage() : base.GetCritDamage();
 
 #if UNITY_EDITOR
     private void OnDrawGizmosSelected()
