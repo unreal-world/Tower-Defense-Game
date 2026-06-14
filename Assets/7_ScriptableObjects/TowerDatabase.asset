@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sheetUrl: https://docs.google.com/spreadsheets/d/e/2PACX-1vRNV8IqqNLM5UOTdVH22B6YAEt7Qq8YkVwi-b1e_pimXCxZesX4QgRjB4v0OC3E7WlgpKPkZ3DCAdiA/pub?gid=621205920&single=true&output=csv
   towerList:
-  - towerName: RangerTowerLv1
+  - towerName: Ranger Tower Lv1
     nextLvUpgradeCost: 110
     costWhenSelling: 56
     attackRange: 3.5
@@ -24,7 +24,7 @@ MonoBehaviour:
     attackSpeed: 1.35
     critRate: 5
     critDamage: 150
-  - towerName: RangerTowerLv2
+  - towerName: Ranger Tower Lv2
     nextLvUpgradeCost: 150
     costWhenSelling: 144
     attackRange: 4
@@ -34,7 +34,7 @@ MonoBehaviour:
     attackSpeed: 1.5
     critRate: 5
     critDamage: 150
-  - towerName: RangerTowerLv3
+  - towerName: Ranger Tower Lv3
     nextLvUpgradeCost: 0
     costWhenSelling: 264
     attackRange: 4.5
@@ -44,7 +44,7 @@ MonoBehaviour:
     attackSpeed: 1.7
     critRate: 5
     critDamage: 150
-  - towerName: MageTowerLv1
+  - towerName: Mage Tower Lv1
     nextLvUpgradeCost: 120
     costWhenSelling: 64
     attackRange: 3
@@ -54,7 +54,7 @@ MonoBehaviour:
     attackSpeed: 1.2
     critRate: 5
     critDamage: 150
-  - towerName: MageTowerLv2
+  - towerName: Mage Tower Lv2
     nextLvUpgradeCost: 160
     costWhenSelling: 160
     attackRange: 3.5
@@ -64,7 +64,7 @@ MonoBehaviour:
     attackSpeed: 1.3
     critRate: 5
     critDamage: 150
-  - towerName: MageTowerLv3
+  - towerName: Mage Tower Lv3
     nextLvUpgradeCost: 0
     costWhenSelling: 288
     attackRange: 4
@@ -74,7 +74,7 @@ MonoBehaviour:
     attackSpeed: 1.4
     critRate: 5
     critDamage: 150
-  - towerName: CatapultTowerLv1
+  - towerName: Catapult Tower Lv1
     nextLvUpgradeCost: 175
     costWhenSelling: 96
     attackRange: 3
@@ -84,7 +84,7 @@ MonoBehaviour:
     attackSpeed: 0.8
     critRate: 5
     critDamage: 150
-  - towerName: CatapultTowerLv2
+  - towerName: Catapult Tower Lv2
     nextLvUpgradeCost: 230
     costWhenSelling: 236
     attackRange: 3.5
@@ -94,7 +94,7 @@ MonoBehaviour:
     attackSpeed: 0.9
     critRate: 5
     critDamage: 150
-  - towerName: CatapultTowerLv3
+  - towerName: Catapult Tower Lv3
     nextLvUpgradeCost: 0
     costWhenSelling: 420
     attackRange: 4
@@ -104,7 +104,7 @@ MonoBehaviour:
     attackSpeed: 1
     critRate: 5
     critDamage: 150
-  - towerName: GuardianTowerLv1
+  - towerName: Guardian Tower Lv1
     nextLvUpgradeCost: 130
     costWhenSelling: 80
     attackRange: 3
@@ -114,7 +114,7 @@ MonoBehaviour:
     attackSpeed: 0
     critRate: 0
     critDamage: 0
-  - towerName: GuardianTowerLv2
+  - towerName: Guardian Tower Lv2
     nextLvUpgradeCost: 180
     costWhenSelling: 184
     attackRange: 3.5
@@ -124,7 +124,7 @@ MonoBehaviour:
     attackSpeed: 0
     critRate: 0
     critDamage: 0
-  - towerName: GuardianTowerLv3
+  - towerName: Guardian Tower Lv3
     nextLvUpgradeCost: 0
     costWhenSelling: 328
     attackRange: 4

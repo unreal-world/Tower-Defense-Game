@@ -15,22 +15,22 @@ MonoBehaviour:
   sheetUrl: https://docs.google.com/spreadsheets/d/e/2PACX-1vRNV8IqqNLM5UOTdVH22B6YAEt7Qq8YkVwi-b1e_pimXCxZesX4QgRjB4v0OC3E7WlgpKPkZ3DCAdiA/pub?gid=387882364&single=true&output=csv
   helmetList:
   - id: helmet01
-    itemName: IronHelmet
+    itemName: Iron Helmet
     itemType: 1
     description: test
     maxHealth: 10
   - id: helmet02
-    itemName: SilverHelmet
+    itemName: Silver Helmet
     itemType: 1
     description: test
     maxHealth: 20
   - id: helmet03
-    itemName: GoldenHelmet
+    itemName: Golden Helmet
     itemType: 1
     description: test
     maxHealth: 30
   - id: helmet04
-    itemName: PlatinumHelmet
+    itemName: Platinum Helmet
     itemType: 1
     description: test
     maxHealth: 40

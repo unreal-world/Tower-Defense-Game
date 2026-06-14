@@ -15,22 +15,22 @@ MonoBehaviour:
   sheetUrl: https://docs.google.com/spreadsheets/d/e/2PACX-1vRNV8IqqNLM5UOTdVH22B6YAEt7Qq8YkVwi-b1e_pimXCxZesX4QgRjB4v0OC3E7WlgpKPkZ3DCAdiA/pub?gid=421689681&single=true&output=csv
   armorList:
   - id: armor01
-    itemName: IronArmor
+    itemName: Iron Armor
     itemType: 2
     description: test
     magicResistance: 5
   - id: armor02
-    itemName: SilverArmor
+    itemName: Silver Armor
     itemType: 2
     description: test
     magicResistance: 5
   - id: armor03
-    itemName: GoldenArmor
+    itemName: Golden Armor
     itemType: 2
     description: test
     magicResistance: 5
   - id: armor04
-    itemName: PlatinumArmor
+    itemName: Platinum Armor
     itemType: 2
     description: test
     magicResistance: 5

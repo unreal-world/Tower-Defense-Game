@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TroopDatabase
   sheetUrl: https://docs.google.com/spreadsheets/d/e/2PACX-1vRNV8IqqNLM5UOTdVH22B6YAEt7Qq8YkVwi-b1e_pimXCxZesX4QgRjB4v0OC3E7WlgpKPkZ3DCAdiA/pub?gid=747302953&single=true&output=csv
   troopList:
-  - troopName: GuardianLv1
+  - troopName: Guardian Lv1
     minDamage: 7
     maxDamage: 12
     attackSpeed: 1
@@ -25,7 +25,7 @@ MonoBehaviour:
     critDamage: 150
     moveSpeed: 2
     damageType: 0
-  - troopName: GuardianLv2
+  - troopName: Guardian Lv2
     minDamage: 9
     maxDamage: 15
     attackSpeed: 1.1
@@ -36,7 +36,7 @@ MonoBehaviour:
     critDamage: 150
     moveSpeed: 2
     damageType: 0
-  - troopName: GuardianLv3
+  - troopName: Guardian Lv3
     minDamage: 12
     maxDamage: 20
     attackSpeed: 1.2

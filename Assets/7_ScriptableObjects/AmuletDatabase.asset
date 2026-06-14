@@ -15,22 +15,22 @@ MonoBehaviour:
   sheetUrl: https://docs.google.com/spreadsheets/d/e/2PACX-1vRNV8IqqNLM5UOTdVH22B6YAEt7Qq8YkVwi-b1e_pimXCxZesX4QgRjB4v0OC3E7WlgpKPkZ3DCAdiA/pub?gid=324776061&single=true&output=csv
   amuletList:
   - id: amulet01
-    itemName: IronAmulet
+    itemName: Iron Amulet
     itemType: 6
     description: test
     critDamage: 10
   - id: amulet02
-    itemName: SilverAmulet
+    itemName: Silver Amulet
     itemType: 6
     description: test
     critDamage: 10
   - id: amulet03
-    itemName: GoldenAmulet
+    itemName: Golden Amulet
     itemType: 6
     description: test
     critDamage: 10
   - id: amulet04
-    itemName: PlatinumAmulet
+    itemName: Platinum Amulet
     itemType: 6
     description: test
     critDamage: 10

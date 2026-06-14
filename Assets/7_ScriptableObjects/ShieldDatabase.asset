@@ -15,22 +15,22 @@ MonoBehaviour:
   sheetUrl: https://docs.google.com/spreadsheets/d/e/2PACX-1vRNV8IqqNLM5UOTdVH22B6YAEt7Qq8YkVwi-b1e_pimXCxZesX4QgRjB4v0OC3E7WlgpKPkZ3DCAdiA/pub?gid=1108409878&single=true&output=csv
   shieldList:
   - id: shield01
-    itemName: IronShield
+    itemName: Iron Shield
     itemType: 3
     description: test
     physicalResistance: 5
   - id: shield02
-    itemName: SilverShield
+    itemName: Silver Shield
     itemType: 3
     description: test
     physicalResistance: 5
   - id: shield03
-    itemName: GoldenShield
+    itemName: Golden Shield
     itemType: 3
     description: test
     physicalResistance: 5
   - id: shield04
-    itemName: PlatinumShield
+    itemName: Platinum Shield
     itemType: 3
     description: test
     physicalResistance: 5

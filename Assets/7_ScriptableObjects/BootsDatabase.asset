@@ -15,22 +15,22 @@ MonoBehaviour:
   sheetUrl: https://docs.google.com/spreadsheets/d/e/2PACX-1vRNV8IqqNLM5UOTdVH22B6YAEt7Qq8YkVwi-b1e_pimXCxZesX4QgRjB4v0OC3E7WlgpKPkZ3DCAdiA/pub?gid=465489994&single=true&output=csv
   bootsList:
   - id: boots01
-    itemName: IronBoots
+    itemName: Iron Boots
     itemType: 4
     description: test
     moveSpeed: 0.1
   - id: boots02
-    itemName: SilverBoots
+    itemName: Silver Boots
     itemType: 4
     description: test
     moveSpeed: 0.1
   - id: boots03
-    itemName: GoldenBoots
+    itemName: Golden Boots
     itemType: 4
     description: test
     moveSpeed: 0.1
   - id: boots04
-    itemName: PlatinumBoots
+    itemName: Platinum Boots
     itemType: 4
     description: test
     moveSpeed: 0.1

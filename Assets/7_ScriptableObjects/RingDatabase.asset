@@ -15,22 +15,22 @@ MonoBehaviour:
   sheetUrl: https://docs.google.com/spreadsheets/d/e/2PACX-1vRNV8IqqNLM5UOTdVH22B6YAEt7Qq8YkVwi-b1e_pimXCxZesX4QgRjB4v0OC3E7WlgpKPkZ3DCAdiA/pub?gid=2126639458&single=true&output=csv
   ringList:
   - id: ring01
-    itemName: IronRing
+    itemName: Iron Ring
     itemType: 5
     description: test
     critRate: 5
   - id: ring02
-    itemName: SilverRing
+    itemName: Silver Ring
     itemType: 5
     description: test
     critRate: 5
   - id: ring03
-    itemName: GoldenRing
+    itemName: Golden Ring
     itemType: 5
     description: test
     critRate: 5
   - id: ring04
-    itemName: PlatinumRing
+    itemName: Platinum Ring
     itemType: 5
     description: test
     critRate: 5
