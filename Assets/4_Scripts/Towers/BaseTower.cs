@@ -144,19 +144,20 @@ public abstract class BaseTower : MonoBehaviour, IStatsProvider
     }
 
     // IStatsProvider Implementation
-    public string GetName() => Stats != null ? Stats.towerName : "Tower";
-    public Sprite GetAvatar() => _towerAvatar;
-    public bool HasHP() => false;
-    public float GetCurrentHP() => 0f;
-    public float GetMaxHP() => 0f;
-    public float GetMinDamage() => Stats != null ? Stats.minDamage : 0f;
-    public float GetMaxDamage() => Stats != null ? Stats.maxDamage : 0f;
-    public float GetAttackSpeed() => Stats != null ? Stats.attackSpeed : 0f;
-    public float GetAttackRange() => Stats != null ? Stats.attackRange : 0f;
+    public virtual string GetName() => Stats != null ? Stats.towerName : "Tower";
+    public virtual string GetUnitType() => null;
+    public virtual Sprite GetAvatar() => _towerAvatar;
+    public virtual bool HasHP() => false;
+    public virtual float GetCurrentHP() => 0f;
+    public virtual float GetMaxHP() => 0f;
+    public virtual float GetMinDamage() => Stats != null ? Stats.minDamage : 0f;
+    public virtual float GetMaxDamage() => Stats != null ? Stats.maxDamage : 0f;
+    public virtual float GetAttackSpeed() => Stats != null ? Stats.attackSpeed : 0f;
+    public virtual float GetAttackRange() => Stats != null ? Stats.attackRange : 0f;
     public virtual DamageType GetDamageType() => Stats != null ? Stats.damageType : DamageType.Physical;
-    public float GetPhysicalResistance() => 0f;
-    public float GetMagicResistance() => 0f;
-    public float GetCritRate() => Stats != null ? Stats.critRate : 0f;
-    public float GetCritDamage() => Stats != null ? Stats.critDamage : 0f;
-    public bool IsActive() => this != null;
+    public virtual float GetPhysicalResistance() => 0f;
+    public virtual float GetMagicResistance() => 0f;
+    public virtual float GetCritRate() => Stats != null ? Stats.critRate : 0f;
+    public virtual float GetCritDamage() => Stats != null ? Stats.critDamage : 0f;
+    public virtual bool IsActive() => this != null;
 }

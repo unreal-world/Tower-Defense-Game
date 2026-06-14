@@ -375,6 +375,7 @@ public class TroopManager : MonoBehaviour, IStatsProvider
 
     // IStatsProvider Implementation
     public virtual string GetName() => Stats != null ? Stats.troopName : "Troop";
+    public virtual string GetUnitType() => null;
     public virtual Sprite GetAvatar() => _troopAvatar;
     public virtual bool HasHP() => true;
     public virtual float GetCurrentHP() => _currentHealth;

@@ -355,6 +355,7 @@ MonoBehaviour:
   _troopIndex: 0
   _healthBarSlider: {fileID: 1987296782878204544}
   _troopAnim: {fileID: 360420502921125024}
+  _troopAvatar: {fileID: 21300000, guid: 81b1283cc7cd4cc4b97455a26ff6681e, type: 3}
 --- !u!114 &360420502921125024
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -10,6 +10,7 @@ public class UnitStatsBoard : MonoBehaviour
 
     [Header("General Stats Texts")]
     [SerializeField] private TextMeshProUGUI _unitNameText;
+    [SerializeField] private TextMeshProUGUI _unitTypeText;
     [SerializeField] private TextMeshProUGUI _hpText;
     [SerializeField] private TextMeshProUGUI _damageText;
     [SerializeField] private TextMeshProUGUI _damageTypeText;
@@ -89,10 +90,37 @@ public class UnitStatsBoard : MonoBehaviour
     {
         if (_currentUnit == null) return;
 
-        // Name
+        // Name and Type
         if (_unitNameText != null)
         {
-            _unitNameText.text = _currentUnit.GetName();
+            string name = _currentUnit.GetName();
+            string typeStr = _currentUnit.GetUnitType();
+
+            if (_unitTypeText != null)
+            {
+                _unitNameText.text = name;
+                if (!string.IsNullOrEmpty(typeStr))
+                {
+                    _unitTypeText.gameObject.SetActive(true);
+                    _unitTypeText.text = $"EnemyType: {typeStr}";
+                }
+                else
+                {
+                    _unitTypeText.gameObject.SetActive(false);
+                }
+            }
+            else
+            {
+                // Fallback: append type to name if no dedicated text field is assigned
+                if (!string.IsNullOrEmpty(typeStr))
+                {
+                    _unitNameText.text = $"{name} ({typeStr})";
+                }
+                else
+                {
+                    _unitNameText.text = name;
+                }
+            }
         }
 
         // Avatar
@@ -147,7 +175,7 @@ public class UnitStatsBoard : MonoBehaviour
             if (minDmg > 0f || maxDmg > 0f)
             {
                 _damageTypeText.gameObject.SetActive(true);
-                _damageTypeText.text = $"Type: {_currentUnit.GetDamageType()}";
+                _damageTypeText.text = $"Dmg Type: {_currentUnit.GetDamageType()}";
             }
             else
             {
@@ -162,7 +190,7 @@ public class UnitStatsBoard : MonoBehaviour
             if (speed > 0f)
             {
                 _attackSpeedText.gameObject.SetActive(true);
-                _attackSpeedText.text = $"Speed: {speed:F2}/s";
+                _attackSpeedText.text = $"Atk Speed: {speed:F2}";
             }
             else
             {
@@ -177,7 +205,7 @@ public class UnitStatsBoard : MonoBehaviour
             if (range > 0f)
             {
                 _attackRangeText.gameObject.SetActive(true);
-                _attackRangeText.text = $"Range: {range:F1}";
+                _attackRangeText.text = $"Atk Range: {range:F1}";
             }
             else
             {
@@ -191,7 +219,7 @@ public class UnitStatsBoard : MonoBehaviour
 
         if (_physicalResistanceText != null)
         {
-            if (physRes > 0f)
+            if (physRes > 0f || _currentUnit.HasHP())
             {
                 _physicalResistanceText.gameObject.SetActive(true);
                 _physicalResistanceText.text = $"Phys Res: {physRes:F0}%";
@@ -204,7 +232,7 @@ public class UnitStatsBoard : MonoBehaviour
 
         if (_magicResistanceText != null)
         {
-            if (magRes > 0f)
+            if (magRes > 0f || _currentUnit.HasHP())
             {
                 _magicResistanceText.gameObject.SetActive(true);
                 _magicResistanceText.text = $"Magic Res: {magRes:F0}%";
