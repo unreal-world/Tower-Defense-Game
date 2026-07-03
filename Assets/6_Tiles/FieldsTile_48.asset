@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: FieldsTile_10
+  m_Name: FieldsTile_48
   m_EditorClassIdentifier: 
-  m_Sprite: {fileID: 21300000, guid: 38a5fecd61d51ad4c93f7562bd598c74, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2673fd55707484849a29d0a2f7a24037, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1
