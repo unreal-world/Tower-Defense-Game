@@ -35,7 +35,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 10, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6620951427854894851
 CanvasRenderer:
@@ -267,12 +267,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d7a3733d8b591f42b1ad0761bb71df6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _maxHealth: 5
-  _attackSpeed: 0.5
-  _attackDamage: 1
-  _moveSpeed: 2
+  _troopDatabase: {fileID: 0}
+  _troopIndex: 0
   _healthBarSlider: {fileID: 1987296782878204544}
   _troopAnim: {fileID: 360420502921125024}
+  _troopAvatar: {fileID: 0}
 --- !u!114 &360420502921125024
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -674,5 +673,5 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.25}
   m_AnchorMax: {x: 1, y: 0.75}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -9.999998, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
