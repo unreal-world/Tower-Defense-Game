@@ -69,6 +69,7 @@ public class HeroMovement : MonoBehaviour
             // Chuyển sang trạng thái chạy
             if (!_isMoving)
             {
+                _animator.ResetTrigger(IdleTag);
                 _animator.SetTrigger(RunTag);
                 _isMoving = true;
             }
@@ -78,6 +79,7 @@ public class HeroMovement : MonoBehaviour
             // Chuyển sang trạng thái đứng yên
             if (_isMoving)
             {
+                _animator.ResetTrigger(RunTag);
                 _animator.SetTrigger(IdleTag);
                 _isMoving = false;
             }

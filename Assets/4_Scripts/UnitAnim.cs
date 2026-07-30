@@ -20,9 +20,37 @@ public class UnitAnim : MonoBehaviour
     protected static readonly int DeathTag = Animator.StringToHash("Death");
 
     // Các hàm này giờ chỉ tập trung vào việc kích hoạt Trigger
-    public void PlayDeathAnimation() => _animator.SetTrigger(DeathTag);
-    public void PlayAttackAnimation() => _animator.SetTrigger(AttackTag);
-    public virtual void PlayIdleAnimation() => _animator.SetTrigger(IdleTag);
-    public void PlayRunAnimation() => _animator.SetTrigger(RunTag);
+    public void PlayDeathAnimation()
+    {
+        if (_animator == null) return;
+        _animator.ResetTrigger(RunTag);
+        _animator.ResetTrigger(IdleTag);
+        _animator.ResetTrigger(AttackTag);
+        _animator.SetTrigger(DeathTag);
+    }
+
+    public void PlayAttackAnimation()
+    {
+        if (_animator == null) return;
+        _animator.ResetTrigger(RunTag);
+        _animator.ResetTrigger(IdleTag);
+        _animator.SetTrigger(AttackTag);
+    }
+
+    public virtual void PlayIdleAnimation()
+    {
+        if (_animator == null) return;
+        _animator.ResetTrigger(RunTag);
+        _animator.ResetTrigger(AttackTag);
+        _animator.SetTrigger(IdleTag);
+    }
+
+    public void PlayRunAnimation()
+    {
+        if (_animator == null) return;
+        _animator.ResetTrigger(IdleTag);
+        _animator.ResetTrigger(AttackTag);
+        _animator.SetTrigger(RunTag);
+    }
 
 }

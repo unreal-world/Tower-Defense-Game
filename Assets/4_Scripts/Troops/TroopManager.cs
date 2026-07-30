@@ -22,20 +22,20 @@ public class TroopManager : MonoBehaviour, IStatsProvider
     [SerializeField] private TroopAnim _troopAnim;
     [SerializeField] private Sprite _troopAvatar;
 
-    private float _currentHealth;
-    private float _attackCooldown;
-    private Transform _enemyTarget;
-    private EnemyManager _currentEnemyManager;
-    private EnemyMovement _currentEnemyMovement;
-    private Collider2D _troopCollider;
-    private bool _isLockedByEnemy;
-    private bool _isMovingToEnemy;
-    private Vector3? _rallyPoint;
-    private Vector3? _detourPoint;
-    private Vector3 _originalRallyPoint;
-    private bool _hasReachedFirstRallyPoint = false;
-    private float _idleTimer = 0f;
-    private bool _isHealthInitialized = false;
+    protected float _currentHealth;
+    protected float _attackCooldown;
+    protected Transform _enemyTarget;
+    protected EnemyManager _currentEnemyManager;
+    protected EnemyMovement _currentEnemyMovement;
+    protected Collider2D _troopCollider;
+    protected bool _isLockedByEnemy;
+    protected bool _isMovingToEnemy;
+    protected Vector3? _rallyPoint;
+    protected Vector3? _detourPoint;
+    protected Vector3 _originalRallyPoint;
+    protected bool _hasReachedFirstRallyPoint = false;
+    protected float _idleTimer = 0f;
+    protected bool _isHealthInitialized = false;
     public bool IsDead { get; private set; } = false;
     public bool IsReadyForCombat => _hasReachedFirstRallyPoint || !_rallyPoint.HasValue;
 
@@ -170,14 +170,15 @@ public class TroopManager : MonoBehaviour, IStatsProvider
         }
     }
 
-    private void Attack()
+    protected virtual void Attack()
     {
-        if (_enemyTarget == null || IsDead || !_isLockedByEnemy)
+        if (_enemyTarget == null || IsDead)
             return;
 
         if (_currentEnemyManager == null || _currentEnemyManager.IsEnemyDead)
             return;
 
+        _isMovingToEnemy = false;
         _troopAnim.PlayAttackAnimation();
         _attackCooldown = 1f / Stats.attackSpeed;
     }
@@ -227,7 +228,7 @@ public class TroopManager : MonoBehaviour, IStatsProvider
         ClearEnemyLock();
     }
 
-    private void ClearEnemyLock()
+    protected virtual void ClearEnemyLock()
     {
         _enemyTarget = null;
         _currentEnemyManager = null;
@@ -240,7 +241,7 @@ public class TroopManager : MonoBehaviour, IStatsProvider
         }
     }
 
-    private bool TryGetLockedEnemy(out EnemyManager enemy)
+    protected virtual bool TryGetLockedEnemy(out EnemyManager enemy)
     {
         enemy = null;
 
@@ -282,17 +283,24 @@ public class TroopManager : MonoBehaviour, IStatsProvider
         return distanceToTroopCollider <= _currentEnemyManager.AttackRange;
     }
 
-    private void MoveTowardsEnemy()
+    protected virtual void MoveTowardsEnemy()
     {
         if (_enemyTarget == null || IsDead)
             return;
 
         Vector3 targetPosition = _enemyTarget.position;
         targetPosition.z = transform.position.z;
+
+        Vector2 direction = targetPosition - transform.position;
+        if (direction.sqrMagnitude > Mathf.Epsilon && _troopAnim != null)
+        {
+            _troopAnim.UpdateAnimationDirection(direction);
+        }
+
         transform.position = Vector3.MoveTowards(transform.position, targetPosition, Stats.moveSpeed * Time.deltaTime);
     }
 
-    private void SetMovementAnimationState(bool isMoving)
+    protected virtual void SetMovementAnimationState(bool isMoving)
     {
         if (_troopAnim == null || _isMovingToEnemy == isMoving)
             return;

@@ -37,8 +37,10 @@ public class EnemyManager : MonoBehaviour, IStatsProvider
     private bool _isAttacking = false;
 
     public bool HasTarget => _playerTarget != null;
+    public Transform PlayerTarget => _playerTarget;
     public bool IsEnemyDead { get; private set; } = false;
     public float AttackRange => _attackRange;
+    public float DetectionRange => _detectionRange;
 
     private void Start()
     {
