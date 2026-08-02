@@ -245,19 +245,70 @@ public class TroopManager : MonoBehaviour, IStatsProvider
     {
         enemy = null;
 
-        if (!_isLockedByEnemy || _enemyTarget == null)
-            return false;
-
-        enemy = _currentEnemyManager;
-        if (enemy == null || enemy.IsEnemyDead)
+        // 1. Ưu tiên kẻ địch khóa trực tiếp lính này (1vs1 trực tiếp)
+        if (_isLockedByEnemy && _enemyTarget != null)
         {
+            enemy = _currentEnemyManager;
+            if (enemy != null && !enemy.IsEnemyDead)
+            {
+                return true;
+            }
             ClearEnemyLock();
-            enemy = null;
-            return false;
         }
 
-        return true;
+        // 2. Nếu lính không bị kẻ địch nào khóa trực tiếp (hoặc kẻ địch cũ đã chết):
+        // Tìm kẻ địch gần nhất mà lính nằm trong DetectionRange của kẻ địch đó
+        EnemyManager nearbyEnemy = FindNearbyEnemyInDetectionRange();
+        if (nearbyEnemy != null)
+        {
+            _enemyTarget = nearbyEnemy.transform;
+            _currentEnemyManager = nearbyEnemy;
+            _currentEnemyMovement = nearbyEnemy.GetComponent<EnemyMovement>();
+            enemy = nearbyEnemy;
+            return true;
+        }
+
+        // 3. Không tìm thấy kẻ địch phù hợp
+        if (_enemyTarget != null && !_isLockedByEnemy)
+        {
+            _enemyTarget = null;
+            _currentEnemyManager = null;
+            _currentEnemyMovement = null;
+        }
+
+        return false;
     }
+
+    protected virtual EnemyManager FindNearbyEnemyInDetectionRange()
+    {
+        int enemyLayer = LayerMask.NameToLayer("Enemy");
+        LayerMask mask = enemyLayer != -1 ? (1 << enemyLayer) : ~0;
+
+        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, 15f, mask);
+
+        EnemyManager closestEnemy = null;
+        float minDistance = Mathf.Infinity;
+
+        foreach (var hit in hits)
+        {
+            EnemyManager enemy = hit.GetComponent<EnemyManager>();
+            if (enemy == null || enemy.IsEnemyDead) continue;
+
+            float distanceToEnemy = Vector2.Distance(transform.position, enemy.transform.position);
+            // Kiểm tra lính có nằm trong tầm phát hiện (DetectionRange) của kẻ địch không
+            if (distanceToEnemy <= enemy.DetectionRange)
+            {
+                if (distanceToEnemy < minDistance)
+                {
+                    minDistance = distanceToEnemy;
+                    closestEnemy = enemy;
+                }
+            }
+        }
+
+        return closestEnemy;
+    }
+
 
     private void FaceOppositeEnemyDirection()
     {

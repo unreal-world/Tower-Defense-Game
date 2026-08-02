@@ -9729,11 +9729,6 @@ MonoBehaviour:
       spawnInterval: 1
       pathIndex: 0
       timeBeforeSpawnNextEnemy: 0
-    - enemyPrefab: {fileID: 4982745036914121164, guid: 9145ebfcb2e41584da524539216fc2e1, type: 3}
-      quantity: 2
-      spawnInterval: 1
-      pathIndex: 1
-      timeBeforeSpawnNextEnemy: 1
     - enemyPrefab: {fileID: 4982745036914121164, guid: c26e93b4fb69b794cbce8d0792dbe07d, type: 3}
       quantity: 1
       spawnInterval: 1

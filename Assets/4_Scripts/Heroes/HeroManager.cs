@@ -93,71 +93,7 @@ public class HeroManager : TroopManager
 
     protected override bool TryGetLockedEnemy(out EnemyManager enemy)
     {
-        // 1. Ưu tiên kẻ địch khóa trực tiếp Hero (nếu có)
-        if (base.TryGetLockedEnemy(out enemy))
-        {
-            return true;
-        }
-
-        // 2. Nếu Hero không bị kẻ địch nào khóa trực tiếp:
-        // Tìm kẻ địch gần nhất đang đánh Troop khác và Hero đang nằm trong tầm phát hiện (DetectionRange) của kẻ địch đó
-        EnemyManager assistEnemy = FindEnemyTargetingTroopInRange();
-        if (assistEnemy != null)
-        {
-            _enemyTarget = assistEnemy.transform;
-            _currentEnemyManager = assistEnemy;
-            _currentEnemyMovement = assistEnemy.GetComponent<EnemyMovement>();
-            enemy = assistEnemy;
-            return true;
-        }
-
-        // Nếu không có kẻ địch nào phù hợp
-        if (_enemyTarget != null && !_isLockedByEnemy)
-        {
-            _enemyTarget = null;
-            _currentEnemyManager = null;
-            _currentEnemyMovement = null;
-        }
-
-        return false;
+        return base.TryGetLockedEnemy(out enemy);
     }
 
-    private EnemyManager FindEnemyTargetingTroopInRange()
-    {
-        int enemyLayer = LayerMask.NameToLayer("Enemy");
-        LayerMask mask = enemyLayer != -1 ? (1 << enemyLayer) : ~0;
-
-        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, 15f, mask);
-
-        EnemyManager closestEnemy = null;
-        float minDistance = Mathf.Infinity;
-
-        foreach (var hit in hits)
-        {
-            EnemyManager enemy = hit.GetComponent<EnemyManager>();
-            if (enemy == null || enemy.IsEnemyDead) continue;
-
-            // Kiểm tra xem enemy có đang target vào Troop không
-            if (enemy.HasTarget && enemy.PlayerTarget != null)
-            {
-                TroopManager targetedTroop = enemy.PlayerTarget.GetComponent<TroopManager>();
-                // Target phải là Troop (và không phải chính Hero này)
-                if (targetedTroop != null && targetedTroop != this)
-                {
-                    // Kiểm tra Hero có nằm trong range target (DetectionRange) của enemy đó không
-                    float distanceToEnemy = Vector2.Distance(transform.position, enemy.transform.position);
-                    if (distanceToEnemy <= enemy.DetectionRange)
-                    {
-                        if (distanceToEnemy < minDistance)
-                        {
-                            minDistance = distanceToEnemy;
-                            closestEnemy = enemy;
-                        }
-                    }
-                }
-            }
-        }
-
-        return closestEnemy;
-    }
 }
