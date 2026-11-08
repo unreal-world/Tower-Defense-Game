@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -45,7 +46,19 @@ public abstract class BaseTower : MonoBehaviour, IStatsProvider
 
         if (_upgradeBtn != null)
         {
-            _upgradeBtn.onClick.AddListener(UpgradeTower);
+            if (_upgradeTowerManager == null || !_upgradeTowerManager.HasNextLevel)
+            {
+                TextMeshProUGUI upgradeText = _upgradeBtn.GetComponentInChildren<TextMeshProUGUI>();
+                if (upgradeText != null)
+                {
+                    upgradeText.text = "MAX";
+                }
+                _upgradeBtn.interactable = false;
+            }
+            else
+            {
+                _upgradeBtn.onClick.AddListener(UpgradeTower);
+            }
         }
 
         if (_sellBtn != null)
@@ -119,9 +132,8 @@ public abstract class BaseTower : MonoBehaviour, IStatsProvider
 
     public virtual void UpgradeTower()
     {
-        if (_upgradeTowerManager == null)
+        if (_upgradeTowerManager == null || !_upgradeTowerManager.HasNextLevel)
         {
-            Debug.LogError("UpgradeTowerManager không tìm thấy trên " + gameObject.name);
             return;
         }
 

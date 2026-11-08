@@ -9,6 +9,9 @@ public class UpgradeTowerManager : MonoBehaviour
     private BaseTower _baseTower;
     private PlaceForTower _placeForTower;
 
+    public bool HasNextLevel => _nextLevelPrefab != null;
+    public GameObject NextLevelPrefab => _nextLevelPrefab;
+
     private void Start()
     {
         _baseTower = GetComponent<BaseTower>();
