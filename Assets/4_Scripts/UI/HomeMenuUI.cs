@@ -35,7 +35,10 @@ public class HomeMenuUI : MonoBehaviour
 
     public void OpenSetting()
     {
-        SceneManager.LoadScene(_settingSceneName);
+        if (SceneTransitionManager.Instance != null)
+            SceneTransitionManager.Instance.LoadScene(_settingSceneName);
+        else
+            SceneManager.LoadScene(_settingSceneName);
     }
 
     private void OpenPanel(GameObject panel)

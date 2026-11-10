@@ -18,6 +18,9 @@ public class GameOverPanel : BaseUIPanel
 
     private void Replay()
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        if (SceneTransitionManager.Instance != null)
+            SceneTransitionManager.Instance.ReloadCurrentScene();
+        else
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }

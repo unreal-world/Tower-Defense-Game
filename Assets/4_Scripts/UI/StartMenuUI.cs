@@ -46,12 +46,18 @@ public class StartMenuUI : MonoBehaviour
 
     public void StartGame()
     {
-        SceneManager.LoadScene(_homeSceneName);
+        if (SceneTransitionManager.Instance != null)
+            SceneTransitionManager.Instance.LoadScene(_homeSceneName);
+        else
+            SceneManager.LoadScene(_homeSceneName);
     }
 
     public void OpenSetting()
     {
-        SceneManager.LoadScene(_settingSceneName);
+        if (SceneTransitionManager.Instance != null)
+            SceneTransitionManager.Instance.LoadScene(_settingSceneName);
+        else
+            SceneManager.LoadScene(_settingSceneName);
     }
 
     public void QuitGame()

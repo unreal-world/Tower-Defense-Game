@@ -75,6 +75,9 @@ public class MapPanel : BaseUIPanel
     {
         if (string.IsNullOrEmpty(_selectedSceneName)) return;
 
-        SceneManager.LoadScene(_selectedSceneName);
+        if (SceneTransitionManager.Instance != null)
+            SceneTransitionManager.Instance.LoadScene(_selectedSceneName);
+        else
+            SceneManager.LoadScene(_selectedSceneName);
     }
 }
