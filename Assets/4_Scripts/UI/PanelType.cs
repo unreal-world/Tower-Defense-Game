@@ -4,5 +4,7 @@ public enum PanelType
     InGameHUD,
     Equipment,
     Settings,
-    GameOver
+    GameOver,
+    Shop,
+    Map
 }
