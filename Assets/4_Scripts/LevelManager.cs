@@ -20,7 +20,20 @@ public class LevelManager : MonoBehaviour
     public Collider2D walkableAreaCollider;
 
     public int currency { get; private set; }
-    public bool HasWaveStarted { get; set; } = false;
+    public static event Action OnFirstWaveStarted;
+
+    private bool _hasWaveStarted = false;
+    public bool HasWaveStarted
+    {
+        get => _hasWaveStarted;
+        set
+        {
+            bool isFirstStart = !_hasWaveStarted && value;
+            _hasWaveStarted = value;
+            if (isFirstStart)
+                OnFirstWaveStarted?.Invoke();
+        }
+    }
 
     // --- Quản lý Enemy tấn công bất kỳ target nào (Troop, Player, v.v.) ---
     private Dictionary<Transform, EnemyManager> _targetAttackers = new Dictionary<Transform, EnemyManager>();

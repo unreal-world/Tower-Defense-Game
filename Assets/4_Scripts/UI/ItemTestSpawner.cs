@@ -18,6 +18,22 @@ public class ItemTestSpawner : MonoBehaviour
         }
     }
 
+    private void OnEnable()
+    {
+        LevelManager.OnFirstWaveStarted += HideTestButton;
+    }
+
+    private void OnDisable()
+    {
+        LevelManager.OnFirstWaveStarted -= HideTestButton;
+    }
+
+    private void HideTestButton()
+    {
+        if (_testBtn != null)
+            _testBtn.gameObject.SetActive(false);
+    }
+
     private void SpawnRandomItemInItemZone()
     {
         if (_itemZone == null)

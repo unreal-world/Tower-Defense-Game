@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class HomeMenuUI : MonoBehaviour
@@ -11,12 +10,20 @@ public class HomeMenuUI : MonoBehaviour
     [SerializeField] private Button _mapBtn;
 
     [Header("Panels")]
+    [SerializeField] private GameObject _settingPanel;
     [SerializeField] private GameObject _shopPanel;
     [SerializeField] private GameObject _equipmentPanel;
     [SerializeField] private GameObject _mapPanel;
 
-    [Header("Scene Names")]
-    [SerializeField] private string _settingSceneName = "Setting";
+    private void Awake()
+    {
+        if (_settingPanel == null)
+        {
+            SettingPanel settingPanel = FindObjectOfType<SettingPanel>(true);
+            if (settingPanel != null)
+                _settingPanel = settingPanel.gameObject;
+        }
+    }
 
     private void Start()
     {
@@ -35,10 +42,7 @@ public class HomeMenuUI : MonoBehaviour
 
     public void OpenSetting()
     {
-        if (SceneTransitionManager.Instance != null)
-            SceneTransitionManager.Instance.LoadScene(_settingSceneName);
-        else
-            SceneManager.LoadScene(_settingSceneName);
+        OpenPanel(_settingPanel);
     }
 
     private void OpenPanel(GameObject panel)
@@ -46,6 +50,7 @@ public class HomeMenuUI : MonoBehaviour
         if (panel == null) return;
 
         // Đóng các panel khác để tránh chồng lên nhau
+        ClosePanel(_settingPanel);
         ClosePanel(_shopPanel);
         ClosePanel(_equipmentPanel);
         ClosePanel(_mapPanel);

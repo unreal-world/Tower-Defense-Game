@@ -47,11 +47,19 @@ public class UIManager : MonoBehaviour
     private void OnEnable()
     {
         LevelManager.OnGameOver += HandleGameOver;
+        LevelManager.OnFirstWaveStarted += HandleFirstWaveStarted;
     }
 
     private void OnDisable()
     {
         LevelManager.OnGameOver -= HandleGameOver;
+        LevelManager.OnFirstWaveStarted -= HandleFirstWaveStarted;
+    }
+
+    private void HandleFirstWaveStarted()
+    {
+        if (_openEquipmentBtn != null)
+            _openEquipmentBtn.gameObject.SetActive(false);
     }
 
     private void HandleGameOver()

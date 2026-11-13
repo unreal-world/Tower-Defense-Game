@@ -9,9 +9,11 @@ public class StartMenuUI : MonoBehaviour
     [SerializeField] private Button _settingBtn;
     [SerializeField] private Button _quitGameBtn;
 
+    [Header("Panels")]
+    [SerializeField] private GameObject _settingPanel;
+
     [Header("Scene Names")]
     [SerializeField] private string _homeSceneName = "Home";
-    [SerializeField] private string _settingSceneName = "Setting";
 
     private void Awake()
     {
@@ -24,6 +26,13 @@ public class StartMenuUI : MonoBehaviour
 
         if (_quitGameBtn == null)
             _quitGameBtn = FindButtonByName("QuitGameBtn");
+
+        if (_settingPanel == null)
+        {
+            SettingPanel settingPanel = FindObjectOfType<SettingPanel>(true);
+            if (settingPanel != null)
+                _settingPanel = settingPanel.gameObject;
+        }
     }
 
     private void Start()
@@ -54,10 +63,13 @@ public class StartMenuUI : MonoBehaviour
 
     public void OpenSetting()
     {
-        if (SceneTransitionManager.Instance != null)
-            SceneTransitionManager.Instance.LoadScene(_settingSceneName);
+        if (_settingPanel == null) return;
+
+        BaseUIPanel uiPanel = _settingPanel.GetComponent<BaseUIPanel>();
+        if (uiPanel != null)
+            uiPanel.ShowPanel();
         else
-            SceneManager.LoadScene(_settingSceneName);
+            _settingPanel.SetActive(true);
     }
 
     public void QuitGame()
