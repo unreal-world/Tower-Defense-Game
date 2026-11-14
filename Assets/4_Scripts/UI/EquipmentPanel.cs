@@ -8,6 +8,14 @@ public class EquipmentPanel : BaseUIPanel
     [SerializeField] private Button _closeBtn;
     [SerializeField] private HeroStatsUI _heroStatsUI;
 
+    private void Awake()
+    {
+        if (_heroStatsUI == null)
+        {
+            _heroStatsUI = GetComponentInChildren<HeroStatsUI>(true);
+        }
+    }
+
     private void Start()
     {
         if (_closeBtn != null)
@@ -20,6 +28,7 @@ public class EquipmentPanel : BaseUIPanel
     {
         // Lắng nghe khi quá trình kéo thả item kết thúc
         DraggableItem.OnItemDragEnd += RefreshEquipmentStats;
+        UpdateHeroStatsFromEquipment();
     }
 
     private void OnDisable()

@@ -23,6 +23,10 @@ public class ItemInfo
     public virtual void ApplyBonus(HeroManager hero)
     {
     }
+
+    public virtual void ApplyBonus(TroopInfo stats)
+    {
+    }
 }
 
 [Serializable]
@@ -38,6 +42,13 @@ public class WeaponInfo : ItemInfo
         hero.AddMaxDamageBonus(maxDamage);
         hero.AddAttackSpeedBonus(attackSpeed);
     }
+
+    public override void ApplyBonus(TroopInfo stats)
+    {
+        stats.minDamage += minDamage;
+        stats.maxDamage += maxDamage;
+        stats.attackSpeed += attackSpeed;
+    }
 }
 
 [Serializable]
@@ -48,6 +59,11 @@ public class ShieldInfo : ItemInfo
     public override void ApplyBonus(HeroManager hero)
     {
         hero.AddPhysicalResistanceBonus(physicalResistance);
+    }
+
+    public override void ApplyBonus(TroopInfo stats)
+    {
+        stats.physicalResistance += physicalResistance;
     }
 }
 
@@ -60,6 +76,11 @@ public class RingInfo : ItemInfo
     {
         hero.AddCritRateBonus(critRate);
     }
+
+    public override void ApplyBonus(TroopInfo stats)
+    {
+        stats.critRate += critRate;
+    }
 }
 
 [Serializable]
@@ -70,6 +91,11 @@ public class HelmetInfo : ItemInfo
     public override void ApplyBonus(HeroManager hero)
     {
         hero.AddMaxHealthBonus(maxHealth);
+    }
+
+    public override void ApplyBonus(TroopInfo stats)
+    {
+        stats.maxHealth += maxHealth;
     }
 }
 
@@ -82,6 +108,11 @@ public class ArmorInfo : ItemInfo
     {
         hero.AddMagicResistanceBonus(magicResistance);
     }
+
+    public override void ApplyBonus(TroopInfo stats)
+    {
+        stats.magicResistance += magicResistance;
+    }
 }
 
 [Serializable]
@@ -93,6 +124,11 @@ public class BootsInfo : ItemInfo
     {
         hero.AddMoveSpeedBonus(moveSpeed);
     }
+
+    public override void ApplyBonus(TroopInfo stats)
+    {
+        stats.moveSpeed += moveSpeed;
+    }
 }
 
 [Serializable]
@@ -103,6 +139,11 @@ public class AmuletInfo : ItemInfo
     public override void ApplyBonus(HeroManager hero)
     {
         hero.AddCritDamageBonus(critDamage);
+    }
+
+    public override void ApplyBonus(TroopInfo stats)
+    {
+        stats.critDamage += critDamage;
     }
 }
 

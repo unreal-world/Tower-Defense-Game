@@ -3525,6 +3525,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b1012cba5b373f4c88f6961ce3f0ef1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _heroDatabase: {fileID: 11400000, guid: eb371ea80c1a0f147b756f7b4dc6295f, type: 2}
+  _heroIndex: 0
   _heroNameText: {fileID: 640942914}
   _damageTypeText: {fileID: 549709372}
   _healthText: {fileID: 855019748}
