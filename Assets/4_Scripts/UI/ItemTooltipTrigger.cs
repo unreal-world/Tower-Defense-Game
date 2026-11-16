@@ -3,11 +3,18 @@ using UnityEngine.EventSystems;
 
 public class ItemTooltipTrigger : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
+    [SerializeField] private GameObject _tooltipPrefab;
     private DraggableItem _draggableItem;
 
     private void Awake()
     {
         _draggableItem = GetComponent<DraggableItem>();
+#if UNITY_EDITOR
+        if (_tooltipPrefab == null)
+        {
+            _tooltipPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/1_Prefabs/ItemTooltipBoard.prefab");
+        }
+#endif
     }
 
     public void OnPointerEnter(PointerEventData eventData)
@@ -15,9 +22,13 @@ public class ItemTooltipTrigger : MonoBehaviour, IPointerEnterHandler, IPointerE
         // Không hiện tooltip khi đang kéo item
         if (eventData.dragging) return;
 
-        if (_draggableItem != null && _draggableItem.ItemInfo != null && ItemTooltip.Instance != null)
+        if (_draggableItem != null && _draggableItem.ItemInfo != null)
         {
-            ItemTooltip.Instance.Show(_draggableItem.ItemInfo);
+            ItemTooltip tooltip = ItemTooltip.GetOrCreate(_tooltipPrefab, transform);
+            if (tooltip != null)
+            {
+                tooltip.Show(_draggableItem.ItemInfo);
+            }
         }
     }
 

@@ -4,40 +4,97 @@ using UnityEngine.UI;
 
 public class ItemTooltip : MonoBehaviour
 {
-    public static ItemTooltip Instance { get; private set; }
+    private static ItemTooltip _instance;
+    public static ItemTooltip Instance
+    {
+        get
+        {
+            if (_instance == null)
+            {
+                _instance = FindObjectOfType<ItemTooltip>(true);
+                if (_instance != null)
+                {
+                    _instance.InitializeIfNeeded();
+                }
+            }
+            return _instance;
+        }
+    }
 
     [SerializeField] private TextMeshProUGUI itemNameText;
     [SerializeField] private TextMeshProUGUI itemTypeText;
     [SerializeField] private TextMeshProUGUI itemDescriptionText;
     [SerializeField] private TextMeshProUGUI itemStatsText;
-    [SerializeField] private RectTransform rectTransform;
+
+    private RectTransform rectTransform;
 
     private Canvas _canvas;
+    private bool _isInitialized = false;
+
+    public static ItemTooltip GetOrCreate(GameObject tooltipPrefab, Transform requester)
+    {
+        if (Instance != null)
+            return _instance;
+
+        if (tooltipPrefab == null)
+            return null;
+
+        Canvas canvas = requester != null ? requester.GetComponentInParent<Canvas>() : null;
+        if (canvas == null)
+            canvas = FindObjectOfType<Canvas>();
+
+        if (canvas == null)
+            return null;
+
+        Canvas rootCanvas = canvas.rootCanvas != null ? canvas.rootCanvas : canvas;
+        GameObject obj = Instantiate(tooltipPrefab, rootCanvas.transform, false);
+        obj.name = tooltipPrefab.name;
+
+        _instance = obj.GetComponent<ItemTooltip>();
+        if (_instance != null)
+        {
+            _instance.InitializeIfNeeded();
+        }
+        return _instance;
+    }
 
     private void Awake()
     {
-        if (Instance == null)
+        if (_instance != null && _instance != this)
         {
-            Instance = this;
-        }
-        else
-        {
-            Destroy(this);
+            Destroy(gameObject);
             return;
         }
 
-        rectTransform = GetComponent<RectTransform>();
-        _canvas = GetComponentInParent<Canvas>();
+        _instance = this;
+        InitializeIfNeeded();
         Hide();
     }
 
-    private void Start()
+    private void InitializeIfNeeded()
     {
+        if (_isInitialized) return;
+        _isInitialized = true;
+
+        rectTransform = GetComponent<RectTransform>();
+        _canvas = GetComponentInParent<Canvas>();
+
+        Graphic[] graphics = GetComponentsInChildren<Graphic>(true);
+        foreach (var g in graphics)
+        {
+            g.raycastTarget = false;
+        }
+
+        DraggableItem.OnItemDragStart -= HandleItemDragStart;
         DraggableItem.OnItemDragStart += HandleItemDragStart;
     }
 
     private void OnDestroy()
     {
+        if (_instance == this)
+        {
+            _instance = null;
+        }
         DraggableItem.OnItemDragStart -= HandleItemDragStart;
     }
 
@@ -53,6 +110,8 @@ public class ItemTooltip : MonoBehaviour
     {
         if (itemInfo == null) return;
 
+        InitializeIfNeeded();
+        transform.SetAsLastSibling();
         gameObject.SetActive(true);
         itemNameText.text = itemInfo.itemName;
         itemTypeText.text = itemInfo.itemType.ToString();
@@ -78,6 +137,11 @@ public class ItemTooltip : MonoBehaviour
 
     private void FollowMouse()
     {
+        if (_canvas == null)
+            _canvas = GetComponentInParent<Canvas>();
+        if (_canvas == null || rectTransform == null)
+            return;
+
         Vector2 mousePosition = Input.mousePosition;
         Vector2 localPoint;
 
