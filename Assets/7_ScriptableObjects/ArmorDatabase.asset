@@ -17,20 +17,24 @@ MonoBehaviour:
   - id: armor01
     itemName: Iron Armor
     itemType: 2
+    price: 100
     description: test
     magicResistance: 5
   - id: armor02
     itemName: Silver Armor
     itemType: 2
+    price: 200
     description: test
-    magicResistance: 5
+    magicResistance: 8
   - id: armor03
     itemName: Golden Armor
     itemType: 2
+    price: 300
     description: test
-    magicResistance: 5
+    magicResistance: 12
   - id: armor04
     itemName: Platinum Armor
     itemType: 2
+    price: 400
     description: test
-    magicResistance: 5
+    magicResistance: 15

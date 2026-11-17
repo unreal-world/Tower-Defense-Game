@@ -17,20 +17,24 @@ MonoBehaviour:
   - id: shield01
     itemName: Iron Shield
     itemType: 3
+    price: 100
     description: test
     physicalResistance: 5
   - id: shield02
     itemName: Silver Shield
     itemType: 3
+    price: 200
     description: test
-    physicalResistance: 5
+    physicalResistance: 8
   - id: shield03
     itemName: Golden Shield
     itemType: 3
+    price: 300
     description: test
-    physicalResistance: 5
+    physicalResistance: 12
   - id: shield04
     itemName: Platinum Shield
     itemType: 3
+    price: 400
     description: test
-    physicalResistance: 5
+    physicalResistance: 15

@@ -17,20 +17,24 @@ MonoBehaviour:
   - id: amulet01
     itemName: Iron Amulet
     itemType: 6
+    price: 100
     description: test
     critDamage: 10
   - id: amulet02
     itemName: Silver Amulet
     itemType: 6
+    price: 200
     description: test
-    critDamage: 10
+    critDamage: 20
   - id: amulet03
     itemName: Golden Amulet
     itemType: 6
+    price: 300
     description: test
-    critDamage: 10
+    critDamage: 30
   - id: amulet04
     itemName: Platinum Amulet
     itemType: 6
+    price: 400
     description: test
-    critDamage: 10
+    critDamage: 40

@@ -17,20 +17,24 @@ MonoBehaviour:
   - id: helmet01
     itemName: Iron Helmet
     itemType: 1
+    price: 100
     description: test
     maxHealth: 10
   - id: helmet02
     itemName: Silver Helmet
     itemType: 1
+    price: 200
     description: test
     maxHealth: 20
   - id: helmet03
     itemName: Golden Helmet
     itemType: 1
+    price: 300
     description: test
     maxHealth: 30
   - id: helmet04
     itemName: Platinum Helmet
     itemType: 1
+    price: 400
     description: test
     maxHealth: 40

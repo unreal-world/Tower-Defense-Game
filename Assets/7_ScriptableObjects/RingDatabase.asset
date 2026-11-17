@@ -17,20 +17,24 @@ MonoBehaviour:
   - id: ring01
     itemName: Iron Ring
     itemType: 5
+    price: 100
     description: test
-    critRate: 5
+    critRate: 3
   - id: ring02
     itemName: Silver Ring
     itemType: 5
+    price: 200
     description: test
-    critRate: 5
+    critRate: 6
   - id: ring03
     itemName: Golden Ring
     itemType: 5
+    price: 300
     description: test
-    critRate: 5
+    critRate: 9
   - id: ring04
     itemName: Platinum Ring
     itemType: 5
+    price: 400
     description: test
-    critRate: 5
+    critRate: 12

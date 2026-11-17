@@ -5,10 +5,19 @@ public class ItemTooltipTrigger : MonoBehaviour, IPointerEnterHandler, IPointerE
 {
     [SerializeField] private GameObject _tooltipPrefab;
     private DraggableItem _draggableItem;
+    private ItemInfo _cachedItemInfo;
+
+    private ItemInfo TargetItemInfo => _cachedItemInfo != null
+        ? _cachedItemInfo
+        : (_draggableItem != null ? _draggableItem.ItemInfo : null);
 
     private void Awake()
     {
         _draggableItem = GetComponent<DraggableItem>();
+        if (_draggableItem != null)
+        {
+            _cachedItemInfo = _draggableItem.ItemInfo;
+        }
 #if UNITY_EDITOR
         if (_tooltipPrefab == null)
         {
@@ -17,17 +26,22 @@ public class ItemTooltipTrigger : MonoBehaviour, IPointerEnterHandler, IPointerE
 #endif
     }
 
+    public void SetItemInfo(ItemInfo info)
+    {
+        _cachedItemInfo = info;
+    }
+
     public void OnPointerEnter(PointerEventData eventData)
     {
-        // Không hiện tooltip khi đang kéo item
         if (eventData.dragging) return;
 
-        if (_draggableItem != null && _draggableItem.ItemInfo != null)
+        ItemInfo info = TargetItemInfo;
+        if (info != null)
         {
             ItemTooltip tooltip = ItemTooltip.GetOrCreate(_tooltipPrefab, transform);
             if (tooltip != null)
             {
-                tooltip.Show(_draggableItem.ItemInfo);
+                tooltip.Show(info);
             }
         }
     }
@@ -42,7 +56,6 @@ public class ItemTooltipTrigger : MonoBehaviour, IPointerEnterHandler, IPointerE
 
     private void OnDisable()
     {
-        // Ẩn tooltip nếu item bị disable/deactive đột ngột
         if (ItemTooltip.Instance != null)
         {
             ItemTooltip.Instance.Hide();

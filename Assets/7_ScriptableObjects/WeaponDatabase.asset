@@ -17,6 +17,7 @@ MonoBehaviour:
   - id: weapon01
     itemName: Iron Weapon
     itemType: 0
+    price: 100
     description: test
     minDamage: 5
     maxDamage: 10
@@ -24,21 +25,24 @@ MonoBehaviour:
   - id: weapon02
     itemName: Silver Weapon
     itemType: 0
+    price: 200
     description: test
-    minDamage: 5
-    maxDamage: 10
+    minDamage: 10
+    maxDamage: 15
     attackSpeed: 0.1
   - id: weapon03
     itemName: Golden Weapon
     itemType: 0
+    price: 300
     description: test
-    minDamage: 5
-    maxDamage: 10
+    minDamage: 15
+    maxDamage: 20
     attackSpeed: 0.1
   - id: weapon04
     itemName: Platinum Weapon
     itemType: 0
+    price: 400
     description: test
-    minDamage: 5
-    maxDamage: 10
+    minDamage: 20
+    maxDamage: 25
     attackSpeed: 0.1

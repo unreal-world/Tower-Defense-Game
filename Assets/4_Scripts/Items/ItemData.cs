@@ -18,6 +18,7 @@ public class ItemInfo
     public string id;
     public string itemName;
     public ItemType itemType;
+    public int price;
     [TextArea] public string description;
 
     public virtual void ApplyBonus(HeroManager hero)
