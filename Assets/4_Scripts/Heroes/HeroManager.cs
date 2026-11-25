@@ -19,6 +19,16 @@ public class HeroManager : TroopManager
     private float _bonusCritRate;
     private float _bonusCritDamage;
 
+    private void Awake()
+    {
+        EquipmentPanel equipPanel = FindObjectOfType<EquipmentPanel>(true);
+        if (equipPanel != null)
+        {
+            equipPanel.EnsureItemsLoadedFromSave();
+        }
+        UpdateEquipmentStats();
+    }
+
     protected override TroopInfo Stats
     {
         get

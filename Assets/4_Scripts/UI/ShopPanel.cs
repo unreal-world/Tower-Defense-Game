@@ -108,7 +108,16 @@ public class ShopPanel : BaseUIPanel
     {
         if (_isInitialized) return;
 
-        _currentMoney = _initialMoney;
+        // Đảm bảo EquipmentPanel đã khôi phục xong các trang bị từ dữ liệu lưu trước
+        EquipmentPanel equipPanel = FindObjectOfType<EquipmentPanel>(true);
+        if (equipPanel != null)
+        {
+            equipPanel.EnsureItemsLoadedFromSave();
+        }
+
+        // Nạp số tiền đã lưu (nếu lần đầu chơi sẽ khởi tạo bằng _initialMoney = 1000)
+        PlayerSaveManager.Load(_initialMoney);
+        _currentMoney = PlayerSaveManager.GetMoney(_initialMoney);
         UpdateMoneyText();
 
         if (_gridContainer == null || _slotPrefab == null || _itemPrefabs == null || _itemPrefabs.Count == 0)
@@ -133,6 +142,8 @@ public class ShopPanel : BaseUIPanel
             GameObject prefab = _itemPrefabs[i];
             if (prefab == null) continue;
 
+            bool alreadyPurchased = PlayerSaveManager.IsItemPurchased(prefab.name);
+
             // 1. Sinh ô ItemShopSlot vào Grid
             GameObject slotObj = Instantiate(_slotPrefab, _gridContainer, false);
             slotObj.name = $"ItemShopSlot_{prefab.name}";
@@ -151,15 +162,18 @@ public class ShopPanel : BaseUIPanel
                     price = draggable.ItemInfo.price;
                     ItemTooltipTrigger trigger = itemObj.GetComponent<ItemTooltipTrigger>();
                     if (trigger != null)
+                    {
                         trigger.SetItemInfo(draggable.ItemInfo);
+                        if (alreadyPurchased)
+                            trigger.enabled = false;
+                    }
                 }
-                // Gỡ DraggableItem trên kệ Shop để không chặn thao tác nhấn kéo cuộn của ScrollRect
                 Destroy(draggable);
             }
 
             UpdateSlotPriceText(slot, price);
 
-            // 3. Sinh nút BuyBtn (ưu tiên tìm trong ItemShopSlot nếu bạn gộp chung, nếu không thì sinh vào BuyBtn_GridLayoutGroup)
+            // 3. Sinh nút BuyBtn
             Button buyBtn = slot.GetComponentInChildren<Button>(true);
             if (buyBtn == null && _buyBtnContainer != null && _buyBtnPrefab != null)
             {
@@ -183,6 +197,13 @@ public class ShopPanel : BaseUIPanel
                 cb.disabledColor = Color.white;
                 buyBtn.colors = cb;
 
+                if (alreadyPurchased)
+                {
+                    TextMeshProUGUI btnText = buyBtn.GetComponentInChildren<TextMeshProUGUI>(true);
+                    if (btnText != null)
+                        btnText.text = "SOLD";
+                }
+
                 int index = _shopEntries.Count;
                 buyBtn.onClick.AddListener(() => TryBuyItem(index));
             }
@@ -196,7 +217,7 @@ public class ShopPanel : BaseUIPanel
                 buyButtonImage = buyBtnImg,
                 originalButtonColor = origColor,
                 price = price,
-                isPurchased = false
+                isPurchased = alreadyPurchased
             });
         }
 
@@ -211,16 +232,17 @@ public class ShopPanel : BaseUIPanel
         if (entry.isPurchased || _currentMoney < entry.price)
             return;
 
-        InventorySlot emptySlot = FindFirstEmptyInventorySlot();
+        InventorySlot emptySlot = FindFirstEmptyInventorySlot(out int emptySlotIndex);
         if (emptySlot == null)
         {
             Debug.LogWarning("[ShopPanel] Kho đồ (Inventory) đã đầy, không thể mua thêm!");
             return;
         }
 
-        // 1. Trừ tiền & cập nhật trạng thái đã mua
+        // 1. Trừ tiền, đánh dấu đã mua & lưu dữ liệu bền vững
         _currentMoney -= entry.price;
         entry.isPurchased = true;
+        PlayerSaveManager.RecordPurchase(entry.prefab.name, entry.price, emptySlotIndex);
 
         // Đổi chữ nút Buy thành SOLD
         if (entry.buyButton != null)
@@ -259,6 +281,7 @@ public class ShopPanel : BaseUIPanel
 
     public void RefreshShopUI()
     {
+        _currentMoney = PlayerSaveManager.GetMoney(_initialMoney);
         UpdateMoneyText();
 
         foreach (var entry in _shopEntries)
@@ -304,20 +327,28 @@ public class ShopPanel : BaseUIPanel
         cg.alpha = alpha;
     }
 
-    private InventorySlot FindFirstEmptyInventorySlot()
+    private InventorySlot FindFirstEmptyInventorySlot(out int slotIndex)
     {
+        slotIndex = -1;
         if (_itemZone == null)
             AutoBindReferences();
+
+        EquipmentPanel equipPanel = FindObjectOfType<EquipmentPanel>(true);
+        if (equipPanel != null)
+        {
+            equipPanel.EnsureItemsLoadedFromSave();
+        }
 
         InventorySlot[] slots = _itemZone != null
             ? _itemZone.GetComponentsInChildren<InventorySlot>(true)
             : FindObjectsOfType<InventorySlot>(true);
 
-        foreach (var slot in slots)
+        for (int i = 0; i < slots.Length; i++)
         {
-            if (slot.GetComponentInChildren<DraggableItem>(true) == null)
+            if (slots[i].GetComponentInChildren<DraggableItem>(true) == null)
             {
-                return slot;
+                slotIndex = i;
+                return slots[i];
             }
         }
         return null;
