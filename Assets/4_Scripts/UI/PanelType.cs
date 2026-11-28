@@ -6,5 +6,6 @@ public enum PanelType
     Settings,
     GameOver,
     Shop,
-    Map
+    Map,
+    Victory
 }

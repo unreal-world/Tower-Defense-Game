@@ -31,28 +31,60 @@ public class UIManager : MonoBehaviour
         // Đăng ký toàn bộ panels vào Registry Dictionary
         foreach (var panel in _allPanels)
         {
-            if (panel != null)
-            {
-                _panelRegistry[panel.PanelType] = panel;
+            RegisterPanel(panel);
+        }
 
-                // Mặc định ẩn tất cả panels khi bắt đầu game (trừ InGameHUD)
-                if (panel.PanelType != PanelType.InGameHUD)
+        // Tự động tìm thêm các BaseUIPanel có trong Scene phòng trường hợp chưa kéo vào _allPanels
+        BaseUIPanel[] scenePanels = FindObjectsOfType<BaseUIPanel>(true);
+        foreach (var panel in scenePanels)
+        {
+            RegisterPanel(panel);
+        }
+
+        // Nếu trong Scene có object VictoryPanel nhưng chưa kịp gắn script VictoryPanel
+        if (!_panelRegistry.ContainsKey(PanelType.Victory))
+        {
+            Canvas canvas = FindObjectOfType<Canvas>();
+            if (canvas != null)
+            {
+                Transform victoryTrans = canvas.transform.Find("VictoryPanel");
+                if (victoryTrans != null)
                 {
-                    panel.HidePanel();
+                    VictoryPanel vp = victoryTrans.GetComponent<VictoryPanel>();
+                    if (vp == null)
+                        vp = victoryTrans.gameObject.AddComponent<VictoryPanel>();
+                    RegisterPanel(vp);
                 }
             }
+        }
+    }
+
+    private void RegisterPanel(BaseUIPanel panel)
+    {
+        if (panel == null || panel.PanelType == PanelType.None) return;
+
+        if (!_panelRegistry.ContainsKey(panel.PanelType))
+        {
+            _panelRegistry[panel.PanelType] = panel;
+        }
+
+        if (panel.PanelType != PanelType.InGameHUD)
+        {
+            panel.HidePanel();
         }
     }
 
     private void OnEnable()
     {
         LevelManager.OnGameOver += HandleGameOver;
+        LevelManager.OnVictory += HandleVictory;
         LevelManager.OnFirstWaveStarted += HandleFirstWaveStarted;
     }
 
     private void OnDisable()
     {
         LevelManager.OnGameOver -= HandleGameOver;
+        LevelManager.OnVictory -= HandleVictory;
         LevelManager.OnFirstWaveStarted -= HandleFirstWaveStarted;
     }
 
@@ -65,6 +97,11 @@ public class UIManager : MonoBehaviour
     private void HandleGameOver()
     {
         ShowPanel(PanelType.GameOver);
+    }
+
+    private void HandleVictory()
+    {
+        ShowPanel(PanelType.Victory);
     }
 
     private void Start()

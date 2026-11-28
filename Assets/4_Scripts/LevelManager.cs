@@ -11,6 +11,9 @@ public class LevelManager : MonoBehaviour
     public static event Action<int> OnCurrencyChanged;
     public static event Action<int> OnHealthChanged;
     public static event Action OnGameOver;
+    public static event Action OnVictory;
+
+    public bool IsGameEnded { get; private set; } = false;
 
     [Header("Level Settings")]
     [SerializeField] private int _initialCurrency = 1000;
@@ -64,6 +67,7 @@ public class LevelManager : MonoBehaviour
         Time.timeScale = 1f;
         currency = _initialCurrency;
         HasWaveStarted = false;
+        IsGameEnded = false;
         
         OnCurrencyChanged?.Invoke(currency);
         OnHealthChanged?.Invoke(_levelHealth);
@@ -105,9 +109,22 @@ public class LevelManager : MonoBehaviour
 
     private void GameOver()
     {
+        if (IsGameEnded) return;
+        IsGameEnded = true;
+
         Time.timeScale = 0f;
         OnGameOver?.Invoke();
         Debug.Log("Game Over!");
+    }
+
+    public void Victory()
+    {
+        if (IsGameEnded || _levelHealth <= 0) return;
+        IsGameEnded = true;
+
+        Time.timeScale = 0f;
+        OnVictory?.Invoke();
+        Debug.Log("Victory!");
     }
 
     /// Hủy đăng ký Enemy đang tấn công target

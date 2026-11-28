@@ -42,14 +42,28 @@ public class EnemySpawner : MonoBehaviour
     private int _currentWaveIndex = 0;
     private Coroutine _waveCountdownCoroutine;
     private bool _isWaitingForButtonClick = false;
+    private int _aliveEnemies = 0;
+    private bool _allWavesSpawned = false;
     private readonly List<GameObject> _activeButtonInstances = new List<GameObject>();
 
     public int CurrentWaveIndex => _currentWaveIndex;
     public int TotalWaves => waves != null ? waves.Length : 0;
     public bool IsWaitingForWaveCall => _isWaitingForButtonClick;
 
+    private void OnEnable()
+    {
+        onEnemyDestroy.AddListener(HandleEnemyDestroyed);
+    }
+
+    private void OnDisable()
+    {
+        onEnemyDestroy.RemoveListener(HandleEnemyDestroyed);
+    }
+
     private void Start()
     {
+        _aliveEnemies = 0;
+        _allWavesSpawned = false;
         if (waves != null && waves.Length > 0)
         {
             StartNextWaveCountdown();
@@ -218,8 +232,16 @@ public class EnemySpawner : MonoBehaviour
 
         _currentWaveIndex++;
 
-        // Bắt đầu quy trình chờ cho wave tiếp theo ngay khi con quái cuối cùng của wave hiện tại spawn xong
-        StartNextWaveCountdown();
+        if (_currentWaveIndex >= waves.Length)
+        {
+            _allWavesSpawned = true;
+            CheckVictoryCondition();
+        }
+        else
+        {
+            // Bắt đầu quy trình chờ cho wave tiếp theo ngay khi con quái cuối cùng của wave hiện tại spawn xong
+            StartNextWaveCountdown();
+        }
     }
 
     private IEnumerator SpawnConfigRoutine(EnemySpawnConfig config, Action onComplete)
@@ -254,10 +276,28 @@ public class EnemySpawner : MonoBehaviour
         if (startPt == null) return;
 
         GameObject enemyObj = Instantiate(prefab, startPt.position, Quaternion.identity);
+        _aliveEnemies++;
         EnemyMovement enemyMovement = enemyObj.GetComponent<EnemyMovement>();
         if (enemyMovement != null)
         {
             enemyMovement.SetPathway(pathway);
+        }
+    }
+
+    private void HandleEnemyDestroyed()
+    {
+        _aliveEnemies = Mathf.Max(0, _aliveEnemies - 1);
+        CheckVictoryCondition();
+    }
+
+    private void CheckVictoryCondition()
+    {
+        if (!_allWavesSpawned || _aliveEnemies > 0)
+            return;
+
+        if (LevelManager.Instance != null && !LevelManager.Instance.IsGameEnded)
+        {
+            LevelManager.Instance.Victory();
         }
     }
 }

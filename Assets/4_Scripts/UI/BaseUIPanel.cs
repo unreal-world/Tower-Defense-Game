@@ -3,7 +3,7 @@ using UnityEngine;
 public abstract class BaseUIPanel : MonoBehaviour
 {
     [Header("Base Panel Settings")]
-    [SerializeField] private PanelType _panelType;
+    [SerializeField] protected PanelType _panelType;
     public PanelType PanelType => _panelType;
 
     public virtual void ShowPanel()
