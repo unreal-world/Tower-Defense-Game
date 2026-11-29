@@ -136,7 +136,7 @@ public class EquipmentPanel : BaseUIPanel
 #if UNITY_EDITOR
         if (panelSource == null)
         {
-            GameObject equipPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/1_Prefabs/EquipmentPanel.prefab");
+            GameObject equipPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/1_Prefabs/Panels/EquipmentPanel.prefab");
             if (equipPrefab != null)
                 panelSource = equipPrefab.GetComponent<EquipmentPanel>();
         }

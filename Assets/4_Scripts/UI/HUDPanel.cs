@@ -8,13 +8,19 @@ public class HUDPanel : BaseUIPanel
     [SerializeField] private TextMeshProUGUI _currencyText;
     [SerializeField] private TextMeshProUGUI _levelHealthText;
     [SerializeField] private Button _equipmentBtn;
+    [SerializeField] private Button _settingBtn;
+    [SerializeField] private Button _pauseBtn;
 
     private void Start()
     {
         if (_equipmentBtn != null)
-        {
             _equipmentBtn.onClick.AddListener(OpenEquipmentPanel);
-        }
+
+        if (_settingBtn != null)
+            _settingBtn.onClick.AddListener(OpenSettingPanel);
+
+        if (_pauseBtn != null)
+            _pauseBtn.onClick.AddListener(OpenPausePanel);
 
         SyncWithLevelManager();
     }
@@ -50,32 +56,36 @@ public class HUDPanel : BaseUIPanel
     private void OpenEquipmentPanel()
     {
         if (UIManager.Instance != null)
-        {
             UIManager.Instance.ShowPanel(PanelType.Equipment);
-        }
+    }
+
+    private void OpenSettingPanel()
+    {
+        if (UIManager.Instance != null)
+            UIManager.Instance.ShowPanel(PanelType.Settings);
+    }
+
+    private void OpenPausePanel()
+    {
+        if (UIManager.Instance != null)
+            UIManager.Instance.ShowPanel(PanelType.Pause);
     }
 
     private void HideEquipmentButton()
     {
         if (_equipmentBtn != null)
-        {
             _equipmentBtn.gameObject.SetActive(false);
-        }
     }
 
     private void UpdateCurrencyText(int currency)
     {
         if (_currencyText != null)
-        {
             _currencyText.text = $"Currency: {currency}";
-        }
     }
 
     private void UpdateLevelHealthText(int health)
     {
         if (_levelHealthText != null)
-        {
             _levelHealthText.text = $"Level Health: {health}";
-        }
     }
 }

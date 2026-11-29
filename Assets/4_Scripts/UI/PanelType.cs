@@ -7,5 +7,6 @@ public enum PanelType
     GameOver,
     Shop,
     Map,
-    Victory
+    Victory,
+    Pause
 }

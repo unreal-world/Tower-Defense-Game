@@ -15,6 +15,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject _victoryPanelPrefab;
     [SerializeField] private GameObject _gameOverPanelPrefab;
     [SerializeField] private GameObject _settingPanelPrefab;
+    [SerializeField] private GameObject _pausePanelPrefab;
 
     public GameObject EquipmentPanelPrefab => _equipmentPanelPrefab;
 
@@ -30,15 +31,17 @@ public class UIManager : MonoBehaviour
     private void AutoAssignPrefabsInEditor()
     {
         if (_hudPanelPrefab == null)
-            _hudPanelPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/1_Prefabs/HUDPanel.prefab");
+            _hudPanelPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/1_Prefabs/Panels/HUDPanel.prefab");
         if (_equipmentPanelPrefab == null)
-            _equipmentPanelPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/1_Prefabs/EquipmentPanel.prefab");
+            _equipmentPanelPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/1_Prefabs/Panels/EquipmentPanel.prefab");
         if (_victoryPanelPrefab == null)
-            _victoryPanelPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/1_Prefabs/VictoryPanel.prefab");
+            _victoryPanelPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/1_Prefabs/Panels/VictoryPanel.prefab");
         if (_gameOverPanelPrefab == null)
-            _gameOverPanelPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/1_Prefabs/GameOverPanel.prefab");
+            _gameOverPanelPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/1_Prefabs/Panels/GameOverPanel.prefab");
         if (_settingPanelPrefab == null)
-            _settingPanelPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/1_Prefabs/SettingPanel.prefab");
+            _settingPanelPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/1_Prefabs/Panels/SettingPanel.prefab");
+        if (_pausePanelPrefab == null)
+            _pausePanelPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/1_Prefabs/Panels/PausePanel.prefab");
     }
 #endif
 
@@ -54,6 +57,12 @@ public class UIManager : MonoBehaviour
 #if UNITY_EDITOR
         AutoAssignPrefabsInEditor();
 #endif
+
+        foreach (var scenePanel in FindObjectsOfType<BaseUIPanel>(true))
+        {
+            if (scenePanel != null && scenePanel.gameObject.scene.IsValid())
+                Destroy(scenePanel.gameObject);
+        }
 
         ShowPanel(PanelType.InGameHUD);
     }
@@ -132,6 +141,7 @@ public class UIManager : MonoBehaviour
             case PanelType.Victory:   return _victoryPanelPrefab;
             case PanelType.GameOver:  return _gameOverPanelPrefab;
             case PanelType.Settings:  return _settingPanelPrefab;
+            case PanelType.Pause:     return _pausePanelPrefab;
             default:                  return null;
         }
     }

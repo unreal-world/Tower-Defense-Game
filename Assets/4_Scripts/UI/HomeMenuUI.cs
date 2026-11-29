@@ -37,9 +37,9 @@ public class HomeMenuUI : MonoBehaviour
     private void AutoAssignPrefabsInEditor()
     {
         if (_settingPanelPrefab == null)
-            _settingPanelPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/1_Prefabs/SettingPanel.prefab");
+            _settingPanelPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/1_Prefabs/Panels/SettingPanel.prefab");
         if (_equipmentPanelPrefab == null)
-            _equipmentPanelPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/1_Prefabs/EquipmentPanel.prefab");
+            _equipmentPanelPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/1_Prefabs/Panels/EquipmentPanel.prefab");
     }
 #endif
 

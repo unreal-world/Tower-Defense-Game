@@ -21,7 +21,7 @@ public class ItemTooltipTrigger : MonoBehaviour, IPointerEnterHandler, IPointerE
 #if UNITY_EDITOR
         if (_tooltipPrefab == null)
         {
-            _tooltipPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/1_Prefabs/ItemTooltipBoard.prefab");
+            _tooltipPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/1_Prefabs/UI/ItemTooltipBoard.prefab");
         }
 #endif
     }
