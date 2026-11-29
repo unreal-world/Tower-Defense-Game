@@ -17,11 +17,12 @@ public class ShopPanel : BaseUIPanel
         public bool isPurchased;
     }
 
+    private const int MaxInventorySlots = 28;
+
     [Header("UI References")]
     [SerializeField] private Button _closeBtn;
     [SerializeField] private Transform _gridContainer;
     [SerializeField] private Transform _buyBtnContainer;
-    [SerializeField] private Transform _itemZone;
     [SerializeField] private TextMeshProUGUI _moneyText;
 
     [Header("Currency & Visual Settings")]
@@ -40,19 +41,12 @@ public class ShopPanel : BaseUIPanel
 
     private void Awake()
     {
-        AutoBindReferences();
-        EnsureInitialized();
-    }
-
-    private void Start()
-    {
         if (_closeBtn != null)
         {
             _closeBtn.onClick.AddListener(HidePanel);
         }
 
         EnsureInitialized();
-        RefreshShopUI();
     }
 
     public override void ShowPanel()
@@ -62,60 +56,10 @@ public class ShopPanel : BaseUIPanel
         RefreshShopUI();
     }
 
-    private void AutoBindReferences()
-    {
-        if (_gridContainer == null)
-        {
-            Transform itemGrid = FindDeepChild(transform, "ItemImg_GridLayoutGroup");
-            if (itemGrid != null)
-                _gridContainer = itemGrid;
-        }
-
-        if (_buyBtnContainer == null)
-        {
-            Transform btnGrid = FindDeepChild(transform, "BuyBtn_GridLayoutGroup");
-            if (btnGrid != null)
-                _buyBtnContainer = btnGrid;
-        }
-
-        if (_moneyText == null)
-        {
-            GameObject moneyObj = GameObject.Find("MoneyTxt");
-            if (moneyObj != null)
-                _moneyText = moneyObj.GetComponent<TextMeshProUGUI>();
-        }
-
-        if (_itemZone == null)
-        {
-            EquipmentPanel equipPanel = FindObjectOfType<EquipmentPanel>(true);
-            if (equipPanel != null)
-            {
-                Transform zone = FindDeepChild(equipPanel.transform, "ItemZone");
-                _itemZone = zone != null ? zone : equipPanel.transform;
-            }
-        }
-
-#if UNITY_EDITOR
-        if (_slotPrefab == null)
-            _slotPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/1_Prefabs/ItemShopSlot.prefab");
-
-        if (_buyBtnPrefab == null)
-            _buyBtnPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/1_Prefabs/BuyBtn.prefab");
-#endif
-    }
-
     private void EnsureInitialized()
     {
         if (_isInitialized) return;
 
-        // Đảm bảo EquipmentPanel đã khôi phục xong các trang bị từ dữ liệu lưu trước
-        EquipmentPanel equipPanel = FindObjectOfType<EquipmentPanel>(true);
-        if (equipPanel != null)
-        {
-            equipPanel.EnsureItemsLoadedFromSave();
-        }
-
-        // Nạp số tiền đã lưu (nếu lần đầu chơi sẽ khởi tạo bằng _initialMoney = 1000)
         PlayerSaveManager.Load(_initialMoney);
         _currentMoney = PlayerSaveManager.GetMoney(_initialMoney);
         UpdateMoneyText();
@@ -123,7 +67,7 @@ public class ShopPanel : BaseUIPanel
         if (_gridContainer == null || _slotPrefab == null || _itemPrefabs == null || _itemPrefabs.Count == 0)
             return;
 
-        // Xóa các ô mẫu đang đặt sẵn trong Grid trên Scene trước khi sinh động theo danh sách _itemPrefabs
+        // Xóa các ô mẫu đang đặt sẵn trong Grid trước khi sinh động theo danh sách _itemPrefabs
         for (int i = _gridContainer.childCount - 1; i >= 0; i--)
         {
             Destroy(_gridContainer.GetChild(i).gameObject);
@@ -232,19 +176,18 @@ public class ShopPanel : BaseUIPanel
         if (entry.isPurchased || _currentMoney < entry.price)
             return;
 
-        InventorySlot emptySlot = FindFirstEmptyInventorySlot(out int emptySlotIndex);
-        if (emptySlot == null)
+        int emptySlotIndex = FindFirstEmptyInventorySlotIndex();
+        if (emptySlotIndex < 0)
         {
             Debug.LogWarning("[ShopPanel] Kho đồ (Inventory) đã đầy, không thể mua thêm!");
             return;
         }
 
-        // 1. Trừ tiền, đánh dấu đã mua & lưu dữ liệu bền vững
+        // Trừ tiền, đánh dấu đã mua & lưu vào PlayerSaveManager (EquipmentPanel sẽ tự đồng bộ khi mở lên)
         _currentMoney -= entry.price;
         entry.isPurchased = true;
         PlayerSaveManager.RecordPurchase(entry.prefab.name, entry.price, emptySlotIndex);
 
-        // Đổi chữ nút Buy thành SOLD
         if (entry.buyButton != null)
         {
             TextMeshProUGUI btnText = entry.buyButton.GetComponentInChildren<TextMeshProUGUI>(true);
@@ -252,7 +195,6 @@ public class ShopPanel : BaseUIPanel
                 btnText.text = "SOLD";
         }
 
-        // Vô hiệu hóa Tooltip trên item đã mua ở kệ Shop
         if (entry.shopItemObject != null)
         {
             ItemTooltipTrigger tooltipTrigger = entry.shopItemObject.GetComponent<ItemTooltipTrigger>();
@@ -264,19 +206,29 @@ public class ShopPanel : BaseUIPanel
             ItemTooltip.Instance.Hide();
         }
 
-        // 2. Sinh item vào ô trống trong EquipmentPanel
-        GameObject purchasedItem = Instantiate(entry.prefab, emptySlot.transform, false);
-        purchasedItem.name = entry.prefab.name;
+        RefreshShopUI();
+    }
 
-        DraggableItem draggable = purchasedItem.GetComponent<DraggableItem>();
-        if (draggable != null)
+    private int FindFirstEmptyInventorySlotIndex()
+    {
+        HashSet<int> occupiedIndices = new HashSet<int>();
+        if (PlayerSaveManager.Data != null && PlayerSaveManager.Data.inventoryItems != null)
         {
-            draggable.enabled = true;
-            draggable.originalParent = emptySlot.transform;
+            foreach (var inv in PlayerSaveManager.Data.inventoryItems)
+            {
+                occupiedIndices.Add(inv.slotIndex);
+            }
         }
 
-        // 3. Cập nhật lại tiền và trạng thái tất cả các nút/item trong Shop
-        RefreshShopUI();
+        for (int i = 0; i < MaxInventorySlots; i++)
+        {
+            if (!occupiedIndices.Contains(i))
+            {
+                return i;
+            }
+        }
+
+        return -1;
     }
 
     public void RefreshShopUI()
@@ -327,33 +279,6 @@ public class ShopPanel : BaseUIPanel
         cg.alpha = alpha;
     }
 
-    private InventorySlot FindFirstEmptyInventorySlot(out int slotIndex)
-    {
-        slotIndex = -1;
-        if (_itemZone == null)
-            AutoBindReferences();
-
-        EquipmentPanel equipPanel = FindObjectOfType<EquipmentPanel>(true);
-        if (equipPanel != null)
-        {
-            equipPanel.EnsureItemsLoadedFromSave();
-        }
-
-        InventorySlot[] slots = _itemZone != null
-            ? _itemZone.GetComponentsInChildren<InventorySlot>(true)
-            : FindObjectsOfType<InventorySlot>(true);
-
-        for (int i = 0; i < slots.Length; i++)
-        {
-            if (slots[i].GetComponentInChildren<DraggableItem>(true) == null)
-            {
-                slotIndex = i;
-                return slots[i];
-            }
-        }
-        return null;
-    }
-
     private void UpdateMoneyText()
     {
         if (_moneyText != null)
@@ -375,19 +300,5 @@ public class ShopPanel : BaseUIPanel
             priceTxt.raycastTarget = false;
             priceTxt.transform.SetAsLastSibling();
         }
-    }
-
-    private Transform FindDeepChild(Transform parent, string childName)
-    {
-        foreach (Transform child in parent)
-        {
-            if (child.name == childName)
-                return child;
-
-            Transform found = FindDeepChild(child, childName);
-            if (found != null)
-                return found;
-        }
-        return null;
     }
 }

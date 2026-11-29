@@ -5,7 +5,30 @@ using DG.Tweening;
 
 public class SceneTransitionManager : MonoBehaviour
 {
-    public static SceneTransitionManager Instance { get; private set; }
+    private static SceneTransitionManager _instance;
+    public static SceneTransitionManager Instance
+    {
+        get
+        {
+            if (_instance == null)
+            {
+                _instance = FindObjectOfType<SceneTransitionManager>();
+#if UNITY_EDITOR
+                if (_instance == null && Application.isPlaying)
+                {
+                    GameObject prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/1_Prefabs/SceneTransitionManager.prefab");
+                    if (prefab != null)
+                    {
+                        GameObject obj = Instantiate(prefab);
+                        obj.name = prefab.name;
+                        _instance = obj.GetComponent<SceneTransitionManager>();
+                    }
+                }
+#endif
+            }
+            return _instance;
+        }
+    }
 
     [SerializeField] private CanvasGroup _canvasGroup;
     [SerializeField] private float _defaultDuration = 0.5f;
@@ -14,13 +37,13 @@ public class SceneTransitionManager : MonoBehaviour
 
     private void Awake()
     {
-        if (Instance != null && Instance != this)
+        if (_instance != null && _instance != this)
         {
             Destroy(gameObject);
             return;
         }
 
-        Instance = this;
+        _instance = this;
         DontDestroyOnLoad(gameObject);
     }
 

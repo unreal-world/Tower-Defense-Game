@@ -4,53 +4,52 @@ using UnityEngine.UI;
 
 public class StartMenuUI : MonoBehaviour
 {
+    [Header("Target Canvas (Auto-found if empty)")]
+    [SerializeField] private Canvas _mainCanvas;
+
     [Header("Buttons")]
     [SerializeField] private Button _startBtn;
     [SerializeField] private Button _settingBtn;
     [SerializeField] private Button _quitGameBtn;
 
-    [Header("Panels")]
-    [SerializeField] private GameObject _settingPanel;
+    [Header("Panel Prefabs (Loaded via Code)")]
+    [SerializeField] private GameObject _settingPanelPrefab;
 
     [Header("Scene Names")]
     [SerializeField] private string _homeSceneName = "Home";
 
+    private GameObject _settingPanelInstance;
+
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+        AutoAssignPrefabsInEditor();
+    }
+
+    private void AutoAssignPrefabsInEditor()
+    {
+        if (_settingPanelPrefab == null)
+            _settingPanelPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/1_Prefabs/SettingPanel.prefab");
+    }
+#endif
+
     private void Awake()
     {
-        // Tự động tìm Button nếu chưa kéo thả trong Inspector
-        if (_startBtn == null)
-            _startBtn = FindButtonByName("StartBtn");
-
-        if (_settingBtn == null)
-            _settingBtn = FindButtonByName("SettingBtn");
-
-        if (_quitGameBtn == null)
-            _quitGameBtn = FindButtonByName("QuitGameBtn");
-
-        if (_settingPanel == null)
-        {
-            SettingPanel settingPanel = FindObjectOfType<SettingPanel>(true);
-            if (settingPanel != null)
-                _settingPanel = settingPanel.gameObject;
-        }
+#if UNITY_EDITOR
+        AutoAssignPrefabsInEditor();
+#endif
     }
 
     private void Start()
     {
         if (_startBtn != null)
-        {
             _startBtn.onClick.AddListener(StartGame);
-        }
 
         if (_settingBtn != null)
-        {
             _settingBtn.onClick.AddListener(OpenSetting);
-        }
 
         if (_quitGameBtn != null)
-        {
             _quitGameBtn.onClick.AddListener(QuitGame);
-        }
     }
 
     public void StartGame()
@@ -63,13 +62,42 @@ public class StartMenuUI : MonoBehaviour
 
     public void OpenSetting()
     {
-        if (_settingPanel == null) return;
+        if (_settingPanelInstance == null && _settingPanelPrefab != null)
+        {
+            Canvas targetCanvas = FindTargetCanvas();
+            Transform parent = targetCanvas != null ? targetCanvas.transform : null;
 
-        BaseUIPanel uiPanel = _settingPanel.GetComponent<BaseUIPanel>();
+            _settingPanelInstance = Instantiate(_settingPanelPrefab, parent, false);
+            _settingPanelInstance.name = _settingPanelPrefab.name;
+        }
+
+        if (_settingPanelInstance == null) return;
+
+        _settingPanelInstance.transform.SetAsLastSibling();
+
+        BaseUIPanel uiPanel = _settingPanelInstance.GetComponent<BaseUIPanel>();
         if (uiPanel != null)
             uiPanel.ShowPanel();
         else
-            _settingPanel.SetActive(true);
+            _settingPanelInstance.SetActive(true);
+    }
+
+    private Canvas FindTargetCanvas()
+    {
+        if (_mainCanvas != null) return _mainCanvas;
+
+        Canvas[] canvases = FindObjectsOfType<Canvas>(true);
+        foreach (var c in canvases)
+        {
+            if (c == null || !c.gameObject.scene.IsValid()) continue;
+            if (c.GetComponentInParent<SceneTransitionManager>() != null) continue;
+            if (c.renderMode == RenderMode.WorldSpace) continue;
+
+            _mainCanvas = c.rootCanvas != null ? c.rootCanvas : c;
+            return _mainCanvas;
+        }
+
+        return null;
     }
 
     public void QuitGame()
@@ -80,18 +108,4 @@ public class StartMenuUI : MonoBehaviour
         Application.Quit();
 #endif
     }
-
-    private Button FindButtonByName(string buttonName)
-    {
-        Button[] buttons = GetComponentsInChildren<Button>(true);
-        foreach (var btn in buttons)
-        {
-            if (btn.gameObject.name == buttonName)
-            {
-                return btn;
-            }
-        }
-        return null;
-    }
 }
-

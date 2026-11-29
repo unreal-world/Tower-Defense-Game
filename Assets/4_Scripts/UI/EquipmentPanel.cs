@@ -12,53 +12,18 @@ public class EquipmentPanel : BaseUIPanel
     [Header("All Item Prefabs (For Loading Saved Items)")]
     [SerializeField] private List<GameObject> _itemPrefabs = new List<GameObject>();
 
-    private bool _hasLoadedFromSave = false;
-
     private void Awake()
-    {
-        if (_heroStatsUI == null)
-        {
-            _heroStatsUI = GetComponentInChildren<HeroStatsUI>(true);
-        }
-
-        if (_itemZone == null)
-        {
-            Transform zone = transform.Find("ItemZone");
-            _itemZone = zone != null ? zone : transform;
-        }
-
-#if UNITY_EDITOR
-        if (_itemPrefabs == null || _itemPrefabs.Count == 0)
-        {
-            _itemPrefabs = new List<GameObject>();
-            string[] guids = UnityEditor.AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/1_Prefabs/Items" });
-            foreach (string guid in guids)
-            {
-                string path = UnityEditor.AssetDatabase.GUIDToAssetPath(guid);
-                GameObject prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(path);
-                if (prefab != null)
-                    _itemPrefabs.Add(prefab);
-            }
-        }
-#endif
-
-        EnsureItemsLoadedFromSave();
-    }
-
-    private void Start()
     {
         if (_closeBtn != null)
         {
             _closeBtn.onClick.AddListener(HidePanel);
         }
-
-        EnsureItemsLoadedFromSave();
     }
 
     private void OnEnable()
     {
         DraggableItem.OnItemDragEnd += RefreshEquipmentStats;
-        EnsureItemsLoadedFromSave();
+        SyncItemsFromSave();
         UpdateHeroStatsFromEquipment();
     }
 
@@ -70,39 +35,14 @@ public class EquipmentPanel : BaseUIPanel
     public override void ShowPanel()
     {
         base.ShowPanel();
-        EnsureItemsLoadedFromSave();
+        SyncItemsFromSave();
         UpdateHeroStatsFromEquipment();
     }
 
-    public void EnsureItemsLoadedFromSave()
+    public void SyncItemsFromSave()
     {
-        if (_hasLoadedFromSave) return;
-
-        if (_itemZone == null)
-        {
-            Transform zone = transform.Find("ItemZone");
-            _itemZone = zone != null ? zone : transform;
-        }
-
-#if UNITY_EDITOR
-        if (_itemPrefabs == null || _itemPrefabs.Count == 0)
-        {
-            _itemPrefabs = new List<GameObject>();
-            string[] guids = UnityEditor.AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/1_Prefabs/Items" });
-            foreach (string guid in guids)
-            {
-                string path = UnityEditor.AssetDatabase.GUIDToAssetPath(guid);
-                GameObject prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(path);
-                if (prefab != null)
-                    _itemPrefabs.Add(prefab);
-            }
-        }
-#endif
-
-        if (_itemPrefabs == null || _itemPrefabs.Count == 0)
+        if (_itemZone == null || _itemPrefabs == null || _itemPrefabs.Count == 0)
             return;
-
-        _hasLoadedFromSave = true;
 
         InventorySlot[] inventorySlots = _itemZone.GetComponentsInChildren<InventorySlot>(true);
         EquipSlot[] equipSlots = GetComponentsInChildren<EquipSlot>(true);
@@ -150,13 +90,75 @@ public class EquipmentPanel : BaseUIPanel
         }
     }
 
+    public static void ApplySavedEquippedBonuses(HeroManager hero)
+    {
+        if (hero == null) return;
+
+        PlayerSaveData saveData = PlayerSaveManager.Data;
+        if (saveData == null || saveData.equippedItems == null) return;
+
+        foreach (var savedEquip in saveData.equippedItems)
+        {
+            ItemInfo info = ResolveItemInfoByPrefabName(savedEquip.itemPrefabName);
+            if (info != null)
+            {
+                info.ApplyBonus(hero);
+            }
+        }
+    }
+
+    public static void ApplySavedEquippedBonuses(TroopInfo stats)
+    {
+        if (stats == null) return;
+
+        PlayerSaveData saveData = PlayerSaveManager.Data;
+        if (saveData == null || saveData.equippedItems == null) return;
+
+        foreach (var savedEquip in saveData.equippedItems)
+        {
+            ItemInfo info = ResolveItemInfoByPrefabName(savedEquip.itemPrefabName);
+            if (info != null)
+            {
+                info.ApplyBonus(stats);
+            }
+        }
+    }
+
+    private static ItemInfo ResolveItemInfoByPrefabName(string prefabName)
+    {
+        if (string.IsNullOrEmpty(prefabName)) return null;
+
+        EquipmentPanel panelSource = FindObjectOfType<EquipmentPanel>(true);
+        if (panelSource == null && UIManager.Instance != null && UIManager.Instance.EquipmentPanelPrefab != null)
+        {
+            panelSource = UIManager.Instance.EquipmentPanelPrefab.GetComponent<EquipmentPanel>();
+        }
+#if UNITY_EDITOR
+        if (panelSource == null)
+        {
+            GameObject equipPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/1_Prefabs/EquipmentPanel.prefab");
+            if (equipPrefab != null)
+                panelSource = equipPrefab.GetComponent<EquipmentPanel>();
+        }
+#endif
+
+        if (panelSource != null)
+        {
+            GameObject itemPrefab = panelSource.FindItemPrefabByName(prefabName);
+            if (itemPrefab != null)
+            {
+                DraggableItem draggable = itemPrefab.GetComponent<DraggableItem>();
+                if (draggable != null)
+                    return draggable.ItemInfo;
+            }
+        }
+
+        return null;
+    }
+
     public void SaveCurrentEquipmentLayout()
     {
-        if (_itemZone == null)
-        {
-            Transform zone = transform.Find("ItemZone");
-            _itemZone = zone != null ? zone : transform;
-        }
+        if (_itemZone == null) return;
 
         InventorySlot[] inventorySlots = _itemZone.GetComponentsInChildren<InventorySlot>(true);
         EquipSlot[] equipSlots = GetComponentsInChildren<EquipSlot>(true);
@@ -176,7 +178,7 @@ public class EquipmentPanel : BaseUIPanel
         }
     }
 
-    private GameObject FindItemPrefabByName(string prefabName)
+    public GameObject FindItemPrefabByName(string prefabName)
     {
         if (string.IsNullOrEmpty(prefabName) || _itemPrefabs == null)
             return null;

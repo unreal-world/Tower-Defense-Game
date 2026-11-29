@@ -18,11 +18,13 @@ public class LevelManager : MonoBehaviour
     [Header("Level Settings")]
     [SerializeField] private int _initialCurrency = 1000;
     [SerializeField] private int _levelHealth = 20;
+    [SerializeField] private float _endGameDelay = 1f;
 
     public Pathway[] paths;
     public Collider2D walkableAreaCollider;
 
     public int currency { get; private set; }
+    public int LevelHealth => _levelHealth;
     public static event Action OnFirstWaveStarted;
 
     private bool _hasWaveStarted = false;
@@ -68,7 +70,7 @@ public class LevelManager : MonoBehaviour
         currency = _initialCurrency;
         HasWaveStarted = false;
         IsGameEnded = false;
-        
+
         OnCurrencyChanged?.Invoke(currency);
         OnHealthChanged?.Invoke(_levelHealth);
     }
@@ -112,9 +114,10 @@ public class LevelManager : MonoBehaviour
         if (IsGameEnded) return;
         IsGameEnded = true;
 
-        Time.timeScale = 0f;
-        OnGameOver?.Invoke();
-        Debug.Log("Game Over!");
+        EnemySpawner spawner = FindObjectOfType<EnemySpawner>();
+        if (spawner != null) spawner.StopSpawner();
+
+        StartCoroutine(EndGameRoutine(isVictory: false));
     }
 
     public void Victory()
@@ -122,9 +125,31 @@ public class LevelManager : MonoBehaviour
         if (IsGameEnded || _levelHealth <= 0) return;
         IsGameEnded = true;
 
+        EnemySpawner spawner = FindObjectOfType<EnemySpawner>();
+        if (spawner != null) spawner.StopSpawner();
+
+        StartCoroutine(EndGameRoutine(isVictory: true));
+    }
+
+    private IEnumerator EndGameRoutine(bool isVictory)
+    {
+        if (_endGameDelay > 0f)
+        {
+            yield return new WaitForSecondsRealtime(_endGameDelay);
+        }
+
         Time.timeScale = 0f;
-        OnVictory?.Invoke();
-        Debug.Log("Victory!");
+
+        if (isVictory)
+        {
+            OnVictory?.Invoke();
+            Debug.Log("Victory!");
+        }
+        else
+        {
+            OnGameOver?.Invoke();
+            Debug.Log("Game Over!");
+        }
     }
 
     /// Hủy đăng ký Enemy đang tấn công target

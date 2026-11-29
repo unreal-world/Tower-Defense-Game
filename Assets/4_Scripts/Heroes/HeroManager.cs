@@ -21,11 +21,6 @@ public class HeroManager : TroopManager
 
     private void Awake()
     {
-        EquipmentPanel equipPanel = FindObjectOfType<EquipmentPanel>(true);
-        if (equipPanel != null)
-        {
-            equipPanel.EnsureItemsLoadedFromSave();
-        }
         UpdateEquipmentStats();
     }
 
@@ -61,14 +56,23 @@ public class HeroManager : TroopManager
         // Tìm tất cả các EquipSlot trong Scene (bao gồm cả các slot bị ẩn)
         EquipSlot[] equipSlots = FindObjectsOfType<EquipSlot>(true);
 
-        foreach (var slot in equipSlots)
+        if (equipSlots != null && equipSlots.Length > 0)
         {
-            // Lấy item đang nằm trong slot trang bị này
-            DraggableItem item = slot.GetComponentInChildren<DraggableItem>();
-            if (item != null)
+            foreach (var slot in equipSlots)
             {
-                AddEquipmentBonus(item);
+                // Lấy item đang nằm trong slot trang bị này
+                DraggableItem item = slot.GetComponentInChildren<DraggableItem>();
+                if (item != null)
+                {
+                    AddEquipmentBonus(item);
+                }
             }
+        }
+        else
+        {
+            // Nếu EquipmentPanel chưa được sinh ra trên Scene (vì chỉ load từ Prefab khi bấm nút),
+            // nạp trực tiếp chỉ số từ các trang bị đã lưu trong PlayerSaveManager
+            EquipmentPanel.ApplySavedEquippedBonuses(this);
         }
     }
 

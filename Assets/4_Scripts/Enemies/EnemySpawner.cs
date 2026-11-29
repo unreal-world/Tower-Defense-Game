@@ -53,11 +53,22 @@ public class EnemySpawner : MonoBehaviour
     private void OnEnable()
     {
         onEnemyDestroy.AddListener(HandleEnemyDestroyed);
+        LevelManager.OnGameOver += StopSpawner;
+        LevelManager.OnVictory += StopSpawner;
     }
 
     private void OnDisable()
     {
         onEnemyDestroy.RemoveListener(HandleEnemyDestroyed);
+        LevelManager.OnGameOver -= StopSpawner;
+        LevelManager.OnVictory -= StopSpawner;
+    }
+
+    public void StopSpawner()
+    {
+        _isWaitingForButtonClick = false;
+        StopAllCoroutines();
+        ClearActiveButtons();
     }
 
     private void Start()

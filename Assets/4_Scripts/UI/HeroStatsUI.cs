@@ -79,13 +79,20 @@ public class HeroStatsUI : MonoBehaviour
         };
 
         EquipSlot[] equipSlots = FindObjectsOfType<EquipSlot>(true);
-        foreach (var slot in equipSlots)
+        if (equipSlots != null && equipSlots.Length > 0)
         {
-            DraggableItem item = slot.GetComponentInChildren<DraggableItem>();
-            if (item != null && item.ItemInfo != null)
+            foreach (var slot in equipSlots)
             {
-                item.ItemInfo.ApplyBonus(stats);
+                DraggableItem item = slot.GetComponentInChildren<DraggableItem>();
+                if (item != null && item.ItemInfo != null)
+                {
+                    item.ItemInfo.ApplyBonus(stats);
+                }
             }
+        }
+        else
+        {
+            EquipmentPanel.ApplySavedEquippedBonuses(stats);
         }
 
         return stats;

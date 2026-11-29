@@ -1,23 +1,46 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.UI;
 
 public class UIManager : MonoBehaviour
 {
     public static UIManager Instance { get; private set; }
 
-    [Header("All Panels in Scene")]
-    [SerializeField] private List<BaseUIPanel> _allPanels;
+    [Header("Target Canvas (Auto-found if empty)")]
+    [SerializeField] private Canvas _mainCanvas;
 
-    [Header("Panel Shortcut Buttons")]
-    [SerializeField] private Button _openEquipmentBtn;
+    [Header("Panel Prefabs")]
+    [SerializeField] private GameObject _hudPanelPrefab;
+    [SerializeField] private GameObject _equipmentPanelPrefab;
+    [SerializeField] private GameObject _victoryPanelPrefab;
+    [SerializeField] private GameObject _gameOverPanelPrefab;
+    [SerializeField] private GameObject _settingPanelPrefab;
 
-    private Dictionary<PanelType, BaseUIPanel> _panelRegistry = new Dictionary<PanelType, BaseUIPanel>();
-    private Stack<BaseUIPanel> _panelHistory = new Stack<BaseUIPanel>();
+    public GameObject EquipmentPanelPrefab => _equipmentPanelPrefab;
 
+    private readonly Dictionary<PanelType, BaseUIPanel> _panelRegistry = new Dictionary<PanelType, BaseUIPanel>();
     private bool _isHoveringUI;
+
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+        AutoAssignPrefabsInEditor();
+    }
+
+    private void AutoAssignPrefabsInEditor()
+    {
+        if (_hudPanelPrefab == null)
+            _hudPanelPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/1_Prefabs/HUDPanel.prefab");
+        if (_equipmentPanelPrefab == null)
+            _equipmentPanelPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/1_Prefabs/EquipmentPanel.prefab");
+        if (_victoryPanelPrefab == null)
+            _victoryPanelPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/1_Prefabs/VictoryPanel.prefab");
+        if (_gameOverPanelPrefab == null)
+            _gameOverPanelPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/1_Prefabs/GameOverPanel.prefab");
+        if (_settingPanelPrefab == null)
+            _settingPanelPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/1_Prefabs/SettingPanel.prefab");
+    }
+#endif
 
     private void Awake()
     {
@@ -28,112 +51,107 @@ public class UIManager : MonoBehaviour
         }
         Instance = this;
 
-        // Đăng ký toàn bộ panels vào Registry Dictionary
-        foreach (var panel in _allPanels)
-        {
-            RegisterPanel(panel);
-        }
+#if UNITY_EDITOR
+        AutoAssignPrefabsInEditor();
+#endif
 
-        // Tự động tìm thêm các BaseUIPanel có trong Scene phòng trường hợp chưa kéo vào _allPanels
-        BaseUIPanel[] scenePanels = FindObjectsOfType<BaseUIPanel>(true);
-        foreach (var panel in scenePanels)
-        {
-            RegisterPanel(panel);
-        }
-
-        // Nếu trong Scene có object VictoryPanel nhưng chưa kịp gắn script VictoryPanel
-        if (!_panelRegistry.ContainsKey(PanelType.Victory))
-        {
-            Canvas canvas = FindObjectOfType<Canvas>();
-            if (canvas != null)
-            {
-                Transform victoryTrans = canvas.transform.Find("VictoryPanel");
-                if (victoryTrans != null)
-                {
-                    VictoryPanel vp = victoryTrans.GetComponent<VictoryPanel>();
-                    if (vp == null)
-                        vp = victoryTrans.gameObject.AddComponent<VictoryPanel>();
-                    RegisterPanel(vp);
-                }
-            }
-        }
-    }
-
-    private void RegisterPanel(BaseUIPanel panel)
-    {
-        if (panel == null || panel.PanelType == PanelType.None) return;
-
-        if (!_panelRegistry.ContainsKey(panel.PanelType))
-        {
-            _panelRegistry[panel.PanelType] = panel;
-        }
-
-        if (panel.PanelType != PanelType.InGameHUD)
-        {
-            panel.HidePanel();
-        }
+        ShowPanel(PanelType.InGameHUD);
     }
 
     private void OnEnable()
     {
         LevelManager.OnGameOver += HandleGameOver;
         LevelManager.OnVictory += HandleVictory;
-        LevelManager.OnFirstWaveStarted += HandleFirstWaveStarted;
     }
 
     private void OnDisable()
     {
         LevelManager.OnGameOver -= HandleGameOver;
         LevelManager.OnVictory -= HandleVictory;
-        LevelManager.OnFirstWaveStarted -= HandleFirstWaveStarted;
     }
 
-    private void HandleFirstWaveStarted()
-    {
-        if (_openEquipmentBtn != null)
-            _openEquipmentBtn.gameObject.SetActive(false);
-    }
+    private void HandleGameOver() => ShowPanel(PanelType.GameOver);
 
-    private void HandleGameOver()
-    {
-        ShowPanel(PanelType.GameOver);
-    }
+    private void HandleVictory() => ShowPanel(PanelType.Victory);
 
-    private void HandleVictory()
+    public void ShowPanel(PanelType type)
     {
-        ShowPanel(PanelType.Victory);
-    }
-
-    private void Start()
-    {
-        if (_openEquipmentBtn != null)
+        if (!_panelRegistry.TryGetValue(type, out var panel) || panel == null)
         {
-            _openEquipmentBtn.onClick.AddListener(() => ShowPanel(PanelType.Equipment));
+            panel = SpawnPanelFromPrefab(type);
         }
-    }
 
-    public void ShowPanel(PanelType type, bool keepInHistory = true)
-    {
-        if (!_panelRegistry.TryGetValue(type, out var panel))
+        if (panel == null)
         {
-            Debug.LogWarning($"Không tìm thấy Panel với Type: {type}");
+            Debug.LogWarning($"Không tìm thấy Prefab cho PanelType: {type}");
             return;
         }
 
-        panel.ShowPanel();
-
-        if (keepInHistory)
+        if (type != PanelType.InGameHUD)
         {
-            _panelHistory.Push(panel);
+            panel.transform.SetAsLastSibling();
         }
+
+        panel.ShowPanel();
     }
 
     public void HidePanel(PanelType type)
     {
-        if (_panelRegistry.TryGetValue(type, out var panel))
+        if (_panelRegistry.TryGetValue(type, out var panel) && panel != null)
         {
             panel.HidePanel();
         }
+    }
+
+    private BaseUIPanel SpawnPanelFromPrefab(PanelType type)
+    {
+        GameObject prefab = GetPrefabForPanelType(type);
+        if (prefab == null) return null;
+
+        Canvas targetCanvas = FindTargetCanvas();
+        Transform parent = targetCanvas != null ? targetCanvas.transform : null;
+
+        GameObject instance = Instantiate(prefab, parent, false);
+        instance.name = prefab.name;
+
+        BaseUIPanel panel = instance.GetComponent<BaseUIPanel>();
+        if (panel != null)
+        {
+            _panelRegistry[type] = panel;
+        }
+
+        return panel;
+    }
+
+    private GameObject GetPrefabForPanelType(PanelType type)
+    {
+        switch (type)
+        {
+            case PanelType.InGameHUD: return _hudPanelPrefab;
+            case PanelType.Equipment: return _equipmentPanelPrefab;
+            case PanelType.Victory:   return _victoryPanelPrefab;
+            case PanelType.GameOver:  return _gameOverPanelPrefab;
+            case PanelType.Settings:  return _settingPanelPrefab;
+            default:                  return null;
+        }
+    }
+
+    private Canvas FindTargetCanvas()
+    {
+        if (_mainCanvas != null) return _mainCanvas;
+
+        Canvas[] canvases = FindObjectsOfType<Canvas>(true);
+        foreach (var c in canvases)
+        {
+            if (c == null || !c.gameObject.scene.IsValid()) continue;
+            if (c.GetComponentInParent<SceneTransitionManager>() != null) continue;
+            if (c.renderMode == RenderMode.WorldSpace) continue;
+
+            _mainCanvas = c.rootCanvas != null ? c.rootCanvas : c;
+            return _mainCanvas;
+        }
+
+        return null;
     }
 
     public void SetHoveringState(bool state)
@@ -144,12 +162,6 @@ public class UIManager : MonoBehaviour
     public bool IsHoveringUI()
     {
         if (_isHoveringUI) return true;
-
-        if (EventSystem.current != null)
-        {
-            return EventSystem.current.IsPointerOverGameObject();
-        }
-
-        return false;
+        return EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
     }
 }
