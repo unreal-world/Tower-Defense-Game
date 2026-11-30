@@ -60,6 +60,8 @@ public class ShopPanel : BaseUIPanel
     {
         if (_isInitialized) return;
 
+        EnsureScrollViewportRaycastable();
+
         PlayerSaveManager.Load(_initialMoney);
         _currentMoney = PlayerSaveManager.GetMoney(_initialMoney);
         UpdateMoneyText();
@@ -277,6 +279,26 @@ public class ShopPanel : BaseUIPanel
             cg = target.gameObject.AddComponent<CanvasGroup>();
 
         cg.alpha = alpha;
+    }
+
+    private void EnsureScrollViewportRaycastable()
+    {
+        ScrollRect scrollRect = GetComponentInChildren<ScrollRect>(true);
+        if (scrollRect == null) return;
+
+        RectTransform viewport = scrollRect.viewport != null
+            ? scrollRect.viewport
+            : scrollRect.GetComponent<RectTransform>();
+
+        if (viewport == null) return;
+
+        Image viewportImg = viewport.GetComponent<Image>();
+        if (viewportImg == null)
+            viewportImg = viewport.gameObject.AddComponent<Image>();
+
+        viewportImg.enabled = true;
+        viewportImg.color = new Color(1f, 1f, 1f, 0f);
+        viewportImg.raycastTarget = true;
     }
 
     private void UpdateMoneyText()
