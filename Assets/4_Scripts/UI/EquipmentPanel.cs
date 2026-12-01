@@ -5,24 +5,59 @@ using UnityEngine.UI;
 
 public class EquipmentPanel : BaseUIPanel
 {
+    [Header("UI References")]
     [SerializeField] private Button _closeBtn;
     [SerializeField] private HeroStatsUI _heroStatsUI;
     [SerializeField] private Transform _itemZone;
+    [SerializeField] private Transform _slotContainer;
 
-    [Header("All Item Prefabs (For Loading Saved Items)")]
-    [SerializeField] private List<GameObject> _itemPrefabs = new List<GameObject>();
+    [Header("Inventory Slot & Item Database")]
+    [SerializeField] private GameObject _inventorySlotPrefab;
+    [SerializeField] private ItemPrefabDatabase _itemPrefabDatabase;
+    [SerializeField] private int _slotCount = 28;
+
+    public ItemPrefabDatabase ItemPrefabDatabase => _itemPrefabDatabase;
+
+    private readonly List<InventorySlot> _inventorySlots = new List<InventorySlot>();
+    private bool _slotsInitialized = false;
+
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+        AutoAssignAssetsInEditor();
+    }
+
+    private void AutoAssignAssetsInEditor()
+    {
+        if (_inventorySlotPrefab == null)
+        {
+            _inventorySlotPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/1_Prefabs/UI/InventorySlot.prefab");
+        }
+        if (_itemPrefabDatabase == null)
+        {
+            _itemPrefabDatabase = UnityEditor.AssetDatabase.LoadAssetAtPath<ItemPrefabDatabase>(ItemPrefabDatabase.DefaultAssetPath);
+        }
+    }
+#endif
 
     private void Awake()
     {
+#if UNITY_EDITOR
+        AutoAssignAssetsInEditor();
+#endif
+
         if (_closeBtn != null)
         {
             _closeBtn.onClick.AddListener(HidePanel);
         }
+
+        EnsureSlotsInitialized();
     }
 
     private void OnEnable()
     {
         DraggableItem.OnItemDragEnd += RefreshEquipmentStats;
+        EnsureSlotsInitialized();
         SyncItemsFromSave();
         UpdateHeroStatsFromEquipment();
     }
@@ -35,31 +70,114 @@ public class EquipmentPanel : BaseUIPanel
     public override void ShowPanel()
     {
         base.ShowPanel();
+        EnsureSlotsInitialized();
         SyncItemsFromSave();
         UpdateHeroStatsFromEquipment();
     }
 
-    public void SyncItemsFromSave()
+    private void EnsureSlotsInitialized()
     {
-        if (_itemZone == null || _itemPrefabs == null || _itemPrefabs.Count == 0)
+        if (_slotsInitialized) return;
+        if (_itemZone == null || _inventorySlotPrefab == null) return;
+
+        if (_slotContainer == null)
+        {
+            GridLayoutGroup grid = _itemZone.GetComponentInChildren<GridLayoutGroup>(true);
+            _slotContainer = grid != null ? grid.transform : _itemZone;
+        }
+
+        EnsureItemZoneScrollable();
+
+        for (int i = _slotContainer.childCount - 1; i >= 0; i--)
+        {
+            GameObject child = _slotContainer.GetChild(i).gameObject;
+            child.transform.SetParent(null);
+            Destroy(child);
+        }
+
+        _inventorySlots.Clear();
+
+        int totalSlots = _slotCount > 0 ? _slotCount : (_itemPrefabDatabase != null ? _itemPrefabDatabase.Count : 0);
+        for (int i = 0; i < totalSlots; i++)
+        {
+            GameObject slotObj = Instantiate(_inventorySlotPrefab, _slotContainer, false);
+            slotObj.name = $"InventorySlot_{i}";
+
+            InventorySlot slot = slotObj.GetComponent<InventorySlot>();
+            if (slot == null)
+                slot = slotObj.AddComponent<InventorySlot>();
+
+            _inventorySlots.Add(slot);
+        }
+
+        _slotsInitialized = true;
+    }
+
+    private void EnsureItemZoneScrollable()
+    {
+        if (_itemZone == null || _slotContainer == null || _slotContainer == _itemZone)
             return;
 
-        InventorySlot[] inventorySlots = _itemZone.GetComponentsInChildren<InventorySlot>(true);
-        EquipSlot[] equipSlots = GetComponentsInChildren<EquipSlot>(true);
+        RectTransform viewportRect = _itemZone as RectTransform;
+        RectTransform contentRect = _slotContainer as RectTransform;
+        if (viewportRect == null || contentRect == null)
+            return;
 
+        contentRect.anchorMin = new Vector2(0f, 1f);
+        contentRect.anchorMax = new Vector2(1f, 1f);
+        contentRect.pivot = new Vector2(0.5f, 1f);
+        contentRect.anchoredPosition = Vector2.zero;
+        contentRect.sizeDelta = new Vector2(0f, contentRect.sizeDelta.y);
+
+        ContentSizeFitter fitter = contentRect.GetComponent<ContentSizeFitter>();
+        if (fitter == null)
+            fitter = contentRect.gameObject.AddComponent<ContentSizeFitter>();
+        fitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
+        fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+        Image viewportImg = viewportRect.GetComponent<Image>();
+        if (viewportImg == null)
+            viewportImg = viewportRect.gameObject.AddComponent<Image>();
+        viewportImg.enabled = true;
+        viewportImg.color = new Color(1f, 1f, 1f, 0f);
+        viewportImg.raycastTarget = true;
+
+        if (viewportRect.GetComponent<RectMask2D>() == null)
+            viewportRect.gameObject.AddComponent<RectMask2D>();
+
+        ScrollRect scrollRect = viewportRect.GetComponent<ScrollRect>();
+        if (scrollRect == null)
+            scrollRect = viewportRect.gameObject.AddComponent<ScrollRect>();
+
+        scrollRect.viewport = viewportRect;
+        scrollRect.content = contentRect;
+        scrollRect.horizontal = false;
+        scrollRect.vertical = true;
+        scrollRect.movementType = ScrollRect.MovementType.Clamped;
+        scrollRect.scrollSensitivity = 50f;
+    }
+
+    public void SyncItemsFromSave()
+    {
+        EnsureSlotsInitialized();
+
+        if (_inventorySlots.Count == 0 || _itemPrefabDatabase == null)
+            return;
+
+        EquipSlot[] equipSlots = GetComponentsInChildren<EquipSlot>(true);
         PlayerSaveData saveData = PlayerSaveManager.Data;
 
         // 1. Khôi phục các item nằm trong túi đồ (InventorySlot)
         foreach (var savedInv in saveData.inventoryItems)
         {
-            if (savedInv.slotIndex < 0 || savedInv.slotIndex >= inventorySlots.Length)
+            if (savedInv.slotIndex < 0 || savedInv.slotIndex >= _inventorySlots.Count)
                 continue;
 
-            InventorySlot targetSlot = inventorySlots[savedInv.slotIndex];
+            InventorySlot targetSlot = _inventorySlots[savedInv.slotIndex];
             if (targetSlot == null || targetSlot.GetComponentInChildren<DraggableItem>(true) != null)
                 continue;
 
-            GameObject prefab = FindItemPrefabByName(savedInv.itemPrefabName);
+            GameObject prefab = _itemPrefabDatabase.GetPrefabByName(savedInv.itemPrefabName);
             if (prefab != null)
             {
                 SpawnItemIntoSlot(prefab, targetSlot.transform);
@@ -82,7 +200,7 @@ public class EquipmentPanel : BaseUIPanel
 
             if (targetEquipSlot == null) continue;
 
-            GameObject prefab = FindItemPrefabByName(savedEquip.itemPrefabName);
+            GameObject prefab = _itemPrefabDatabase.GetPrefabByName(savedEquip.itemPrefabName);
             if (prefab != null)
             {
                 SpawnItemIntoSlot(prefab, targetEquipSlot.transform);
@@ -92,77 +210,25 @@ public class EquipmentPanel : BaseUIPanel
 
     public static void ApplySavedEquippedBonuses(HeroManager hero)
     {
-        if (hero == null) return;
-
-        PlayerSaveData saveData = PlayerSaveManager.Data;
-        if (saveData == null || saveData.equippedItems == null) return;
-
-        foreach (var savedEquip in saveData.equippedItems)
-        {
-            ItemInfo info = ResolveItemInfoByPrefabName(savedEquip.itemPrefabName);
-            if (info != null)
-            {
-                info.ApplyBonus(hero);
-            }
-        }
+        ItemPrefabDatabase db = ItemPrefabDatabase.FindDefault();
+        if (db != null)
+            db.ApplySavedEquippedBonuses(hero);
     }
 
     public static void ApplySavedEquippedBonuses(TroopInfo stats)
     {
-        if (stats == null) return;
-
-        PlayerSaveData saveData = PlayerSaveManager.Data;
-        if (saveData == null || saveData.equippedItems == null) return;
-
-        foreach (var savedEquip in saveData.equippedItems)
-        {
-            ItemInfo info = ResolveItemInfoByPrefabName(savedEquip.itemPrefabName);
-            if (info != null)
-            {
-                info.ApplyBonus(stats);
-            }
-        }
-    }
-
-    private static ItemInfo ResolveItemInfoByPrefabName(string prefabName)
-    {
-        if (string.IsNullOrEmpty(prefabName)) return null;
-
-        EquipmentPanel panelSource = FindObjectOfType<EquipmentPanel>(true);
-        if (panelSource == null && UIManager.Instance != null && UIManager.Instance.EquipmentPanelPrefab != null)
-        {
-            panelSource = UIManager.Instance.EquipmentPanelPrefab.GetComponent<EquipmentPanel>();
-        }
-#if UNITY_EDITOR
-        if (panelSource == null)
-        {
-            GameObject equipPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/1_Prefabs/Panels/EquipmentPanel.prefab");
-            if (equipPrefab != null)
-                panelSource = equipPrefab.GetComponent<EquipmentPanel>();
-        }
-#endif
-
-        if (panelSource != null)
-        {
-            GameObject itemPrefab = panelSource.FindItemPrefabByName(prefabName);
-            if (itemPrefab != null)
-            {
-                DraggableItem draggable = itemPrefab.GetComponent<DraggableItem>();
-                if (draggable != null)
-                    return draggable.ItemInfo;
-            }
-        }
-
-        return null;
+        ItemPrefabDatabase db = ItemPrefabDatabase.FindDefault();
+        if (db != null)
+            db.ApplySavedEquippedBonuses(stats);
     }
 
     public void SaveCurrentEquipmentLayout()
     {
-        if (_itemZone == null) return;
+        EnsureSlotsInitialized();
+        if (_inventorySlots.Count == 0) return;
 
-        InventorySlot[] inventorySlots = _itemZone.GetComponentsInChildren<InventorySlot>(true);
         EquipSlot[] equipSlots = GetComponentsInChildren<EquipSlot>(true);
-        PlayerSaveManager.SaveEquipmentLayout(inventorySlots, equipSlots);
+        PlayerSaveManager.SaveEquipmentLayout(_inventorySlots.ToArray(), equipSlots);
     }
 
     private void SpawnItemIntoSlot(GameObject prefab, Transform slotTransform)
@@ -176,19 +242,6 @@ public class EquipmentPanel : BaseUIPanel
             draggable.enabled = true;
             draggable.originalParent = slotTransform;
         }
-    }
-
-    public GameObject FindItemPrefabByName(string prefabName)
-    {
-        if (string.IsNullOrEmpty(prefabName) || _itemPrefabs == null)
-            return null;
-
-        foreach (var prefab in _itemPrefabs)
-        {
-            if (prefab != null && prefab.name == prefabName)
-                return prefab;
-        }
-        return null;
     }
 
     private void RefreshEquipmentStats()

@@ -17,7 +17,7 @@ public class ShopPanel : BaseUIPanel
         public bool isPurchased;
     }
 
-    private const int MaxInventorySlots = 28;
+    private const int DefaultMaxInventorySlots = 28;
 
     [Header("UI References")]
     [SerializeField] private Button _closeBtn;
@@ -30,17 +30,36 @@ public class ShopPanel : BaseUIPanel
     [SerializeField] private Color _notEnoughMoneyColor = new Color(0.9f, 0.25f, 0.25f, 1f);
     [SerializeField] private float _purchasedAlpha = 0.4f;
 
-    [Header("Shop Prefabs")]
+    [Header("Shop Prefabs & Item Database")]
     [SerializeField] private GameObject _slotPrefab;
     [SerializeField] private GameObject _buyBtnPrefab;
-    [SerializeField] private List<GameObject> _itemPrefabs = new List<GameObject>();
+    [SerializeField] private ItemPrefabDatabase _itemPrefabDatabase;
 
     private readonly List<ShopItemEntry> _shopEntries = new List<ShopItemEntry>();
     private int _currentMoney;
     private bool _isInitialized = false;
 
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+        AutoAssignAssetsInEditor();
+    }
+
+    private void AutoAssignAssetsInEditor()
+    {
+        if (_itemPrefabDatabase == null)
+        {
+            _itemPrefabDatabase = UnityEditor.AssetDatabase.LoadAssetAtPath<ItemPrefabDatabase>(ItemPrefabDatabase.DefaultAssetPath);
+        }
+    }
+#endif
+
     private void Awake()
     {
+#if UNITY_EDITOR
+        AutoAssignAssetsInEditor();
+#endif
+
         if (_closeBtn != null)
         {
             _closeBtn.onClick.AddListener(HidePanel);
@@ -66,10 +85,10 @@ public class ShopPanel : BaseUIPanel
         _currentMoney = PlayerSaveManager.GetMoney(_initialMoney);
         UpdateMoneyText();
 
-        if (_gridContainer == null || _slotPrefab == null || _itemPrefabs == null || _itemPrefabs.Count == 0)
+        if (_gridContainer == null || _slotPrefab == null || _itemPrefabDatabase == null || _itemPrefabDatabase.Count == 0)
             return;
 
-        // Xóa các ô mẫu đang đặt sẵn trong Grid trước khi sinh động theo danh sách _itemPrefabs
+        // Xóa các ô mẫu đang đặt sẵn trong Grid trước khi sinh động theo ItemPrefabDatabase
         for (int i = _gridContainer.childCount - 1; i >= 0; i--)
         {
             Destroy(_gridContainer.GetChild(i).gameObject);
@@ -83,9 +102,10 @@ public class ShopPanel : BaseUIPanel
             }
         }
 
-        for (int i = 0; i < _itemPrefabs.Count; i++)
+        List<GameObject> prefabs = _itemPrefabDatabase.itemPrefabs;
+        for (int i = 0; i < prefabs.Count; i++)
         {
-            GameObject prefab = _itemPrefabs[i];
+            GameObject prefab = prefabs[i];
             if (prefab == null) continue;
 
             bool alreadyPurchased = PlayerSaveManager.IsItemPurchased(prefab.name);
@@ -213,6 +233,10 @@ public class ShopPanel : BaseUIPanel
 
     private int FindFirstEmptyInventorySlotIndex()
     {
+        int maxSlots = _itemPrefabDatabase != null && _itemPrefabDatabase.Count > 0
+            ? _itemPrefabDatabase.Count
+            : DefaultMaxInventorySlots;
+
         HashSet<int> occupiedIndices = new HashSet<int>();
         if (PlayerSaveManager.Data != null && PlayerSaveManager.Data.inventoryItems != null)
         {
@@ -222,7 +246,7 @@ public class ShopPanel : BaseUIPanel
             }
         }
 
-        for (int i = 0; i < MaxInventorySlots; i++)
+        for (int i = 0; i < maxSlots; i++)
         {
             if (!occupiedIndices.Contains(i))
             {
