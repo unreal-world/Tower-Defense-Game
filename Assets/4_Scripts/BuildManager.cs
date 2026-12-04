@@ -103,7 +103,7 @@ public class BuildManager : MonoBehaviour
 
                 if (Input.GetMouseButtonDown(1)) // Click phải HỦY chọn
                 {
-                    _towerSettingRallyPoint = null;
+                    CancelRallyPoint();
                     return;
                 }
 
@@ -114,14 +114,29 @@ public class BuildManager : MonoBehaviour
                 {
                     Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
                     bool success = _towerSettingRallyPoint.UpdateRallyPoint(mousePos);
-                    
+
                     if (success)
                     {
                         // Đặt cờ thành công => đóng UI và thoát trạng thái Rally
-                        _towerSettingRallyPoint.CloseUpgradeUI();
-                        _towerSettingRallyPoint = null;
+                        GuardianTower targetTower = _towerSettingRallyPoint;
+                        CancelRallyPoint();
+                        targetTower.CloseUpgradeUI();
+                        if (_selectedUpgradeTower == targetTower)
+                            _selectedUpgradeTower = null;
                     }
-                    // Nếu thất bại (success == false), giữ nguyên trạng thái chọn cờ để người chơi chọn lại
+                    else
+                    {
+                        // Nếu bấm vào một ô PlaceForTower (hoặc tháp khác) thì hủy chế độ chọn Rally
+                        Collider2D[] hits = Physics2D.OverlapPointAll(mousePos);
+                        foreach (var hit in hits)
+                        {
+                            if (hit.GetComponent<PlaceForTower>() != null || hit.GetComponent<BaseTower>() != null)
+                            {
+                                CancelRallyPoint();
+                                break;
+                            }
+                        }
+                    }
                 }
                 return;
             }
@@ -171,6 +186,7 @@ public class BuildManager : MonoBehaviour
             _pendingPlaceForTower.CloseBuildUI();
         }
 
+        CancelRallyPoint();
         CancelUpgrade(); // Hủy UI nâng cấp tháp đang mở (nếu có)
 
         _pendingPlaceForTower = placeForTower;
@@ -181,6 +197,15 @@ public class BuildManager : MonoBehaviour
         _towerSettingRallyPoint = tower;
         _rallyModeStartFrame = Time.frameCount;
         CancelPlacement(); // Hủy các UI xây tháp đang mở để tránh bị đè click
+    }
+
+    public void CancelRallyPoint()
+    {
+        _towerSettingRallyPoint = null;
+        if (_rallyIndicatorObject != null && _rallyIndicatorObject.activeSelf)
+        {
+            _rallyIndicatorObject.SetActive(false);
+        }
     }
 
     public void CancelPlacement()
@@ -195,6 +220,8 @@ public class BuildManager : MonoBehaviour
 
     public void ToggleUpgradeUI(BaseTower tower)
     {
+        CancelRallyPoint();
+
         if (_selectedUpgradeTower == tower)
         {
             CancelUpgrade();
@@ -208,6 +235,8 @@ public class BuildManager : MonoBehaviour
 
     public void SetSelectedUpgradeTower(BaseTower tower)
     {
+        CancelRallyPoint();
+
         if (_selectedUpgradeTower != null && _selectedUpgradeTower != tower)
         {
             _selectedUpgradeTower.CloseUpgradeUI();
@@ -219,6 +248,8 @@ public class BuildManager : MonoBehaviour
 
     public void CancelUpgrade()
     {
+        CancelRallyPoint();
+
         if (_selectedUpgradeTower != null)
         {
             _selectedUpgradeTower.CloseUpgradeUI();
@@ -228,6 +259,11 @@ public class BuildManager : MonoBehaviour
 
     public void ClearUpgradeUI(BaseTower tower)
     {
+        if (_towerSettingRallyPoint == tower)
+        {
+            CancelRallyPoint();
+        }
+
         if (_selectedUpgradeTower == tower)
         {
             _selectedUpgradeTower = null;

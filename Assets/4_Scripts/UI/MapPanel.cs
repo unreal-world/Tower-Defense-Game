@@ -1,28 +1,40 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class MapPanel : BaseUIPanel
 {
+    [Serializable]
+    public class MapOption
+    {
+        public Button button;
+        public string sceneName;
+
+        [NonSerialized] public Image image;
+        [NonSerialized] public Color defaultColor;
+    }
+
     [SerializeField] private Button _closeBtn;
 
     [Header("Map Selection")]
-    [SerializeField] private Button _map01Btn;
+    [SerializeField] private List<MapOption> _mapOptions = new List<MapOption>();
     [SerializeField] private Button _playBtn;
-    [SerializeField] private string _map01SceneName = "Map01";
     [SerializeField] private Color _selectedColor = Color.green;
 
-    private Image _map01Image;
-    private Color _map01DefaultColor;
     private string _selectedSceneName;
 
     private void Awake()
     {
-        if (_map01Btn != null)
+        for (int i = 0; i < _mapOptions.Count; i++)
         {
-            _map01Image = _map01Btn.GetComponent<Image>();
-            if (_map01Image != null)
-                _map01DefaultColor = _map01Image.color;
+            MapOption option = _mapOptions[i];
+            if (option?.button == null) continue;
+
+            option.image = option.button.GetComponent<Image>();
+            if (option.image != null)
+                option.defaultColor = option.image.color;
         }
     }
 
@@ -33,9 +45,14 @@ public class MapPanel : BaseUIPanel
             _closeBtn.onClick.AddListener(HidePanel);
         }
 
-        if (_map01Btn != null)
+        for (int i = 0; i < _mapOptions.Count; i++)
         {
-            _map01Btn.onClick.AddListener(() => SelectMap(_map01SceneName));
+            int index = i;
+            MapOption option = _mapOptions[index];
+            if (option?.button != null)
+            {
+                option.button.onClick.AddListener(() => SelectMap(index));
+            }
         }
 
         if (_playBtn != null)
@@ -56,16 +73,33 @@ public class MapPanel : BaseUIPanel
         if (_playBtn != null)
             _playBtn.gameObject.SetActive(false);
 
-        if (_map01Image != null)
-            _map01Image.color = _map01DefaultColor;
+        for (int i = 0; i < _mapOptions.Count; i++)
+        {
+            MapOption option = _mapOptions[i];
+            if (option?.image != null)
+                option.image.color = option.defaultColor;
+        }
     }
 
-    private void SelectMap(string sceneName)
+    private void SelectMap(int selectedIndex)
     {
-        _selectedSceneName = sceneName;
+        if (selectedIndex < 0 || selectedIndex >= _mapOptions.Count)
+            return;
 
-        if (_map01Image != null)
-            _map01Image.color = _selectedColor;
+        MapOption selectedOption = _mapOptions[selectedIndex];
+        if (selectedOption == null || string.IsNullOrEmpty(selectedOption.sceneName))
+            return;
+
+        _selectedSceneName = selectedOption.sceneName;
+
+        for (int i = 0; i < _mapOptions.Count; i++)
+        {
+            MapOption option = _mapOptions[i];
+            if (option?.image != null)
+            {
+                option.image.color = (i == selectedIndex) ? _selectedColor : option.defaultColor;
+            }
+        }
 
         if (_playBtn != null)
             _playBtn.gameObject.SetActive(true);

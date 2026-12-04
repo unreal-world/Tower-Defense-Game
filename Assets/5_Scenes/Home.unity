@@ -6180,7 +6180,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1184625991
 RectTransform:
   m_ObjectHideFlags: 0
@@ -7119,9 +7119,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _panelType: 6
   _closeBtn: {fileID: 833913608}
-  _map01Btn: {fileID: 99722879}
+  _mapOptions:
+  - button: {fileID: 99722879}
+    sceneName: Map01
+  - button: {fileID: 1377398441}
+    sceneName: Map02
   _playBtn: {fileID: 2035002578}
-  _map01SceneName: Map01
   _selectedColor: {r: 0, g: 1, b: 0, a: 1}
 --- !u!1 &1344910524
 GameObject:
@@ -9011,7 +9014,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1668114763
 RectTransform:
   m_ObjectHideFlags: 0
@@ -10721,7 +10724,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2027901569
 RectTransform:
   m_ObjectHideFlags: 0
