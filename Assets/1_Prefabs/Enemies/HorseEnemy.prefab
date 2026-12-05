@@ -493,7 +493,7 @@ MonoBehaviour:
   _enemyDatabase: {fileID: 11400000, guid: c199810a985924644bb7ee4b424cf337, type: 2}
   _enemyIndex: 1
   _attackRange: 1
-  _detectionRange: 2
+  _detectionRange: 1.2
   _healthBarSlider: {fileID: 3427713640999077908}
   _enemyAnim: {fileID: 1712720263078991750}
   _enemyMovement: {fileID: 2498504028780032936}

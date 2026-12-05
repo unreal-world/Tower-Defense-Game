@@ -96,11 +96,22 @@ public class EnemyMovement : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (LevelManager.Instance != null)
+        if (LevelManager.Instance != null && !IsHeadingToOffPathEndpoint())
         {
             // Trói chặt vị trí của Enemy không cho lọt ra khỏi đường đi
             transform.position = LevelManager.Instance.ClampPositionToPath(transform.position);
         }
+    }
+
+    private bool IsHeadingToOffPathEndpoint()
+    {
+        if (_enemyManager != null && _enemyManager.HasTarget) return false;
+        if (_waypointTarget == null || _assignedPathway == null || _assignedPathway.waypoints == null) return false;
+
+        bool isLastWaypoint = _pathIndex >= _assignedPathway.waypoints.Length - 1;
+        if (!isLastWaypoint) return false;
+
+        return !LevelManager.Instance.IsPointOnPath(_waypointTarget.position);
     }
 
     // --- CÁC HÀM TIỆN ÍCH DÀNH CHO ENEMY MANAGER GỌI ---
