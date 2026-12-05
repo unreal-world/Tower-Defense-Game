@@ -13,6 +13,13 @@ public class HUDPanel : BaseUIPanel
 
     private void Start()
     {
+        if (_settingBtn == null)
+        {
+            Transform settingTrans = transform.Find("SettingBtn");
+            if (settingTrans != null)
+                _settingBtn = settingTrans.GetComponent<Button>();
+        }
+
         if (_equipmentBtn != null)
             _equipmentBtn.onClick.AddListener(OpenEquipmentPanel);
 

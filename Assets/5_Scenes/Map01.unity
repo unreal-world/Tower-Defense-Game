@@ -3974,7 +3974,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a9e555c81c60ec42a1317941fe7bedf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _initialCurrency: 1000
+  _initialCurrency: 300
   _levelHealth: 1
   _endGameDelay: 1
   paths:
@@ -4025,8 +4025,13 @@ MonoBehaviour:
   - timeBeforeWave: 1
     spawnConfigs:
     - enemyPrefab: {fileID: 4982745036914121164, guid: 9145ebfcb2e41584da524539216fc2e1, type: 3}
-      quantity: 2
-      spawnInterval: 1
+      quantity: 4
+      spawnInterval: 2
+      pathIndex: 0
+      timeBeforeSpawnNextEnemy: 4
+    - enemyPrefab: {fileID: 4982745036914121164, guid: 9145ebfcb2e41584da524539216fc2e1, type: 3}
+      quantity: 6
+      spawnInterval: 3
       pathIndex: 0
       timeBeforeSpawnNextEnemy: 0
   _startWaveButtonPrefab: {fileID: 4958640939605927170, guid: 82472dd87fbbe024e80e50c288a009fb, type: 3}

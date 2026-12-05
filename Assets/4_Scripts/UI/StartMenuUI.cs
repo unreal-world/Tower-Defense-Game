@@ -45,6 +45,13 @@ public class StartMenuUI : MonoBehaviour
         if (_startBtn != null)
             _startBtn.onClick.AddListener(StartGame);
 
+        if (_settingBtn == null)
+        {
+            GameObject settingObj = GameObject.Find("SettingBtn");
+            if (settingObj != null)
+                _settingBtn = settingObj.GetComponent<Button>();
+        }
+
         if (_settingBtn != null)
             _settingBtn.onClick.AddListener(OpenSetting);
 

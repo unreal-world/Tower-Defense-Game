@@ -52,6 +52,13 @@ public class HomeMenuUI : MonoBehaviour
 
     private void Start()
     {
+        if (_settingBtn == null)
+        {
+            GameObject settingObj = GameObject.Find("SettingBtn");
+            if (settingObj != null)
+                _settingBtn = settingObj.GetComponent<Button>();
+        }
+
         if (_settingBtn != null)
             _settingBtn.onClick.AddListener(OpenSetting);
 
