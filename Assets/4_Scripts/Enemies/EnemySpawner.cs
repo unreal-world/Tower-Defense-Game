@@ -38,8 +38,10 @@ public class EnemySpawner : MonoBehaviour
 
     [Header("Events")]
     public static UnityEvent onEnemyDestroy = new UnityEvent();
+    public static event Action<int, int> OnWaveChanged;
 
     private int _currentWaveIndex = 0;
+    private int _currentWaveNumber = 0;
     private Coroutine _waveCountdownCoroutine;
     private bool _isWaitingForButtonClick = false;
     private int _aliveEnemies = 0;
@@ -47,6 +49,7 @@ public class EnemySpawner : MonoBehaviour
     private readonly List<GameObject> _activeButtonInstances = new List<GameObject>();
 
     public int CurrentWaveIndex => _currentWaveIndex;
+    public int CurrentWaveNumber => _currentWaveNumber;
     public int TotalWaves => waves != null ? waves.Length : 0;
     public bool IsWaitingForWaveCall => _isWaitingForButtonClick;
 
@@ -73,8 +76,11 @@ public class EnemySpawner : MonoBehaviour
 
     private void Start()
     {
+        _currentWaveNumber = 0;
         _aliveEnemies = 0;
         _allWavesSpawned = false;
+        OnWaveChanged?.Invoke(_currentWaveNumber, TotalWaves);
+
         if (waves != null && waves.Length > 0)
         {
             StartNextWaveCountdown();
@@ -200,6 +206,11 @@ public class EnemySpawner : MonoBehaviour
 
     private void StartWave()
     {
+        if (waves == null || _currentWaveIndex >= waves.Length) return;
+
+        _currentWaveNumber = _currentWaveIndex + 1;
+        OnWaveChanged?.Invoke(_currentWaveNumber, TotalWaves);
+
         if (LevelManager.Instance != null)
         {
             LevelManager.Instance.HasWaveStarted = true;

@@ -7,18 +7,14 @@ public class HUDPanel : BaseUIPanel
     [Header("In-Game HUD References")]
     [SerializeField] private TextMeshProUGUI _currencyText;
     [SerializeField] private TextMeshProUGUI _levelHealthText;
+    [SerializeField] private TextMeshProUGUI _waveText;
     [SerializeField] private Button _equipmentBtn;
     [SerializeField] private Button _settingBtn;
     [SerializeField] private Button _pauseBtn;
 
     private void Start()
     {
-        if (_settingBtn == null)
-        {
-            Transform settingTrans = transform.Find("SettingBtn");
-            if (settingTrans != null)
-                _settingBtn = settingTrans.GetComponent<Button>();
-        }
+        EnsureReferences();
 
         if (_equipmentBtn != null)
             _equipmentBtn.onClick.AddListener(OpenEquipmentPanel);
@@ -34,9 +30,11 @@ public class HUDPanel : BaseUIPanel
 
     private void OnEnable()
     {
+        EnsureReferences();
         LevelManager.OnCurrencyChanged += UpdateCurrencyText;
         LevelManager.OnHealthChanged += UpdateLevelHealthText;
         LevelManager.OnFirstWaveStarted += HideEquipmentButton;
+        EnemySpawner.OnWaveChanged += UpdateWaveText;
         SyncWithLevelManager();
     }
 
@@ -45,10 +43,30 @@ public class HUDPanel : BaseUIPanel
         LevelManager.OnCurrencyChanged -= UpdateCurrencyText;
         LevelManager.OnHealthChanged -= UpdateLevelHealthText;
         LevelManager.OnFirstWaveStarted -= HideEquipmentButton;
+        EnemySpawner.OnWaveChanged -= UpdateWaveText;
+    }
+
+    private void EnsureReferences()
+    {
+        if (_settingBtn == null)
+        {
+            Transform settingTrans = transform.Find("SettingBtn");
+            if (settingTrans != null)
+                _settingBtn = settingTrans.GetComponent<Button>();
+        }
+
+        if (_waveText == null)
+        {
+            Transform waveTrans = transform.Find("WaveTxt");
+            if (waveTrans != null)
+                _waveText = waveTrans.GetComponent<TextMeshProUGUI>();
+        }
     }
 
     private void SyncWithLevelManager()
     {
+        SyncWaveText();
+
         if (LevelManager.Instance == null) return;
 
         UpdateCurrencyText(LevelManager.Instance.currency);
@@ -57,6 +75,19 @@ public class HUDPanel : BaseUIPanel
         if (LevelManager.Instance.HasWaveStarted)
         {
             HideEquipmentButton();
+        }
+    }
+
+    private void SyncWaveText()
+    {
+        EnemySpawner spawner = FindObjectOfType<EnemySpawner>();
+        if (spawner != null)
+        {
+            UpdateWaveText(spawner.CurrentWaveNumber, spawner.TotalWaves);
+        }
+        else
+        {
+            UpdateWaveText(0, 0);
         }
     }
 
@@ -87,12 +118,29 @@ public class HUDPanel : BaseUIPanel
     private void UpdateCurrencyText(int currency)
     {
         if (_currencyText != null)
-            _currencyText.text = $"Currency: {currency}";
+            _currencyText.text = $"{currency}";
     }
 
     private void UpdateLevelHealthText(int health)
     {
         if (_levelHealthText != null)
-            _levelHealthText.text = $"Level Health: {health}";
+            _levelHealthText.text = $"{health}";
+    }
+
+    private void UpdateWaveText(int currentWave, int maxWave)
+    {
+        if (_waveText == null) return;
+
+        if (currentWave <= 0 || maxWave <= 0)
+        {
+            _waveText.text = string.Empty;
+            _waveText.gameObject.SetActive(false);
+            return;
+        }
+
+        if (!_waveText.gameObject.activeSelf)
+            _waveText.gameObject.SetActive(true);
+
+        _waveText.text = $"{currentWave}/{maxWave}";
     }
 }
