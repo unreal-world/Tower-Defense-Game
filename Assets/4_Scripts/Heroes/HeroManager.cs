@@ -1,9 +1,12 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class HeroManager : TroopManager
 {
+    public static event Action<HeroManager> OnHeroStatsChanged;
+
     [Header("Hero Settings")]
     [SerializeField] private HeroDatabase _heroDatabase;
     [SerializeField] private int _heroIndex = 0;
@@ -51,6 +54,8 @@ public class HeroManager : TroopManager
 
     public void UpdateEquipmentStats()
     {
+        float oldMaxHealth = Stats != null ? Stats.maxHealth : 0f;
+
         ResetEquipmentBonuses();
 
         // Tìm tất cả các EquipSlot trong Scene (bao gồm cả các slot bị ẩn)
@@ -60,8 +65,8 @@ public class HeroManager : TroopManager
         {
             foreach (var slot in equipSlots)
             {
-                // Lấy item đang nằm trong slot trang bị này
-                DraggableItem item = slot.GetComponentInChildren<DraggableItem>();
+                // Lấy item đang nằm trong slot trang bị này (kể cả khi panel đang ẩn)
+                DraggableItem item = slot.GetComponentInChildren<DraggableItem>(true);
                 if (item != null)
                 {
                     AddEquipmentBonus(item);
@@ -74,6 +79,15 @@ public class HeroManager : TroopManager
             // nạp trực tiếp chỉ số từ các trang bị đã lưu trong PlayerSaveManager
             EquipmentPanel.ApplySavedEquippedBonuses(this);
         }
+
+        // Đồng bộ lại máu hiện tại theo tỷ lệ khi MaxHealth thay đổi do mặc/tháo trang bị
+        if (!IsDead && oldMaxHealth > 0f && _currentHealth > 0f && Stats != null && Stats.maxHealth > 0f)
+        {
+            float healthRatio = Mathf.Clamp01(_currentHealth / oldMaxHealth);
+            SetHealthPercentage(healthRatio);
+        }
+
+        OnHeroStatsChanged?.Invoke(this);
     }
 
     private void ResetEquipmentBonuses()

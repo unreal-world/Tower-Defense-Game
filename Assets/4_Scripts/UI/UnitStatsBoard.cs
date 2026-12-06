@@ -30,6 +30,7 @@ public class UnitStatsBoard : MonoBehaviour
     private void OnEnable()
     {
         SelectionManager.OnSelectionChanged += HandleSelectionChanged;
+        HeroManager.OnHeroStatsChanged += HandleHeroStatsChanged;
 
         if (SelectionManager.Instance != null)
         {
@@ -44,6 +45,7 @@ public class UnitStatsBoard : MonoBehaviour
     private void OnDisable()
     {
         SelectionManager.OnSelectionChanged -= HandleSelectionChanged;
+        HeroManager.OnHeroStatsChanged -= HandleHeroStatsChanged;
     }
 
     private void Update()
@@ -82,6 +84,14 @@ public class UnitStatsBoard : MonoBehaviour
         else
         {
             ShowStatsBoard();
+            UpdateStaticStats();
+        }
+    }
+
+    private void HandleHeroStatsChanged(HeroManager hero)
+    {
+        if (_currentUnit != null && ReferenceEquals(_currentUnit, hero))
+        {
             UpdateStaticStats();
         }
     }

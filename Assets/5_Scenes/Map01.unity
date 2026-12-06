@@ -3963,7 +3963,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _initialCurrency: 300
-  _levelHealth: 1
+  _levelHealth: 5
   _endGameDelay: 1
   paths:
   - {fileID: 1029706323}

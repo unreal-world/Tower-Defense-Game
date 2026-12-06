@@ -83,7 +83,7 @@ public class HeroStatsUI : MonoBehaviour
         {
             foreach (var slot in equipSlots)
             {
-                DraggableItem item = slot.GetComponentInChildren<DraggableItem>();
+                DraggableItem item = slot.GetComponentInChildren<DraggableItem>(true);
                 if (item != null && item.ItemInfo != null)
                 {
                     item.ItemInfo.ApplyBonus(stats);
