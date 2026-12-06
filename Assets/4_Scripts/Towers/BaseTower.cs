@@ -22,61 +22,67 @@ public abstract class BaseTower : MonoBehaviour, IStatsProvider
 
     [Header("Base References")]
     [SerializeField] protected GameObject _rangeIndicator;
-    [SerializeField] protected Button _upgradeBtn;
-    [SerializeField] protected Button _sellBtn;
-    [SerializeField] protected GameObject _towerCanvas;
     [SerializeField] protected Sprite _towerAvatar;
 
     protected UpgradeTowerManager _upgradeTowerManager;
     protected PlaceForTower _placeForTower;
+
+    public bool CanUpgrade
+    {
+        get
+        {
+            if (_upgradeTowerManager == null)
+                _upgradeTowerManager = GetComponent<UpgradeTowerManager>();
+            return _upgradeTowerManager != null && _upgradeTowerManager.HasNextLevel;
+        }
+    }
+
+    public int UpgradeCost => Stats != null ? Stats.nextLvUpgradeCost : 0;
+
+    public int GetSellRefund()
+    {
+        if (Stats == null) return 0;
+
+        int refundCurrency = Stats.costWhenSelling;
+        if (LevelManager.Instance != null && !LevelManager.Instance.HasWaveStarted)
+        {
+            refundCurrency = refundCurrency * 100 / 80;
+        }
+        return refundCurrency;
+    }
 
     public void SetPlaceForTower(PlaceForTower place)
     {
         _placeForTower = place;
     }
 
-    protected virtual void Start()
+    protected virtual void Awake()
     {
         _upgradeTowerManager = GetComponent<UpgradeTowerManager>();
+    }
+
+    protected virtual void Start()
+    {
+        if (_upgradeTowerManager == null)
+            _upgradeTowerManager = GetComponent<UpgradeTowerManager>();
 
         if (_rangeIndicator != null && Stats != null)
         {
             _rangeIndicator.transform.localScale = new Vector3(Stats.attackRange * 2, Stats.attackRange * 2, 1);
         }
+    }
 
-        if (_upgradeBtn != null)
-        {
-            if (_upgradeTowerManager == null || !_upgradeTowerManager.HasNextLevel)
-            {
-                TextMeshProUGUI upgradeText = _upgradeBtn.GetComponentInChildren<TextMeshProUGUI>();
-                if (upgradeText != null)
-                {
-                    upgradeText.text = "MAX";
-                }
-                _upgradeBtn.interactable = false;
-            }
-            else
-            {
-                _upgradeBtn.onClick.AddListener(UpgradeTower);
-            }
-        }
-
-        if (_sellBtn != null)
-        {
-            _sellBtn.onClick.AddListener(SellTower);
-        }
+    protected virtual void OnDestroy()
+    {
+        if (BuildManager.Instance != null)
+            BuildManager.Instance.HideTowerUpgradeUI(this);
     }
 
     public virtual void SellTower()
     {
         if (LevelManager.Instance != null && Stats != null)
         {
-            int refundCurrency = Stats.costWhenSelling;
-            if (!LevelManager.Instance.HasWaveStarted)
-            {
-                refundCurrency = refundCurrency * 100 / 80;
-            }
-            LevelManager.Instance.IncreaseCurrency(refundCurrency);
+            LevelManager.Instance.IncreaseCurrency(GetSellRefund());
         }
 
         CloseUpgradeUI();
@@ -100,24 +106,19 @@ public abstract class BaseTower : MonoBehaviour, IStatsProvider
 
     public virtual void OpenUpgradeUI()
     {
-        if (_towerCanvas != null)
-        {
-            _towerCanvas.SetActive(true);
-        }
-
         if (_rangeIndicator != null)
         {
             _rangeIndicator.SetActive(true);
+        }
+
+        if (BuildManager.Instance != null)
+        {
+            BuildManager.Instance.ShowTowerUpgradeUI(this);
         }
     }
 
     public virtual void CloseUpgradeUI()
     {
-        if (_towerCanvas != null)
-        {
-            _towerCanvas.SetActive(false);
-        }
-
         if (_rangeIndicator != null)
         {
             _rangeIndicator.SetActive(false);
@@ -127,7 +128,7 @@ public abstract class BaseTower : MonoBehaviour, IStatsProvider
             UIManager.Instance.SetHoveringState(false);
 
         if (BuildManager.Instance != null)
-            BuildManager.Instance.ClearUpgradeUI(this);
+            BuildManager.Instance.HideTowerUpgradeUI(this);
     }
 
     public virtual void UpgradeTower()

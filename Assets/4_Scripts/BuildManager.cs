@@ -10,6 +10,10 @@ public class BuildManager : MonoBehaviour
     //[SerializeField] private GameObject[] _towerPrefabs;
     [SerializeField] private Tower[] _towerPrefabs;
 
+    [Header("Tower Upgrade UI")]
+    [SerializeField] private GameObject _towerUpgradeUIPrefab;
+    private TowerUpgradeUI _towerUpgradeUIInstance;
+
     [Header("Rally Point Indicator")]
     [SerializeField] private Sprite _validRallySprite;
     [SerializeField] private Sprite _invalidRallySprite;
@@ -24,12 +28,31 @@ public class BuildManager : MonoBehaviour
 
     public bool IsPlacingOrRallying => _pendingPlaceForTower != null || _towerSettingRallyPoint != null;
 
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+        AutoAssignPrefabsInEditor();
+    }
+
+    private void AutoAssignPrefabsInEditor()
+    {
+        if (_towerUpgradeUIPrefab == null)
+        {
+            _towerUpgradeUIPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/1_Prefabs/UI/TowerUpgradeUI.prefab");
+        }
+    }
+#endif
+
     private void Awake()
     {
         if (Instance != null)
             return;
 
         Instance = this;
+
+#if UNITY_EDITOR
+        AutoAssignPrefabsInEditor();
+#endif
     }
 
     private void EnsureRallyIndicatorExists()
@@ -216,6 +239,40 @@ public class BuildManager : MonoBehaviour
         }
 
         _pendingPlaceForTower = null;
+    }
+
+    public void ShowTowerUpgradeUI(BaseTower tower)
+    {
+        if (tower == null) return;
+
+        if (_towerUpgradeUIInstance == null)
+        {
+            if (_towerUpgradeUIPrefab == null)
+            {
+                Debug.LogWarning("BuildManager: _towerUpgradeUIPrefab chưa được gán!");
+                return;
+            }
+
+            GameObject uiObj = Instantiate(_towerUpgradeUIPrefab);
+            uiObj.name = _towerUpgradeUIPrefab.name;
+            _towerUpgradeUIInstance = uiObj.GetComponent<TowerUpgradeUI>();
+            if (_towerUpgradeUIInstance == null)
+            {
+                _towerUpgradeUIInstance = uiObj.AddComponent<TowerUpgradeUI>();
+            }
+        }
+
+        _towerUpgradeUIInstance.ShowForTower(tower);
+    }
+
+    public void HideTowerUpgradeUI(BaseTower tower)
+    {
+        if (_towerUpgradeUIInstance != null && (tower == null || _towerUpgradeUIInstance.CurrentTower == tower))
+        {
+            _towerUpgradeUIInstance.Hide();
+        }
+
+        ClearUpgradeUI(tower);
     }
 
     public void ToggleUpgradeUI(BaseTower tower)

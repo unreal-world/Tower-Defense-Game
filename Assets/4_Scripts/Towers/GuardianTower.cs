@@ -7,7 +7,6 @@ public class GuardianTower : BaseTower
 {
     [Header("References")]
     [SerializeField] private GameObject _troopPrefab;
-    [SerializeField] private Button _rallyBtn;
     [SerializeField] private Transform _rallyPoint;
     [SerializeField] private Transform _doorPosition;
     [SerializeField] private GuardianTowerAnim _towerAnim;
@@ -37,11 +36,6 @@ public class GuardianTower : BaseTower
         else
         {
             _isInitializing = false;
-        }
-
-        if (_rallyBtn != null)
-        {
-            _rallyBtn.onClick.AddListener(EnableSetRallyPointMode);
         }
     }
 
@@ -116,8 +110,10 @@ public class GuardianTower : BaseTower
         }
     }
 
-    private void OnDestroy()
+    protected override void OnDestroy()
     {
+        base.OnDestroy();
+
         // Destroy all spawned troops when the tower is upgraded or destroyed
         foreach (var troop in _spawnedTroops)
         {
