@@ -224,10 +224,16 @@ public class BuildManager : MonoBehaviour
 
     public void CancelRallyPoint()
     {
+        bool wasRallying = _towerSettingRallyPoint != null;
         _towerSettingRallyPoint = null;
         if (_rallyIndicatorObject != null && _rallyIndicatorObject.activeSelf)
         {
             _rallyIndicatorObject.SetActive(false);
+        }
+
+        if (wasRallying && _towerUpgradeUIInstance != null && _towerUpgradeUIInstance.gameObject.activeSelf)
+        {
+            _towerUpgradeUIInstance.SetButtonsHiddenForRally(false);
         }
     }
 

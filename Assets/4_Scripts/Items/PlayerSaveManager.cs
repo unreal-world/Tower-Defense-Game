@@ -25,6 +25,7 @@ public class PlayerSaveData
     public List<string> purchasedItemNames = new List<string>();
     public List<SavedInventorySlotData> inventoryItems = new List<SavedInventorySlotData>();
     public List<SavedEquipSlotData> equippedItems = new List<SavedEquipSlotData>();
+    public List<string> completedMapNames = new List<string>();
 }
 
 public static class PlayerSaveManager
@@ -123,10 +124,40 @@ public static class PlayerSaveManager
         Save();
     }
 
+    public static void AddMoney(int amount)
+    {
+        if (amount <= 0) return;
+        Data.money += amount;
+        Save();
+    }
+
     public static bool IsItemPurchased(string prefabName)
     {
         if (string.IsNullOrEmpty(prefabName)) return false;
         return Data.purchasedItemNames.Contains(prefabName);
+    }
+
+    public static bool IsMapCompleted(string sceneName)
+    {
+        if (string.IsNullOrEmpty(sceneName)) return false;
+        PlayerSaveData data = Data;
+        if (data.completedMapNames == null)
+            data.completedMapNames = new List<string>();
+        return data.completedMapNames.Contains(sceneName);
+    }
+
+    public static void MarkMapCompleted(string sceneName)
+    {
+        if (string.IsNullOrEmpty(sceneName)) return;
+        PlayerSaveData data = Data;
+        if (data.completedMapNames == null)
+            data.completedMapNames = new List<string>();
+
+        if (!data.completedMapNames.Contains(sceneName))
+        {
+            data.completedMapNames.Add(sceneName);
+            Save();
+        }
     }
 
     public static void RecordPurchase(string prefabName, int price, int inventorySlotIndex)

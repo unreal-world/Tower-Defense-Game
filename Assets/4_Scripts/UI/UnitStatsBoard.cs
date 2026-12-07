@@ -6,6 +6,7 @@ public class UnitStatsBoard : MonoBehaviour
 {
     [Header("Visual Container")]
     [SerializeField] private GameObject _boardContainer;
+    [SerializeField] private Button _closeBtn;
     [SerializeField] private Image _unitAvatarImage;
 
     [Header("General Stats Texts")]
@@ -26,6 +27,21 @@ public class UnitStatsBoard : MonoBehaviour
     [SerializeField] private TextMeshProUGUI _critDamageText;
 
     private IStatsProvider _currentUnit;
+
+    private void Awake()
+    {
+        if (_closeBtn == null && _boardContainer != null)
+        {
+            Transform closeTrans = _boardContainer.transform.Find("CloseBtn");
+            if (closeTrans != null)
+                _closeBtn = closeTrans.GetComponent<Button>();
+        }
+
+        if (_closeBtn != null)
+        {
+            _closeBtn.onClick.AddListener(CloseStatsBoard);
+        }
+    }
 
     private void OnEnable()
     {
@@ -290,6 +306,19 @@ public class UnitStatsBoard : MonoBehaviour
         {
             _boardContainer.SetActive(true);
         }
+    }
+
+    public void CloseStatsBoard()
+    {
+        // Chỉ bỏ chọn trên SelectionManager và ẩn bảng chỉ số,
+        // không gọi CancelUpgrade() trên BuildManager để giữ nguyên TowerUpgradeUI nếu đang mở
+        if (SelectionManager.Instance != null)
+        {
+            SelectionManager.Instance.Deselect();
+        }
+
+        _currentUnit = null;
+        HideStatsBoard();
     }
 
     private void HideStatsBoard()

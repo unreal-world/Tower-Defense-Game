@@ -11,10 +11,15 @@ public class MapPanel : BaseUIPanel
     {
         public Button button;
         public string sceneName;
+        [Tooltip("Để trống sẽ tự động tìm Star bên trong StarImg01, StarImg02, StarImg03")]
+        public GameObject[] starObjects;
 
         [NonSerialized] public Image image;
         [NonSerialized] public Color defaultColor;
+        [NonSerialized] public List<GameObject> resolvedStars;
     }
+
+    private static readonly string[] DefaultStarContainerNames = { "StarImg01", "StarImg02", "StarImg03" };
 
     [SerializeField] private Button _closeBtn;
 
@@ -35,6 +40,8 @@ public class MapPanel : BaseUIPanel
             option.image = option.button.GetComponent<Image>();
             if (option.image != null)
                 option.defaultColor = option.image.color;
+
+            ResolveStarObjects(option);
         }
     }
 
@@ -64,6 +71,62 @@ public class MapPanel : BaseUIPanel
     private void OnEnable()
     {
         ResetSelection();
+        RefreshMapStars();
+    }
+
+    private void ResolveStarObjects(MapOption option)
+    {
+        if (option == null) return;
+
+        option.resolvedStars = new List<GameObject>();
+
+        if (option.starObjects != null && option.starObjects.Length > 0)
+        {
+            foreach (var starObj in option.starObjects)
+            {
+                if (starObj != null)
+                    option.resolvedStars.Add(starObj);
+            }
+            return;
+        }
+
+        if (option.button == null) return;
+
+        Transform btnTransform = option.button.transform;
+        foreach (string containerName in DefaultStarContainerNames)
+        {
+            Transform starContainer = btnTransform.Find(containerName);
+            if (starContainer == null) continue;
+
+            Transform yellowStar = starContainer.Find("Star");
+            option.resolvedStars.Add(yellowStar != null ? yellowStar.gameObject : starContainer.gameObject);
+        }
+    }
+
+    private void RefreshMapStars()
+    {
+        for (int i = 0; i < _mapOptions.Count; i++)
+        {
+            MapOption option = _mapOptions[i];
+            if (option == null) continue;
+
+            if (option.resolvedStars == null)
+                ResolveStarObjects(option);
+
+            bool isCompleted = PlayerSaveManager.IsMapCompleted(option.sceneName);
+            for (int j = 0; j < option.resolvedStars.Count; j++)
+            {
+                GameObject starObj = option.resolvedStars[j];
+                if (starObj == null) continue;
+
+                if (isCompleted && starObj.transform.parent != null && !starObj.transform.parent.gameObject.activeSelf)
+                {
+                    starObj.transform.parent.gameObject.SetActive(true);
+                }
+
+                starObj.SetActive(isCompleted);
+            }
+        }
     }
 
     private void ResetSelection()

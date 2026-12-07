@@ -329,7 +329,7 @@ public class ShopPanel : BaseUIPanel
     {
         if (_moneyText != null)
         {
-            _moneyText.text = $"{_currentMoney}$";
+            _moneyText.text = $"{_currentMoney}";
         }
     }
 
@@ -342,7 +342,7 @@ public class ShopPanel : BaseUIPanel
 
         if (priceTxt != null)
         {
-            priceTxt.text = $"{price}$";
+            priceTxt.text = $"{price}";
             priceTxt.raycastTarget = false;
             priceTxt.transform.SetAsLastSibling();
         }

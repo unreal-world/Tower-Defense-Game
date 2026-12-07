@@ -16,6 +16,7 @@ public class TowerUpgradeUI : MonoBehaviour
     private BaseTower _currentTower;
     private Canvas _canvas;
     private bool _listenersBound = false;
+    private bool _buttonsHiddenForRally = false;
 
     public BaseTower CurrentTower => _currentTower;
 
@@ -115,6 +116,7 @@ public class TowerUpgradeUI : MonoBehaviour
         BindListeners();
 
         _currentTower = tower;
+        _buttonsHiddenForRally = false;
         transform.position = tower.transform.position;
         gameObject.SetActive(true);
 
@@ -124,12 +126,32 @@ public class TowerUpgradeUI : MonoBehaviour
     public void Hide()
     {
         _currentTower = null;
+        _buttonsHiddenForRally = false;
 
         if (gameObject.activeSelf)
             gameObject.SetActive(false);
 
         if (UIManager.Instance != null)
             UIManager.Instance.SetHoveringState(false);
+    }
+
+    public void SetButtonsHiddenForRally(bool hidden)
+    {
+        _buttonsHiddenForRally = hidden;
+
+        if (hidden)
+        {
+            if (_upgradeBtn != null) _upgradeBtn.gameObject.SetActive(false);
+            if (_sellBtn != null) _sellBtn.gameObject.SetActive(false);
+            if (_rallyBtn != null) _rallyBtn.gameObject.SetActive(false);
+
+            if (UIManager.Instance != null)
+                UIManager.Instance.SetHoveringState(false);
+        }
+        else
+        {
+            RefreshUI();
+        }
     }
 
     public void RefreshUI()
@@ -139,6 +161,8 @@ public class TowerUpgradeUI : MonoBehaviour
         // Upgrade Button & Price
         if (_upgradeBtn != null)
         {
+            _upgradeBtn.gameObject.SetActive(!_buttonsHiddenForRally);
+
             if (!_currentTower.CanUpgrade)
             {
                 _upgradeBtn.interactable = false;
@@ -159,16 +183,17 @@ public class TowerUpgradeUI : MonoBehaviour
         // Sell Button & Refund Price
         if (_sellBtn != null)
         {
+            _sellBtn.gameObject.SetActive(!_buttonsHiddenForRally);
             _sellBtn.interactable = true;
             if (_sellPriceText != null)
                 _sellPriceText.text = _currentTower.GetSellRefund().ToString();
         }
 
-        // Rally Button (chỉ hiện với GuardianTower)
+        // Rally Button (chỉ hiện với GuardianTower và không đang ở chế độ đặt Rally)
         if (_rallyBtn != null)
         {
             bool isGuardian = _currentTower is GuardianTower;
-            _rallyBtn.gameObject.SetActive(isGuardian);
+            _rallyBtn.gameObject.SetActive(isGuardian && !_buttonsHiddenForRally);
         }
     }
 
@@ -197,6 +222,9 @@ public class TowerUpgradeUI : MonoBehaviour
     private void OnRallyClicked()
     {
         if (_currentTower is GuardianTower guardianTower)
+        {
+            SetButtonsHiddenForRally(true);
             guardianTower.EnableSetRallyPointMode();
+        }
     }
 }

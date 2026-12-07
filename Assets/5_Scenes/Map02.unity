@@ -3963,6 +3963,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _initialCurrency: 400
   _levelHealth: 5
+  _victoryReward: 500
   _endGameDelay: 1
   paths:
   - {fileID: 1029706323}
@@ -4034,7 +4035,7 @@ MonoBehaviour:
       timeBeforeSpawnNextEnemy: 0
   _startWaveButtonPrefab: {fileID: 4958640939605927170, guid: 82472dd87fbbe024e80e50c288a009fb, type: 3}
   _autoStartWaitDuration: 3
-  _pathOffsetDistance: 1
+  _pathOffsetDistance: 2
 --- !u!114 &1395714770
 MonoBehaviour:
   m_ObjectHideFlags: 0

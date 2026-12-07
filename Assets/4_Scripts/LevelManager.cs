@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class LevelManager : MonoBehaviour
 {
@@ -18,6 +19,7 @@ public class LevelManager : MonoBehaviour
     [Header("Level Settings")]
     [SerializeField] private int _initialCurrency = 1000;
     [SerializeField] private int _levelHealth = 20;
+    [SerializeField] private int _victoryReward = 500;
     [SerializeField] private float _endGameDelay = 1f;
 
     public Pathway[] paths;
@@ -25,6 +27,7 @@ public class LevelManager : MonoBehaviour
 
     public int currency { get; private set; }
     public int LevelHealth => _levelHealth;
+    public int VictoryReward => _victoryReward;
     public static event Action OnFirstWaveStarted;
 
     private bool _hasWaveStarted = false;
@@ -124,6 +127,10 @@ public class LevelManager : MonoBehaviour
     {
         if (IsGameEnded || _levelHealth <= 0) return;
         IsGameEnded = true;
+
+        string currentSceneName = SceneManager.GetActiveScene().name;
+        PlayerSaveManager.MarkMapCompleted(currentSceneName);
+        PlayerSaveManager.AddMoney(_victoryReward);
 
         EnemySpawner spawner = FindObjectOfType<EnemySpawner>();
         if (spawner != null) spawner.StopSpawner();
