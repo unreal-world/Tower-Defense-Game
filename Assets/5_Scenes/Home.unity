@@ -41487,8 +41487,8 @@ MonoBehaviour:
   _alwaysShowOutline: 1
   _idleOutlineColor: {r: 1, g: 0.85, b: 0.25, a: 0.75}
   _hoverOutlineColor: {r: 1, g: 0.96, b: 0.55, a: 1}
-  _idleOutlineWidth: 16
-  _hoverOutlineWidth: 26
+  _idleOutlineWidth: 6
+  _hoverOutlineWidth: 10
   _pulseSpeed: 2.5
   _alphaThreshold: 0.5
   _hoverScaleMultiplier: 1.05
@@ -41556,8 +41556,8 @@ MonoBehaviour:
   _alwaysShowOutline: 1
   _idleOutlineColor: {r: 1, g: 0.85, b: 0.25, a: 0.75}
   _hoverOutlineColor: {r: 1, g: 0.96, b: 0.55, a: 1}
-  _idleOutlineWidth: 16
-  _hoverOutlineWidth: 26
+  _idleOutlineWidth: 6
+  _hoverOutlineWidth: 10
   _pulseSpeed: 2.5
   _alphaThreshold: 0.5
   _hoverScaleMultiplier: 1.05
@@ -41625,8 +41625,8 @@ MonoBehaviour:
   _alwaysShowOutline: 1
   _idleOutlineColor: {r: 1, g: 0.85, b: 0.25, a: 0.75}
   _hoverOutlineColor: {r: 1, g: 0.96, b: 0.55, a: 1}
-  _idleOutlineWidth: 11
-  _hoverOutlineWidth: 18
+  _idleOutlineWidth: 4
+  _hoverOutlineWidth: 7
   _pulseSpeed: 2.5
   _alphaThreshold: 0.5
   _hoverScaleMultiplier: 1.05

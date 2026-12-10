@@ -32,7 +32,7 @@ Material:
     - PixelSnap: 0
     - _AlphaThreshold: 0.5
     - _OutlineEnabled: 1
-    - _OutlineWidth: 18
+    - _OutlineWidth: 6
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _OutlineColor: {r: 1, g: 0.88, b: 0.25, a: 0.85}
