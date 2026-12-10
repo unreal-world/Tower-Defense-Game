@@ -28,6 +28,12 @@ public class HomeMenuUI : MonoBehaviour
     private GameObject _settingPanelInstance;
     private GameObject _equipmentPanelInstance;
 
+    public bool IsAnyPanelOpen =>
+        (_settingPanelInstance != null && _settingPanelInstance.activeInHierarchy) ||
+        (_shopPanel != null && _shopPanel.activeInHierarchy) ||
+        (_equipmentPanelInstance != null && _equipmentPanelInstance.activeInHierarchy) ||
+        (_mapPanel != null && _mapPanel.activeInHierarchy);
+
 #if UNITY_EDITOR
     private void OnValidate()
     {
@@ -63,16 +69,26 @@ public class HomeMenuUI : MonoBehaviour
             _settingBtn.onClick.AddListener(OpenSetting);
 
         if (_shopBtn != null)
-            _shopBtn.onClick.AddListener(() => OpenPanel(_shopPanel));
+            _shopBtn.onClick.AddListener(OpenShop);
 
         if (_heroesBtn != null)
             _heroesBtn.onClick.AddListener(OpenEquipment);
 
         if (_mapBtn != null)
-            _mapBtn.onClick.AddListener(() => OpenPanel(_mapPanel));
+            _mapBtn.onClick.AddListener(OpenMap);
 
         if (_backBtn != null)
             _backBtn.onClick.AddListener(BackToStart);
+    }
+
+    public void OpenShop()
+    {
+        OpenPanel(_shopPanel);
+    }
+
+    public void OpenMap()
+    {
+        OpenPanel(_mapPanel);
     }
 
     public void OpenSetting()
@@ -135,6 +151,13 @@ public class HomeMenuUI : MonoBehaviour
     private void OpenPanel(GameObject panel)
     {
         if (panel == null) return;
+
+        // Đảm bảo Canvas chứa panel đang bật (tránh trường hợp Canvas bị tắt sẵn trong Scene)
+        Canvas parentCanvas = panel.GetComponentInParent<Canvas>(true);
+        if (parentCanvas != null && !parentCanvas.gameObject.activeSelf)
+        {
+            parentCanvas.gameObject.SetActive(true);
+        }
 
         ClosePanel(_settingPanelInstance);
         ClosePanel(_shopPanel);
