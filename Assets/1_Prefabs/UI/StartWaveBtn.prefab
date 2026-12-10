@@ -248,6 +248,8 @@ GameObject:
   - component: {fileID: 3205992538383896732}
   - component: {fileID: 3170963362784244528}
   - component: {fileID: 108075888338517745}
+  - component: {fileID: 7192837465019283741}
+  - component: {fileID: 7192837465019283742}
   m_Layer: 5
   m_Name: StartWaveBtn
   m_TagString: Untagged
@@ -336,7 +338,7 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.6981132, g: 0.6981132, b: 0.6981132, a: 1}
+    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
@@ -358,6 +360,43 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7192837465019283741
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3657944927018685290}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9c4e7b21f584d3ea6b1c8d0f3e2a547, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _outlineColor: {r: 1, g: 0.1692376, b: 0, a: 0.95}
+  _thickness: 8
+  _useGraphicAlpha: 0
+--- !u!114 &7192837465019283742
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3657944927018685290}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3d8f1c49a624e7fb2c5d9e0a1f4b682, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _spawnPopDuration: 0.25
+  _minScaleMultiplier: 0.95
+  _maxScaleMultiplier: 1.12
+  _pulseHalfDuration: 0.55
+  _hoverScaleMultiplier: 1.18
+  _outline: {fileID: 7192837465019283741}
+  _idleOutlineColor: {r: 1, g: 0.20123063, b: 0, a: 0.95}
+  _hoverOutlineColor: {r: 1, g: 0.061194725, b: 0, a: 1}
+  _idleOutlineThickness: 5
+  _hoverOutlineThickness: 7.5
 --- !u!1 &4958640939605927170
 GameObject:
   m_ObjectHideFlags: 0
