@@ -19,6 +19,14 @@ public class HeroStatsUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI _critRateText;
     [SerializeField] private TextMeshProUGUI _critDamageText;
 
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+        if (_heroDatabase == null)
+            _heroDatabase = UnityEditor.AssetDatabase.LoadAssetAtPath<HeroDatabase>("Assets/7_ScriptableObjects/HeroDatabase.asset");
+    }
+#endif
+
     public void UpdateStats()
     {
         // Tìm HeroManager kể cả khi GameObject của Hero đang bị ẩn (Deactive)
